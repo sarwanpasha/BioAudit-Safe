@@ -90,11 +90,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--inputs", nargs="+", required=True)
     ap.add_argument("--out-dir", default="paper_artifacts")
+    ap.add_argument("--figures", action="store_true", help="Also regenerate the paper figures with enlarged fonts")
     args = ap.parse_args()
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     results = load_results(args.inputs)
     write_latex_tables(results, out_dir)
+    if args.figures:
+        import runpy
+        runpy.run_path(str(Path(__file__).with_name("generate_figures.py")), run_name="__main__")
 
 if __name__ == "__main__":
     main()

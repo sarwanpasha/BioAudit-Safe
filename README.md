@@ -27,6 +27,51 @@ Theorem 2's analytical lower bound on Latent Functional Divergence retention hol
 
 ---
 
+
+## Matched Multi-Seed Results (20 SAE Epochs, GPU)
+
+Seed 42 for 650M is `results/esm2_650M_v3.json`. Seed 42 for 3B is `results/esm2_3B_v3.json`. Seeds 43–46 (650M) and 43–44 (3B) are the matched 20-epoch GPU files added beside them. Means and sample standard deviations (divisor $n-1$) are computed from those files.
+
+| Scale | Seeds | Exp 1 CAS-SAE AUROC | Exp 3 CAS-SAE AUROC | Exp 3 CAS-SAE Top-10 Enrichment | Exp 3 Vanilla SAE AUROC | Exp 2 Rank-8 CAS-SAE AUROC |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| 650M | 42, 43, 44, 45, 46 | 1.0000 ± 0.0000 | 0.8126 ± 0.0056 | 4.2527 ± 0.3211 | 0.7574 ± 0.0231 | 0.9995 ± 0.0012 |
+| 3B | 42, 43, 44 | 1.0000 ± 0.0000 | 0.7593 ± 0.0138 | 2.5561 ± 0.4508 | 0.6267 ± 0.0699 | 1.0000 ± 0.0000 |
+
+Per-seed values:
+
+| Run | Exp 1 CAS-SAE | Exp 3 CAS-SAE AUROC | Exp 3 Top-10 Enrichment | Exp 3 Vanilla SAE AUROC | Rank-8 CAS-SAE After |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| 650M seed 42 | 1.0000 | 0.8075 | 3.8350 | 0.7678 | 1.0000 |
+| 650M seed 43 | 1.0000 | 0.8095 | 4.0333 | 0.7929 | 1.0000 |
+| 650M seed 44 | 1.0000 | 0.8218 | 4.6250 | 0.7353 | 1.0000 |
+| 650M seed 45 | 1.0000 | 0.8137 | 4.2950 | 0.7447 | 1.0000 |
+| 650M seed 46 | 1.0000 | 0.8106 | 4.4750 | 0.7464 | 0.9973 |
+| 3B seed 42 | 1.0000 | 0.7529 | 2.2950 | 0.5500 | 1.0000 |
+| 3B seed 43 | 1.0000 | 0.7751 | 3.0767 | 0.6433 | 1.0000 |
+| 3B seed 44 | 1.0000 | 0.7498 | 2.2967 | 0.6868 | 1.0000 |
+
+On every one of these GPU seeds, Exp 3 CAS-SAE AUROC is above the Vanilla SAE AUROC from the same run. The five-scale seed-42 table above is unchanged: at 8M, Exp 3 CAS-SAE is 0.7721 AUROC, below RepNorm at 0.7817. The Exp 3 comparison against every baseline is therefore not claimed at 8M.
+
+## Matched 650M Ablations (Seed 42, 20 SAE Epochs, GPU)
+
+Each ablation changes one flag relative to the 650M seed-42 setting (`d_nuis=16`, `sae_k=24`, `top_q=8`, `sae_epochs=20`, `top_m=32`). The reference row is `results/esm2_650M_v3.json`.
+
+| Setting | Exp 1 CAS-SAE AUROC | Exp 3 CAS-SAE AUROC | Exp 3 Top-10 Enrichment | Exp 3 Vanilla SAE AUROC |
+| :--- | :---: | :---: | :---: | :---: |
+| Reference (`d_nuis=16`, `K=24`, `q=8`) | 1.0000 | 0.8075 | 3.8350 | 0.7678 |
+| `d_nuis=0` | 1.0000 | 0.6423 | 2.5433 | 0.7678 |
+| `d_nuis=4` | 1.0000 | 0.8423 | 5.6083 | 0.7678 |
+| `d_nuis=8` | 1.0000 | 0.8321 | 5.3217 | 0.7678 |
+| `d_nuis=32` | 0.9994 | 0.7908 | 3.6050 | 0.7678 |
+| `sae_k=8` | 1.0000 | 0.8362 | 4.8533 | 0.7473 |
+| `sae_k=16` | 1.0000 | 0.8197 | 4.6300 | 0.7768 |
+| `sae_k=48` | 1.0000 | 0.8140 | 3.9533 | 0.7359 |
+| `top_q=1` | 1.0000 | 0.8578 | 5.2650 | 0.7678 |
+| `top_q=4` | 1.0000 | 0.8325 | 4.8700 | 0.7678 |
+| `top_q=16` | 0.9999 | 0.7850 | 3.1483 | 0.7678 |
+
+Removing the nuisance subspace (`d_nuis=0`) drops Exp 3 CAS-SAE AUROC to 0.6423, below the Vanilla SAE AUROC of 0.7678 on that run. The other listed ablations stay above their Vanilla SAE AUROC. Theorem 2's empirical LFD retention is at least the analytical bound at ranks 1, 2, 4, and 8 in every matched seed and ablation file listed here.
+
 ## Installation
 
 Python 3.10+ is recommended. Install dependencies in a virtual environment:
@@ -64,42 +109,68 @@ python data/curate_uniprot.py --out data/bioaudit_uniprot_twilight.json
 
 ### 2. Multi-Scale ESM-2 Experiments (8M, 35M, 150M, 650M, 3B)
 
+Hyperparameters are scale-specific. The commands below use the flags that produced the saved JSON files. Omitting them falls back to the code defaults (`--d_nuis 8 --sae_mult 4 --sae_k 16 --sae_epochs 12 --top_q 8 --top_m 24 --seed 42`), which match the 8M run but not the larger scales.
+
+The 8M log does not echo the command line. Its settings are the `src/run_pilot.py` defaults, and no saved log contradicts those defaults.
+
 ```bash
-# ESM-2 8M (CPU or GPU)
-python src/run_pilot.py --data data/bioaudit_uniprot_twilight.json --model facebook/esm2_t6_8M_UR50D --seed 42 --out results/esm2_8M_v3.json
+# ESM-2 8M (CPU or GPU): code defaults, 12 SAE epochs
+python src/run_pilot.py --data data/bioaudit_uniprot_twilight.json --model facebook/esm2_t6_8M_UR50D --d_nuis 8 --sae_mult 4 --sae_k 16 --sae_epochs 12 --top_q 8 --top_m 24 --seed 42 --out results/esm2_8M_v3.json
 
 # ESM-2 35M (GPU recommended)
-python src/run_pilot.py --data data/bioaudit_uniprot_twilight.json --model facebook/esm2_t12_35M_UR50D --seed 42 --out results/esm2_35M_v3.json
+python src/run_pilot.py --data data/bioaudit_uniprot_twilight.json --model facebook/esm2_t12_35M_UR50D --d_nuis 12 --sae_mult 4 --sae_k 16 --sae_epochs 20 --top_q 8 --top_m 24 --seed 42 --out results/esm2_35M_v3.json
 
 # ESM-2 150M (GPU recommended)
-python src/run_pilot.py --data data/bioaudit_uniprot_twilight.json --model facebook/esm2_t30_150M_UR50D --seed 42 --out results/esm2_150M_v3.json
+python src/run_pilot.py --data data/bioaudit_uniprot_twilight.json --model facebook/esm2_t30_150M_UR50D --d_nuis 16 --sae_mult 4 --sae_k 20 --sae_epochs 20 --top_q 8 --top_m 28 --seed 42 --out results/esm2_150M_v3.json
 
-# ESM-2 650M (GPU required)
-python src/run_pilot.py --data data/bioaudit_uniprot_twilight.json --model facebook/esm2_t33_650M_UR50D --seed 42 --out results/esm2_650M_v3.json
+# ESM-2 650M (GPU required), seed 42
+python src/run_pilot.py --data data/bioaudit_uniprot_twilight.json --model facebook/esm2_t33_650M_UR50D --d_nuis 16 --sae_mult 4 --sae_k 24 --sae_epochs 20 --top_q 8 --top_m 32 --seed 42 --out results/esm2_650M_v3.json
 
-# ESM-2 3B (high-memory GPU required)
-python src/run_pilot.py --data data/bioaudit_uniprot_twilight.json --model facebook/esm2_t36_3B_UR50D --seed 42 --out results/esm2_3B_v3.json
+# ESM-2 3B (high-memory GPU required), seed 42
+python src/run_pilot.py --data data/bioaudit_uniprot_twilight.json --model facebook/esm2_t36_3B_UR50D --d_nuis 24 --sae_mult 4 --sae_k 32 --sae_epochs 20 --top_q 8 --top_m 32 --seed 42 --out results/esm2_3B_v3.json
 ```
+
+| Scale | `d_nuis` | `sae_mult` | `sae_k` | `sae_epochs` | `top_q` | `top_m` | seed |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 8M | 8 | 4 | 16 | 12 | 8 | 24 | 42 |
+| 35M | 12 | 4 | 16 | 20 | 8 | 24 | 42 |
+| 150M | 16 | 4 | 20 | 20 | 8 | 28 | 42 |
+| 650M | 16 | 4 | 24 | 20 | 8 | 32 | 42 |
+| 3B | 24 | 4 | 32 | 20 | 8 | 32 | 42 |
 
 ### 3. Multi-Seed Replicates & Ablations
 
-Run additional seeds with `--seed`:
+Matched 20-epoch GPU replicates keep the scale-specific flags above and change only the seed.
 
 ```bash
-for s in 42 43 44 45 46; do
-  python src/run_pilot.py --data data/bioaudit_uniprot_twilight.json --model facebook/esm2_t33_650M_UR50D --seed "${s}" --out "results/esm2_650M_seed${s}.json"
+# ESM-2 650M seeds 43-46 (seed 42 is results/esm2_650M_v3.json)
+for s in 43 44 45 46; do
+  python src/run_pilot.py --data data/bioaudit_uniprot_twilight.json --model facebook/esm2_t33_650M_UR50D --d_nuis 16 --sae_mult 4 --sae_k 24 --sae_epochs 20 --top_q 8 --top_m 32 --seed "${s}" --out "results/esm2_650M_v3_seed${s}.json"
+done
+
+# ESM-2 3B seeds 43-44 (seed 42 is results/esm2_3B_v3.json)
+for s in 43 44; do
+  python src/run_pilot.py --data data/bioaudit_uniprot_twilight.json --model facebook/esm2_t36_3B_UR50D --d_nuis 24 --sae_mult 4 --sae_k 32 --sae_epochs 20 --top_q 8 --top_m 32 --seed "${s}" --out "results/esm2_3B_v3_seed${s}.json"
 done
 ```
 
-Run hyperparameter / architectural ablations by overriding `--d_nuis`, `--sae_k`, `--top_q`, or `--top_m`:
+650M ablations are seed 42, 20 SAE epochs, and the 650M defaults except for the one flag being varied.
 
 ```bash
-# No nuisance orthogonalization (d_nuis = 0)
-python src/run_pilot.py --model facebook/esm2_t33_650M_UR50D --d_nuis 0 --out results/abl_dnuis0.json
+# Nuisance-dimension ablation
+for d in 0 4 8 32; do
+  python src/run_pilot.py --data data/bioaudit_uniprot_twilight.json --model facebook/esm2_t33_650M_UR50D --d_nuis "${d}" --sae_mult 4 --sae_k 24 --sae_epochs 20 --top_q 8 --top_m 32 --seed 42 --out "results/esm2_650M_ablat_dnuis${d}.json"
+done
 
-# Sparsity and motif-pooling ablations
-python src/run_pilot.py --model facebook/esm2_t33_650M_UR50D --sae_k 8 --out results/abl_k8.json
-python src/run_pilot.py --model facebook/esm2_t33_650M_UR50D --top_q 1 --out results/abl_topq1.json
+# Top-K sparsity ablation
+for k in 8 16 48; do
+  python src/run_pilot.py --data data/bioaudit_uniprot_twilight.json --model facebook/esm2_t33_650M_UR50D --d_nuis 16 --sae_mult 4 --sae_k "${k}" --sae_epochs 20 --top_q 8 --top_m 32 --seed 42 --out "results/esm2_650M_ablat_saek${k}.json"
+done
+
+# Top-q pooling ablation
+for q in 1 4 16; do
+  python src/run_pilot.py --data data/bioaudit_uniprot_twilight.json --model facebook/esm2_t33_650M_UR50D --d_nuis 16 --sae_mult 4 --sae_k 24 --sae_epochs 20 --top_q "${q}" --top_m 32 --seed 42 --out "results/esm2_650M_ablat_topq${q}.json"
+done
 ```
 
 ### 4. Exp 3 Active-Site Attribution Sweep
@@ -114,6 +185,9 @@ python src/exp3_sweep.py --data data/bioaudit_uniprot_twilight.json --model face
 python src/make_figures.py \
   --inputs results/esm2_8M_v3.json results/esm2_35M_v3.json results/esm2_150M_v3.json results/esm2_650M_v3.json results/esm2_3B_v3.json \
   --out-dir paper_artifacts
+
+# Regenerate the paper figures (large fonts) from the result JSONs
+python src/generate_figures.py
 ```
 
 ---
@@ -134,13 +208,31 @@ BioAudit-Safe/
 ├── src/
 │   ├── run_pilot.py                   # Full CAS-SAE pipeline (Exp 1, Exp 2, Exp 3)
 │   ├── exp3_sweep.py                  # Exp 3 active-site attribution ablation sweep
-│   └── make_figures.py                # LaTeX table generator from result JSONs
+│   ├── make_figures.py                # LaTeX table generator from result JSONs
+│   └── generate_figures.py            # Paper figures with enlarged fonts
+├── figures/                           # Regenerated paper figures
 └── results/
     ├── esm2_8M_v3.json                # Verified ESM-2 8M results
     ├── esm2_35M_v3.json               # Verified ESM-2 35M results
     ├── esm2_150M_v3.json              # Verified ESM-2 150M results
-    ├── esm2_650M_v3.json              # Verified ESM-2 650M results
-    └── esm2_3B_v3.json                # Verified ESM-2 3B results
+    ├── esm2_650M_v3.json              # Verified ESM-2 650M seed 42 results
+    ├── esm2_650M_v3_seed43.json       # Matched 20-epoch ESM-2 650M seed 43
+    ├── esm2_650M_v3_seed44.json       # Matched 20-epoch ESM-2 650M seed 44
+    ├── esm2_650M_v3_seed45.json       # Matched 20-epoch ESM-2 650M seed 45
+    ├── esm2_650M_v3_seed46.json       # Matched 20-epoch ESM-2 650M seed 46
+    ├── esm2_3B_v3.json                # Verified ESM-2 3B seed 42 results
+    ├── esm2_3B_v3_seed43.json         # Matched 20-epoch ESM-2 3B seed 43
+    ├── esm2_3B_v3_seed44.json         # Matched 20-epoch ESM-2 3B seed 44
+    ├── esm2_650M_ablat_dnuis0.json    # 650M ablation, d_nuis=0
+    ├── esm2_650M_ablat_dnuis4.json    # 650M ablation, d_nuis=4
+    ├── esm2_650M_ablat_dnuis8.json    # 650M ablation, d_nuis=8
+    ├── esm2_650M_ablat_dnuis32.json   # 650M ablation, d_nuis=32
+    ├── esm2_650M_ablat_saek8.json     # 650M ablation, sae_k=8
+    ├── esm2_650M_ablat_saek16.json    # 650M ablation, sae_k=16
+    ├── esm2_650M_ablat_saek48.json    # 650M ablation, sae_k=48
+    ├── esm2_650M_ablat_topq1.json     # 650M ablation, top_q=1
+    ├── esm2_650M_ablat_topq4.json     # 650M ablation, top_q=4
+    └── esm2_650M_ablat_topq16.json    # 650M ablation, top_q=16
 ```
 
 ---

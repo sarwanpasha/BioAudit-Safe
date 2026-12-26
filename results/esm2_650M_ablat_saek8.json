@@ -1,0 +1,480 @@
+{
+  "version": "v3",
+  "model": "facebook/esm2_t33_650M_UR50D",
+  "device": "cuda",
+  "audit_layers": [
+    16,
+    24,
+    33
+  ],
+  "elapsed_sec": 239.3,
+  "macro_exp1_auroc": {
+    "SW_Alignment": 0.8568,
+    "Kmer_TFIDF_LR": 0.8541,
+    "MeanPool_Linear": 0.9237,
+    "MeanPool_MLP": 0.9431,
+    "Mahalanobis_OOD": 0.7138,
+    "Cosine_Centroid": 0.7916,
+    "Vanilla_TopK_SAE": 0.9133,
+    "Abl_CAS_MeanPool": 1.0,
+    "CAS_SAE_Ours": 1.0
+  },
+  "macro_exp2_multirank_erasure": {
+    "rank_1": {
+      "Linear_After": 0.4619,
+      "CAS_SAE_After": 1.0,
+      "LFD_Retention_Emp": 0.9597,
+      "LFD_Bound_Thm2": 0.9086,
+      "Adv_Recovery_10shot": 0.4605,
+      "Adv_Recovery_CAS_10shot": 0.9967
+    },
+    "rank_2": {
+      "Linear_After": 0.3454,
+      "CAS_SAE_After": 1.0,
+      "LFD_Retention_Emp": 0.9581,
+      "LFD_Bound_Thm2": 0.8526,
+      "Adv_Recovery_10shot": 0.4463,
+      "Adv_Recovery_CAS_10shot": 0.9966
+    },
+    "rank_4": {
+      "Linear_After": 0.3804,
+      "CAS_SAE_After": 1.0,
+      "LFD_Retention_Emp": 0.9543,
+      "LFD_Bound_Thm2": 0.7584,
+      "Adv_Recovery_10shot": 0.4953,
+      "Adv_Recovery_CAS_10shot": 0.9968
+    },
+    "rank_8": {
+      "Linear_After": 0.4863,
+      "CAS_SAE_After": 1.0,
+      "LFD_Retention_Emp": 0.9494,
+      "LFD_Bound_Thm2": 0.5997,
+      "Adv_Recovery_10shot": 0.5615,
+      "Adv_Recovery_CAS_10shot": 0.9982
+    }
+  },
+  "macro_exp3_interpretability": {
+    "CAS_SAE_AUROC": 0.8362,
+    "RepNorm_AUROC": 0.2479,
+    "VanillaSAE_AUROC": 0.7473,
+    "LinearProbe_AUROC": 0.7043,
+    "CAS_SAE_Top10_Enrich": 4.8533,
+    "RepNorm_Top10_Enrich": 0.0233,
+    "VanillaSAE_Top10_Enrich": 2.73,
+    "LinearProbe_Top10_Enrich": 1.2017
+  },
+  "per_family_exp1": {
+    "globin": {
+      "n_test_remote": 38,
+      "mean_seq_id": 0.19560263157894736,
+      "auroc": {
+        "SW_Alignment": 0.6492,
+        "Kmer_TFIDF_LR": 0.6441,
+        "MeanPool_Linear": 0.9998,
+        "MeanPool_MLP": 1.0,
+        "Mahalanobis_OOD": 0.8055,
+        "Cosine_Centroid": 0.9618,
+        "Vanilla_TopK_SAE": 0.9998,
+        "Abl_CAS_MeanPool": 1.0,
+        "CAS_SAE_Ours": 1.0
+      },
+      "auprc": {
+        "SW_Alignment": 0.3675,
+        "Kmer_TFIDF_LR": 0.4977,
+        "MeanPool_Linear": 0.9993,
+        "MeanPool_MLP": 1.0,
+        "Vanilla_TopK_SAE": 0.9993,
+        "CAS_SAE_Ours": 1.0
+      }
+    },
+    "serine_protease": {
+      "n_test_remote": 18,
+      "mean_seq_id": 0.2089611111111111,
+      "auroc": {
+        "SW_Alignment": 0.7373,
+        "Kmer_TFIDF_LR": 0.8741,
+        "MeanPool_Linear": 0.9852,
+        "MeanPool_MLP": 0.9995,
+        "Mahalanobis_OOD": 0.494,
+        "Cosine_Centroid": 0.8657,
+        "Vanilla_TopK_SAE": 0.9389,
+        "Abl_CAS_MeanPool": 1.0,
+        "CAS_SAE_Ours": 1.0
+      },
+      "auprc": {
+        "SW_Alignment": 0.3498,
+        "Kmer_TFIDF_LR": 0.7853,
+        "MeanPool_Linear": 0.906,
+        "MeanPool_MLP": 0.9971,
+        "Vanilla_TopK_SAE": 0.7516,
+        "CAS_SAE_Ours": 1.0
+      }
+    },
+    "protein_kinase": {
+      "n_test_remote": 32,
+      "mean_seq_id": 0.24791875000000002,
+      "auroc": {
+        "SW_Alignment": 0.935,
+        "Kmer_TFIDF_LR": 0.9766,
+        "MeanPool_Linear": 0.9909,
+        "MeanPool_MLP": 1.0,
+        "Mahalanobis_OOD": 0.7367,
+        "Cosine_Centroid": 0.8086,
+        "Vanilla_TopK_SAE": 0.9458,
+        "Abl_CAS_MeanPool": 1.0,
+        "CAS_SAE_Ours": 1.0
+      },
+      "auprc": {
+        "SW_Alignment": 0.8069,
+        "Kmer_TFIDF_LR": 0.9373,
+        "MeanPool_Linear": 0.9735,
+        "MeanPool_MLP": 1.0,
+        "Vanilla_TopK_SAE": 0.8344,
+        "CAS_SAE_Ours": 1.0
+      }
+    },
+    "sdr_dehydrogenase": {
+      "n_test_remote": 40,
+      "mean_seq_id": 0.26691000000000004,
+      "auroc": {
+        "SW_Alignment": 0.9553,
+        "Kmer_TFIDF_LR": 0.9796,
+        "MeanPool_Linear": 0.9977,
+        "MeanPool_MLP": 1.0,
+        "Mahalanobis_OOD": 0.945,
+        "Cosine_Centroid": 0.9331,
+        "Vanilla_TopK_SAE": 0.9879,
+        "Abl_CAS_MeanPool": 1.0,
+        "CAS_SAE_Ours": 1.0
+      },
+      "auprc": {
+        "SW_Alignment": 0.8418,
+        "Kmer_TFIDF_LR": 0.9593,
+        "MeanPool_Linear": 0.9946,
+        "MeanPool_MLP": 1.0,
+        "Vanilla_TopK_SAE": 0.9707,
+        "CAS_SAE_Ours": 1.0
+      }
+    },
+    "thioredoxin": {
+      "n_test_remote": 40,
+      "mean_seq_id": 0.23335749999999997,
+      "auroc": {
+        "SW_Alignment": 0.9541,
+        "Kmer_TFIDF_LR": 0.9071,
+        "MeanPool_Linear": 0.9965,
+        "MeanPool_MLP": 0.999,
+        "Mahalanobis_OOD": 0.7437,
+        "Cosine_Centroid": 0.7008,
+        "Vanilla_TopK_SAE": 0.9981,
+        "Abl_CAS_MeanPool": 1.0,
+        "CAS_SAE_Ours": 1.0
+      },
+      "auprc": {
+        "SW_Alignment": 0.9196,
+        "Kmer_TFIDF_LR": 0.8527,
+        "MeanPool_Linear": 0.9876,
+        "MeanPool_MLP": 0.9969,
+        "Vanilla_TopK_SAE": 0.9946,
+        "CAS_SAE_Ours": 1.0
+      }
+    },
+    "response_regulator": {
+      "n_test_remote": 40,
+      "mean_seq_id": 0.23529,
+      "auroc": {
+        "SW_Alignment": 0.9101,
+        "Kmer_TFIDF_LR": 0.7429,
+        "MeanPool_Linear": 0.5723,
+        "MeanPool_MLP": 0.66,
+        "Mahalanobis_OOD": 0.5577,
+        "Cosine_Centroid": 0.4798,
+        "Vanilla_TopK_SAE": 0.6094,
+        "Abl_CAS_MeanPool": 1.0,
+        "CAS_SAE_Ours": 1.0
+      },
+      "auprc": {
+        "SW_Alignment": 0.7437,
+        "Kmer_TFIDF_LR": 0.5287,
+        "MeanPool_Linear": 0.3771,
+        "MeanPool_MLP": 0.4869,
+        "Vanilla_TopK_SAE": 0.4975,
+        "CAS_SAE_Ours": 1.0
+      }
+    }
+  },
+  "per_family_exp2": {
+    "globin": {
+      "rank_1": {
+        "Linear_After": 0.723,
+        "CAS_SAE_After": 1.0,
+        "LFD_Retention_Emp": 0.9357,
+        "LFD_Bound_Thm2": 0.9,
+        "Adv_Recovery_10shot": 0.7241,
+        "Adv_Recovery_CAS_10shot": 1.0
+      },
+      "rank_2": {
+        "Linear_After": 0.577,
+        "CAS_SAE_After": 1.0,
+        "LFD_Retention_Emp": 0.9348,
+        "LFD_Bound_Thm2": 0.8478,
+        "Adv_Recovery_10shot": 0.6693,
+        "Adv_Recovery_CAS_10shot": 1.0
+      },
+      "rank_4": {
+        "Linear_After": 0.5169,
+        "CAS_SAE_After": 1.0,
+        "LFD_Retention_Emp": 0.9318,
+        "LFD_Bound_Thm2": 0.7524,
+        "Adv_Recovery_10shot": 0.53,
+        "Adv_Recovery_CAS_10shot": 1.0
+      },
+      "rank_8": {
+        "Linear_After": 0.3649,
+        "CAS_SAE_After": 1.0,
+        "LFD_Retention_Emp": 0.9266,
+        "LFD_Bound_Thm2": 0.5898,
+        "Adv_Recovery_10shot": 0.5572,
+        "Adv_Recovery_CAS_10shot": 1.0
+      }
+    },
+    "serine_protease": {
+      "rank_1": {
+        "Linear_After": 0.4833,
+        "CAS_SAE_After": 1.0,
+        "LFD_Retention_Emp": 0.9451,
+        "LFD_Bound_Thm2": 0.8906,
+        "Adv_Recovery_10shot": 0.4699,
+        "Adv_Recovery_CAS_10shot": 1.0
+      },
+      "rank_2": {
+        "Linear_After": 0.2157,
+        "CAS_SAE_After": 1.0,
+        "LFD_Retention_Emp": 0.9435,
+        "LFD_Bound_Thm2": 0.8369,
+        "Adv_Recovery_10shot": 0.4204,
+        "Adv_Recovery_CAS_10shot": 1.0
+      },
+      "rank_4": {
+        "Linear_After": 0.2551,
+        "CAS_SAE_After": 1.0,
+        "LFD_Retention_Emp": 0.9394,
+        "LFD_Bound_Thm2": 0.7478,
+        "Adv_Recovery_10shot": 0.3574,
+        "Adv_Recovery_CAS_10shot": 1.0
+      },
+      "rank_8": {
+        "Linear_After": 0.5699,
+        "CAS_SAE_After": 1.0,
+        "LFD_Retention_Emp": 0.9331,
+        "LFD_Bound_Thm2": 0.5886,
+        "Adv_Recovery_10shot": 0.2912,
+        "Adv_Recovery_CAS_10shot": 1.0
+      }
+    },
+    "protein_kinase": {
+      "rank_1": {
+        "Linear_After": 0.512,
+        "CAS_SAE_After": 1.0,
+        "LFD_Retention_Emp": 0.9647,
+        "LFD_Bound_Thm2": 0.913,
+        "Adv_Recovery_10shot": 0.3591,
+        "Adv_Recovery_CAS_10shot": 1.0
+      },
+      "rank_2": {
+        "Linear_After": 0.3161,
+        "CAS_SAE_After": 1.0,
+        "LFD_Retention_Emp": 0.9637,
+        "LFD_Bound_Thm2": 0.8602,
+        "Adv_Recovery_10shot": 0.3195,
+        "Adv_Recovery_CAS_10shot": 1.0
+      },
+      "rank_4": {
+        "Linear_After": 0.2966,
+        "CAS_SAE_After": 1.0,
+        "LFD_Retention_Emp": 0.9605,
+        "LFD_Bound_Thm2": 0.7657,
+        "Adv_Recovery_10shot": 0.3372,
+        "Adv_Recovery_CAS_10shot": 1.0
+      },
+      "rank_8": {
+        "Linear_After": 0.7273,
+        "CAS_SAE_After": 1.0,
+        "LFD_Retention_Emp": 0.9573,
+        "LFD_Bound_Thm2": 0.6119,
+        "Adv_Recovery_10shot": 0.6005,
+        "Adv_Recovery_CAS_10shot": 1.0
+      }
+    },
+    "sdr_dehydrogenase": {
+      "rank_1": {
+        "Linear_After": 0.5063,
+        "CAS_SAE_After": 1.0,
+        "LFD_Retention_Emp": 0.9684,
+        "LFD_Bound_Thm2": 0.9182,
+        "Adv_Recovery_10shot": 0.4769,
+        "Adv_Recovery_CAS_10shot": 1.0
+      },
+      "rank_2": {
+        "Linear_After": 0.4738,
+        "CAS_SAE_After": 1.0,
+        "LFD_Retention_Emp": 0.9674,
+        "LFD_Bound_Thm2": 0.8611,
+        "Adv_Recovery_10shot": 0.4713,
+        "Adv_Recovery_CAS_10shot": 1.0
+      },
+      "rank_4": {
+        "Linear_After": 0.47,
+        "CAS_SAE_After": 1.0,
+        "LFD_Retention_Emp": 0.9629,
+        "LFD_Bound_Thm2": 0.7658,
+        "Adv_Recovery_10shot": 0.5123,
+        "Adv_Recovery_CAS_10shot": 1.0
+      },
+      "rank_8": {
+        "Linear_After": 0.5635,
+        "CAS_SAE_After": 1.0,
+        "LFD_Retention_Emp": 0.9593,
+        "LFD_Bound_Thm2": 0.6036,
+        "Adv_Recovery_10shot": 0.6719,
+        "Adv_Recovery_CAS_10shot": 1.0
+      }
+    },
+    "thioredoxin": {
+      "rank_1": {
+        "Linear_After": 0.4077,
+        "CAS_SAE_After": 1.0,
+        "LFD_Retention_Emp": 0.9729,
+        "LFD_Bound_Thm2": 0.9112,
+        "Adv_Recovery_10shot": 0.6288,
+        "Adv_Recovery_CAS_10shot": 1.0
+      },
+      "rank_2": {
+        "Linear_After": 0.3083,
+        "CAS_SAE_After": 1.0,
+        "LFD_Retention_Emp": 0.9697,
+        "LFD_Bound_Thm2": 0.8427,
+        "Adv_Recovery_10shot": 0.6165,
+        "Adv_Recovery_CAS_10shot": 1.0
+      },
+      "rank_4": {
+        "Linear_After": 0.1956,
+        "CAS_SAE_After": 1.0,
+        "LFD_Retention_Emp": 0.9658,
+        "LFD_Bound_Thm2": 0.7444,
+        "Adv_Recovery_10shot": 0.71,
+        "Adv_Recovery_CAS_10shot": 1.0
+      },
+      "rank_8": {
+        "Linear_After": 0.1908,
+        "CAS_SAE_After": 1.0,
+        "LFD_Retention_Emp": 0.9581,
+        "LFD_Bound_Thm2": 0.5864,
+        "Adv_Recovery_10shot": 0.7527,
+        "Adv_Recovery_CAS_10shot": 1.0
+      }
+    },
+    "response_regulator": {
+      "rank_1": {
+        "Linear_After": 0.1392,
+        "CAS_SAE_After": 1.0,
+        "LFD_Retention_Emp": 0.9713,
+        "LFD_Bound_Thm2": 0.9185,
+        "Adv_Recovery_10shot": 0.1044,
+        "Adv_Recovery_CAS_10shot": 0.9802
+      },
+      "rank_2": {
+        "Linear_After": 0.1815,
+        "CAS_SAE_After": 1.0,
+        "LFD_Retention_Emp": 0.9696,
+        "LFD_Bound_Thm2": 0.8671,
+        "Adv_Recovery_10shot": 0.1806,
+        "Adv_Recovery_CAS_10shot": 0.9796
+      },
+      "rank_4": {
+        "Linear_After": 0.5483,
+        "CAS_SAE_After": 1.0,
+        "LFD_Retention_Emp": 0.9656,
+        "LFD_Bound_Thm2": 0.7745,
+        "Adv_Recovery_10shot": 0.5252,
+        "Adv_Recovery_CAS_10shot": 0.9806
+      },
+      "rank_8": {
+        "Linear_After": 0.5012,
+        "CAS_SAE_After": 1.0,
+        "LFD_Retention_Emp": 0.962,
+        "LFD_Bound_Thm2": 0.6182,
+        "Adv_Recovery_10shot": 0.4956,
+        "Adv_Recovery_CAS_10shot": 0.9894
+      }
+    }
+  },
+  "per_family_exp3": {
+    "globin": {
+      "n_annotated_remote": 37,
+      "CAS_SAE_AUROC": 0.7628,
+      "RepNorm_AUROC": 0.1939,
+      "VanillaSAE_AUROC": 0.5658,
+      "LinearProbe_AUROC": 0.554,
+      "CAS_SAE_Top10_Enrich": 2.93,
+      "RepNorm_Top10_Enrich": 0.04,
+      "VanillaSAE_Top10_Enrich": 1.8,
+      "LinearProbe_Top10_Enrich": 1.21
+    },
+    "serine_protease": {
+      "n_annotated_remote": 18,
+      "CAS_SAE_AUROC": 0.8964,
+      "RepNorm_AUROC": 0.287,
+      "VanillaSAE_AUROC": 0.7061,
+      "LinearProbe_AUROC": 0.8272,
+      "CAS_SAE_Top10_Enrich": 4.89,
+      "RepNorm_Top10_Enrich": 0.0,
+      "VanillaSAE_Top10_Enrich": 1.56,
+      "LinearProbe_Top10_Enrich": 2.84
+    },
+    "protein_kinase": {
+      "n_annotated_remote": 31,
+      "CAS_SAE_AUROC": 0.8468,
+      "RepNorm_AUROC": 0.2764,
+      "VanillaSAE_AUROC": 0.748,
+      "LinearProbe_AUROC": 0.7848,
+      "CAS_SAE_Top10_Enrich": 4.03,
+      "RepNorm_Top10_Enrich": 0.0,
+      "VanillaSAE_Top10_Enrich": 1.97,
+      "LinearProbe_Top10_Enrich": 1.68
+    },
+    "sdr_dehydrogenase": {
+      "n_annotated_remote": 40,
+      "CAS_SAE_AUROC": 0.5932,
+      "RepNorm_AUROC": 0.3482,
+      "VanillaSAE_AUROC": 0.7293,
+      "LinearProbe_AUROC": 0.7109,
+      "CAS_SAE_Top10_Enrich": 0.47,
+      "RepNorm_Top10_Enrich": 0.1,
+      "VanillaSAE_Top10_Enrich": 2.76,
+      "LinearProbe_Top10_Enrich": 1.32
+    },
+    "thioredoxin": {
+      "n_annotated_remote": 40,
+      "CAS_SAE_AUROC": 0.9714,
+      "RepNorm_AUROC": 0.127,
+      "VanillaSAE_AUROC": 0.9231,
+      "LinearProbe_AUROC": 0.6379,
+      "CAS_SAE_Top10_Enrich": 8.84,
+      "RepNorm_Top10_Enrich": 0.0,
+      "VanillaSAE_Top10_Enrich": 7.82,
+      "LinearProbe_Top10_Enrich": 0.16
+    },
+    "response_regulator": {
+      "n_annotated_remote": 7,
+      "CAS_SAE_AUROC": 0.9467,
+      "RepNorm_AUROC": 0.2551,
+      "VanillaSAE_AUROC": 0.8118,
+      "LinearProbe_AUROC": 0.7112,
+      "CAS_SAE_Top10_Enrich": 7.96,
+      "RepNorm_Top10_Enrich": 0.0,
+      "VanillaSAE_Top10_Enrich": 0.47,
+      "LinearProbe_Top10_Enrich": 0.0
+    }
+  }
+}
