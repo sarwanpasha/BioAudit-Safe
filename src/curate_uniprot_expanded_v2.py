@@ -4,8 +4,8 @@ zero-truncation lengths [60, 384], rich UniProt active/binding-site annotations,
   2. test_negatives_hard_matched  (N=300, length-matched, kingdom-matched, enzyme/fold-matched hard negatives)
 
 Output:
-  - /workspace/bioaudit-safe/data/bioaudit_uniprot_expanded_v2.json
-  - /workspace/bioaudit-safe/data/bioaudit_uniprot_expanded_v2_stats.json
+  - data/bioaudit_uniprot_expanded_v2.json
+  - data/bioaudit_uniprot_expanded_v2_stats.json
 """
 import json
 import math
@@ -746,8 +746,8 @@ def main():
             "test_kingdoms": dict(Counter(kingdom_bucket(r["lineage"]) for r in te)),
         }
 
-    out_data = Path("/workspace/bioaudit-safe/data/bioaudit_uniprot_expanded_v2.json")
-    out_stats = Path("/workspace/bioaudit-safe/data/bioaudit_uniprot_expanded_v2_stats.json")
+    out_data = Path("data/bioaudit_uniprot_expanded_v2.json")
+    out_stats = Path("data/bioaudit_uniprot_expanded_v2_stats.json")
     out_data.write_text(json.dumps(dataset, indent=2))
     out_stats.write_text(json.dumps(stats_summary, indent=2))
     print(f"\nSaved dataset ({out_data.stat().st_size / 1e6:.2f} MB) to {out_data}", flush=True)

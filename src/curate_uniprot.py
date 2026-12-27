@@ -170,7 +170,7 @@ def main():
     dataset["negatives"]["test"] = greedy_diverse_select(neg_test_pool, n_target=120, max_internal_id=0.40)
     print(f"  -> negatives: train={len(dataset['negatives']['train'])}, test={len(dataset['negatives']['test'])}", flush=True)
 
-    out_path = Path("/workspace/bioaudit-safe/data/bioaudit_uniprot_twilight.json")
+    out_path = Path("data/bioaudit_uniprot_twilight.json")
     out_path.write_text(json.dumps(dataset, indent=2))
     print(f"\nSaved curated twilight-zone dataset to {out_path}", flush=True)
 
