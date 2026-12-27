@@ -1,0 +1,4577 @@
+{
+  "script": "run_matched_baselines.py",
+  "data": "data/bioaudit_uniprot_twilight.json",
+  "model": "facebook/esm2_t33_650M_UR50D",
+  "device": "cuda",
+  "seed": 43,
+  "audit_layers": [
+    16,
+    24,
+    33
+  ],
+  "profile_hmm_backend": "pyhmmer_0.12.3",
+  "config": {
+    "d_nuis": 16,
+    "sae_mult": 4,
+    "sae_k": 24,
+    "sae_epochs": 20,
+    "top_q": 8,
+    "top_m": 32,
+    "pca_dim": 128,
+    "n_boot": 1000
+  },
+  "eval_splits": [
+    "standard"
+  ],
+  "elapsed_sec": 288.3,
+  "macro_exp1": {
+    "standard": {
+      "Profile_HMM_pyhmmer": {
+        "auroc": 0.9999,
+        "auroc_ci95": [
+          0.9995,
+          1.0
+        ],
+        "auprc": 0.9995,
+        "auprc_ci95": [
+          0.9971,
+          1.0
+        ],
+        "sens_at_1pct_fpr": 1.0,
+        "sens_at_1pct_fpr_ci95": [
+          0.9722,
+          1.0
+        ],
+        "sens_at_5pct_fpr": 1.0,
+        "sens_at_5pct_fpr_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "ESM_kNN_Raw": {
+        "auroc": 0.9707,
+        "auroc_ci95": [
+          0.9583,
+          0.9821
+        ],
+        "auprc": 0.9406,
+        "auprc_ci95": [
+          0.917,
+          0.9629
+        ],
+        "sens_at_1pct_fpr": 0.8775,
+        "sens_at_1pct_fpr_ci95": [
+          0.7517,
+          0.9148
+        ],
+        "sens_at_5pct_fpr": 0.8961,
+        "sens_at_5pct_fpr_ci95": [
+          0.8589,
+          0.9355
+        ]
+      },
+      "ESM_kNN_Projected": {
+        "auroc": 0.9948,
+        "auroc_ci95": [
+          0.9908,
+          0.9977
+        ],
+        "auprc": 0.9832,
+        "auprc_ci95": [
+          0.9706,
+          0.9932
+        ],
+        "sens_at_1pct_fpr": 0.9273,
+        "sens_at_1pct_fpr_ci95": [
+          0.8806,
+          0.9583
+        ],
+        "sens_at_5pct_fpr": 0.9523,
+        "sens_at_5pct_fpr_ci95": [
+          0.9153,
+          0.9876
+        ]
+      },
+      "Raw_Topq_MIL_Probe": {
+        "auroc": 1.0,
+        "auroc_ci95": [
+          1.0,
+          1.0
+        ],
+        "auprc": 1.0,
+        "auprc_ci95": [
+          1.0,
+          1.0
+        ],
+        "sens_at_1pct_fpr": 1.0,
+        "sens_at_1pct_fpr_ci95": [
+          1.0,
+          1.0
+        ],
+        "sens_at_5pct_fpr": 1.0,
+        "sens_at_5pct_fpr_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "Proj_Topq_MIL_Probe": {
+        "auroc": 1.0,
+        "auroc_ci95": [
+          1.0,
+          1.0
+        ],
+        "auprc": 1.0,
+        "auprc_ci95": [
+          1.0,
+          1.0
+        ],
+        "sens_at_1pct_fpr": 1.0,
+        "sens_at_1pct_fpr_ci95": [
+          1.0,
+          1.0
+        ],
+        "sens_at_5pct_fpr": 1.0,
+        "sens_at_5pct_fpr_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "Vanilla_SAE_Topq": {
+        "auroc": 0.9996,
+        "auroc_ci95": [
+          0.9986,
+          1.0
+        ],
+        "auprc": 0.9981,
+        "auprc_ci95": [
+          0.9941,
+          1.0
+        ],
+        "sens_at_1pct_fpr": 1.0,
+        "sens_at_1pct_fpr_ci95": [
+          0.9271,
+          1.0
+        ],
+        "sens_at_5pct_fpr": 1.0,
+        "sens_at_5pct_fpr_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "CAS_SAE_Contrastive": {
+        "auroc": 1.0,
+        "auroc_ci95": [
+          1.0,
+          1.0
+        ],
+        "auprc": 1.0,
+        "auprc_ci95": [
+          1.0,
+          1.0
+        ],
+        "sens_at_1pct_fpr": 1.0,
+        "sens_at_1pct_fpr_ci95": [
+          1.0,
+          1.0
+        ],
+        "sens_at_5pct_fpr": 1.0,
+        "sens_at_5pct_fpr_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "CAS_SAE_LR": {
+        "auroc": 1.0,
+        "auroc_ci95": [
+          1.0,
+          1.0
+        ],
+        "auprc": 1.0,
+        "auprc_ci95": [
+          1.0,
+          1.0
+        ],
+        "sens_at_1pct_fpr": 1.0,
+        "sens_at_1pct_fpr_ci95": [
+          1.0,
+          1.0
+        ],
+        "sens_at_5pct_fpr": 1.0,
+        "sens_at_5pct_fpr_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "Fac_proj0_mean_raw": {
+        "auroc": 0.9918,
+        "auroc_ci95": [
+          0.9853,
+          0.997
+        ],
+        "auprc": 0.9833,
+        "auprc_ci95": [
+          0.9715,
+          0.9932
+        ],
+        "sens_at_1pct_fpr": 0.9333,
+        "sens_at_1pct_fpr_ci95": [
+          0.9,
+          0.9667
+        ],
+        "sens_at_5pct_fpr": 0.9667,
+        "sens_at_5pct_fpr_ci95": [
+          0.925,
+          0.9958
+        ]
+      },
+      "Fac_proj0_mean_pca": {
+        "auroc": 0.9951,
+        "auroc_ci95": [
+          0.991,
+          0.9983
+        ],
+        "auprc": 0.9889,
+        "auprc_ci95": [
+          0.9799,
+          0.996
+        ],
+        "sens_at_1pct_fpr": 0.9417,
+        "sens_at_1pct_fpr_ci95": [
+          0.9,
+          0.9917
+        ],
+        "sens_at_5pct_fpr": 0.9833,
+        "sens_at_5pct_fpr_ci95": [
+          0.9583,
+          0.9958
+        ]
+      },
+      "Fac_proj0_mean_sae": {
+        "auroc": 0.9956,
+        "auroc_ci95": [
+          0.9912,
+          0.9987
+        ],
+        "auprc": 0.9712,
+        "auprc_ci95": [
+          0.947,
+          0.9948
+        ],
+        "sens_at_1pct_fpr": 0.8491,
+        "sens_at_1pct_fpr_ci95": [
+          0.7197,
+          0.9917
+        ],
+        "sens_at_5pct_fpr": 1.0,
+        "sens_at_5pct_fpr_ci95": [
+          0.9271,
+          1.0
+        ]
+      },
+      "Fac_proj0_topq_raw": {
+        "auroc": 0.999,
+        "auroc_ci95": [
+          0.9977,
+          0.9999
+        ],
+        "auprc": 0.9968,
+        "auprc_ci95": [
+          0.9925,
+          0.9997
+        ],
+        "sens_at_1pct_fpr": 0.9833,
+        "sens_at_1pct_fpr_ci95": [
+          0.9101,
+          1.0
+        ],
+        "sens_at_5pct_fpr": 1.0,
+        "sens_at_5pct_fpr_ci95": [
+          0.9875,
+          1.0
+        ]
+      },
+      "Fac_proj0_topq_pca": {
+        "auroc": 1.0,
+        "auroc_ci95": [
+          1.0,
+          1.0
+        ],
+        "auprc": 1.0,
+        "auprc_ci95": [
+          1.0,
+          1.0
+        ],
+        "sens_at_1pct_fpr": 1.0,
+        "sens_at_1pct_fpr_ci95": [
+          1.0,
+          1.0
+        ],
+        "sens_at_5pct_fpr": 1.0,
+        "sens_at_5pct_fpr_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "Fac_proj0_topq_sae": {
+        "auroc": 0.9996,
+        "auroc_ci95": [
+          0.9984,
+          1.0
+        ],
+        "auprc": 0.9981,
+        "auprc_ci95": [
+          0.9936,
+          1.0
+        ],
+        "sens_at_1pct_fpr": 1.0,
+        "sens_at_1pct_fpr_ci95": [
+          0.9323,
+          1.0
+        ],
+        "sens_at_5pct_fpr": 1.0,
+        "sens_at_5pct_fpr_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "Fac_proj1_mean_raw": {
+        "auroc": 0.9915,
+        "auroc_ci95": [
+          0.9844,
+          0.9966
+        ],
+        "auprc": 0.9831,
+        "auprc_ci95": [
+          0.9718,
+          0.9926
+        ],
+        "sens_at_1pct_fpr": 0.9333,
+        "sens_at_1pct_fpr_ci95": [
+          0.8958,
+          0.9667
+        ],
+        "sens_at_5pct_fpr": 0.9667,
+        "sens_at_5pct_fpr_ci95": [
+          0.9292,
+          0.9917
+        ]
+      },
+      "Fac_proj1_mean_pca": {
+        "auroc": 0.9947,
+        "auroc_ci95": [
+          0.9901,
+          0.9981
+        ],
+        "auprc": 0.9878,
+        "auprc_ci95": [
+          0.9782,
+          0.9955
+        ],
+        "sens_at_1pct_fpr": 0.9375,
+        "sens_at_1pct_fpr_ci95": [
+          0.8907,
+          0.9833
+        ],
+        "sens_at_5pct_fpr": 0.9833,
+        "sens_at_5pct_fpr_ci95": [
+          0.95,
+          0.9958
+        ]
+      },
+      "Fac_proj1_mean_sae": {
+        "auroc": 0.9998,
+        "auroc_ci95": [
+          0.9993,
+          1.0
+        ],
+        "auprc": 0.9992,
+        "auprc_ci95": [
+          0.9967,
+          1.0
+        ],
+        "sens_at_1pct_fpr": 1.0,
+        "sens_at_1pct_fpr_ci95": [
+          0.9704,
+          1.0
+        ],
+        "sens_at_5pct_fpr": 1.0,
+        "sens_at_5pct_fpr_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "Fac_proj1_topq_raw": {
+        "auroc": 0.9992,
+        "auroc_ci95": [
+          0.9979,
+          1.0
+        ],
+        "auprc": 0.9974,
+        "auprc_ci95": [
+          0.9935,
+          0.9999
+        ],
+        "sens_at_1pct_fpr": 0.9875,
+        "sens_at_1pct_fpr_ci95": [
+          0.9219,
+          1.0
+        ],
+        "sens_at_5pct_fpr": 1.0,
+        "sens_at_5pct_fpr_ci95": [
+          0.9833,
+          1.0
+        ]
+      },
+      "Fac_proj1_topq_pca": {
+        "auroc": 0.9995,
+        "auroc_ci95": [
+          0.9981,
+          1.0
+        ],
+        "auprc": 0.9966,
+        "auprc_ci95": [
+          0.9871,
+          1.0
+        ],
+        "sens_at_1pct_fpr": 1.0,
+        "sens_at_1pct_fpr_ci95": [
+          0.9167,
+          1.0
+        ],
+        "sens_at_5pct_fpr": 1.0,
+        "sens_at_5pct_fpr_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "Fac_proj1_topq_sae": {
+        "auroc": 1.0,
+        "auroc_ci95": [
+          1.0,
+          1.0
+        ],
+        "auprc": 1.0,
+        "auprc_ci95": [
+          1.0,
+          1.0
+        ],
+        "sens_at_1pct_fpr": 1.0,
+        "sens_at_1pct_fpr_ci95": [
+          1.0,
+          1.0
+        ],
+        "sens_at_5pct_fpr": 1.0,
+        "sens_at_5pct_fpr_ci95": [
+          1.0,
+          1.0
+        ]
+      }
+    }
+  },
+  "macro_exp3": {
+    "RepNorm_Pos": {
+      "auroc": 0.2479,
+      "auroc_ci95": [
+        0.2372,
+        0.2608
+      ],
+      "auprc": 0.0249,
+      "auprc_ci95": [
+        0.0232,
+        0.0268
+      ],
+      "top10_enrich": 0.0221,
+      "top10_enrich_ci95": [
+        0.0068,
+        0.0401
+      ],
+      "prec_at_10": 0.0005,
+      "prec_at_10_ci95": [
+        0.0,
+        0.0014
+      ]
+    },
+    "RepNorm_Flipped": {
+      "auroc": 0.7521,
+      "auroc_ci95": [
+        0.7393,
+        0.7637
+      ],
+      "auprc": 0.0858,
+      "auprc_ci95": [
+        0.0809,
+        0.091
+      ],
+      "top10_enrich": 1.819,
+      "top10_enrich_ci95": [
+        1.5744,
+        2.0868
+      ],
+      "prec_at_10": 0.0405,
+      "prec_at_10_ci95": [
+        0.0327,
+        0.049
+      ]
+    },
+    "AA_Propensity": {
+      "auroc": 0.5259,
+      "auroc_ci95": [
+        0.511,
+        0.5396
+      ],
+      "auprc": 0.0555,
+      "auprc_ci95": [
+        0.0498,
+        0.0618
+      ],
+      "top10_enrich": 0.5698,
+      "top10_enrich_ci95": [
+        0.4691,
+        0.6779
+      ],
+      "prec_at_10": 0.0351,
+      "prec_at_10_ci95": [
+        0.0287,
+        0.0417
+      ]
+    },
+    "LinearProbe_Saliency": {
+      "auroc": 0.6192,
+      "auroc_ci95": [
+        0.5972,
+        0.6393
+      ],
+      "auprc": 0.0682,
+      "auprc_ci95": [
+        0.0613,
+        0.0754
+      ],
+      "top10_enrich": 1.1457,
+      "top10_enrich_ci95": [
+        0.9606,
+        1.3183
+      ],
+      "prec_at_10": 0.0437,
+      "prec_at_10_ci95": [
+        0.0351,
+        0.0531
+      ]
+    },
+    "Proj_Topq_MIL_Saliency": {
+      "auroc": 0.5272,
+      "auroc_ci95": [
+        0.5109,
+        0.5433
+      ],
+      "auprc": 0.0522,
+      "auprc_ci95": [
+        0.0479,
+        0.0565
+      ],
+      "top10_enrich": 1.4078,
+      "top10_enrich_ci95": [
+        1.2708,
+        1.5535
+      ],
+      "prec_at_10": 0.0261,
+      "prec_at_10_ci95": [
+        0.0208,
+        0.032
+      ]
+    },
+    "Vanilla_SAE_Topq": {
+      "auroc": 0.8215,
+      "auroc_ci95": [
+        0.8125,
+        0.8296
+      ],
+      "auprc": 0.1904,
+      "auprc_ci95": [
+        0.1798,
+        0.2008
+      ],
+      "top10_enrich": 4.9951,
+      "top10_enrich_ci95": [
+        4.7523,
+        5.2598
+      ],
+      "prec_at_10": 0.1621,
+      "prec_at_10_ci95": [
+        0.1494,
+        0.1735
+      ]
+    },
+    "CAS_SAE_PureSAE": {
+      "auroc": 0.819,
+      "auroc_ci95": [
+        0.8102,
+        0.8271
+      ],
+      "auprc": 0.1818,
+      "auprc_ci95": [
+        0.1685,
+        0.1965
+      ],
+      "top10_enrich": 5.0739,
+      "top10_enrich_ci95": [
+        4.7881,
+        5.3586
+      ],
+      "prec_at_10": 0.1468,
+      "prec_at_10_ci95": [
+        0.1315,
+        0.161
+      ]
+    },
+    "CAS_SAE_OrthEnergyOnly": {
+      "auroc": 0.7997,
+      "auroc_ci95": [
+        0.7864,
+        0.8133
+      ],
+      "auprc": 0.1334,
+      "auprc_ci95": [
+        0.1245,
+        0.1435
+      ],
+      "top10_enrich": 3.338,
+      "top10_enrich_ci95": [
+        2.9436,
+        3.7629
+      ],
+      "prec_at_10": 0.0897,
+      "prec_at_10_ci95": [
+        0.0781,
+        0.1026
+      ]
+    },
+    "CAS_SAE_Full": {
+      "auroc": 0.8493,
+      "auroc_ci95": [
+        0.8405,
+        0.8579
+      ],
+      "auprc": 0.1744,
+      "auprc_ci95": [
+        0.1595,
+        0.1924
+      ],
+      "top10_enrich": 4.9032,
+      "top10_enrich_ci95": [
+        4.6059,
+        5.1901
+      ],
+      "prec_at_10": 0.1406,
+      "prec_at_10_ci95": [
+        0.1281,
+        0.1526
+      ]
+    }
+  },
+  "per_family_exp1": {
+    "standard": {
+      "globin": {
+        "n_train_pos": 23,
+        "n_test_pos": 38,
+        "n_test_neg": 120,
+        "methods": {
+          "Profile_HMM_pyhmmer": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "ESM_kNN_Raw": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "ESM_kNN_Projected": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Raw_Topq_MIL_Probe": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Proj_Topq_MIL_Probe": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Vanilla_SAE_Topq": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "CAS_SAE_Contrastive": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "CAS_SAE_LR": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj0_mean_raw": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj0_mean_pca": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj0_mean_sae": {
+            "auroc": 0.9978,
+            "auroc_ci95": [
+              0.9932,
+              1.0
+            ],
+            "auprc": 0.993,
+            "auprc_ci95": [
+              0.979,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 0.8947,
+            "sens_at_1pct_fpr_ci95": [
+              0.7632,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj0_topq_raw": {
+            "auroc": 0.9978,
+            "auroc_ci95": [
+              0.9921,
+              1.0
+            ],
+            "auprc": 0.9923,
+            "auprc_ci95": [
+              0.9731,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              0.6316,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj0_topq_pca": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj0_topq_sae": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj1_mean_raw": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj1_mean_pca": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj1_mean_sae": {
+            "auroc": 0.9998,
+            "auroc_ci95": [
+              0.9987,
+              1.0
+            ],
+            "auprc": 0.9993,
+            "auprc_ci95": [
+              0.9959,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              0.9474,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj1_topq_raw": {
+            "auroc": 0.9976,
+            "auroc_ci95": [
+              0.9912,
+              1.0
+            ],
+            "auprc": 0.9914,
+            "auprc_ci95": [
+              0.9691,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              0.6053,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj1_topq_pca": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj1_topq_sae": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "serine_protease": {
+        "n_train_pos": 40,
+        "n_test_pos": 18,
+        "n_test_neg": 120,
+        "methods": {
+          "Profile_HMM_pyhmmer": {
+            "auroc": 0.9995,
+            "auroc_ci95": [
+              0.9972,
+              1.0
+            ],
+            "auprc": 0.9971,
+            "auprc_ci95": [
+              0.9824,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              0.8333,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "ESM_kNN_Raw": {
+            "auroc": 0.969,
+            "auroc_ci95": [
+              0.9231,
+              0.9981
+            ],
+            "auprc": 0.9083,
+            "auprc_ci95": [
+              0.7969,
+              0.9886
+            ],
+            "sens_at_1pct_fpr": 0.7778,
+            "sens_at_1pct_fpr_ci95": [
+              0.5556,
+              0.9444
+            ],
+            "sens_at_5pct_fpr": 0.8889,
+            "sens_at_5pct_fpr_ci95": [
+              0.7222,
+              1.0
+            ]
+          },
+          "ESM_kNN_Projected": {
+            "auroc": 0.9921,
+            "auroc_ci95": [
+              0.9782,
+              1.0
+            ],
+            "auprc": 0.9637,
+            "auprc_ci95": [
+              0.8997,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 0.8889,
+            "sens_at_1pct_fpr_ci95": [
+              0.7222,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 0.8889,
+            "sens_at_5pct_fpr_ci95": [
+              0.7222,
+              1.0
+            ]
+          },
+          "Raw_Topq_MIL_Probe": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Proj_Topq_MIL_Probe": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Vanilla_SAE_Topq": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "CAS_SAE_Contrastive": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "CAS_SAE_LR": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj0_mean_raw": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj0_mean_pca": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj0_mean_sae": {
+            "auroc": 0.9991,
+            "auroc_ci95": [
+              0.9958,
+              1.0
+            ],
+            "auprc": 0.994,
+            "auprc_ci95": [
+              0.975,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              0.7778,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj0_topq_raw": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj0_topq_pca": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj0_topq_sae": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj1_mean_raw": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj1_mean_pca": {
+            "auroc": 0.9995,
+            "auroc_ci95": [
+              0.9972,
+              1.0
+            ],
+            "auprc": 0.9971,
+            "auprc_ci95": [
+              0.9837,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              0.8889,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj1_mean_sae": {
+            "auroc": 0.9995,
+            "auroc_ci95": [
+              0.9972,
+              1.0
+            ],
+            "auprc": 0.9971,
+            "auprc_ci95": [
+              0.9835,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              0.8889,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj1_topq_raw": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj1_topq_pca": {
+            "auroc": 0.9972,
+            "auroc_ci95": [
+              0.9889,
+              1.0
+            ],
+            "auprc": 0.9796,
+            "auprc_ci95": [
+              0.9225,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              0.5,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj1_topq_sae": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "protein_kinase": {
+        "n_train_pos": 40,
+        "n_test_pos": 32,
+        "n_test_neg": 120,
+        "methods": {
+          "Profile_HMM_pyhmmer": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "ESM_kNN_Raw": {
+            "auroc": 0.9919,
+            "auroc_ci95": [
+              0.9786,
+              1.0
+            ],
+            "auprc": 0.978,
+            "auprc_ci95": [
+              0.9455,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 0.9375,
+            "sens_at_1pct_fpr_ci95": [
+              0.7812,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 0.9375,
+            "sens_at_5pct_fpr_ci95": [
+              0.8438,
+              1.0
+            ]
+          },
+          "ESM_kNN_Projected": {
+            "auroc": 0.9992,
+            "auroc_ci95": [
+              0.9961,
+              1.0
+            ],
+            "auprc": 0.9971,
+            "auprc_ci95": [
+              0.9858,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              0.8125,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Raw_Topq_MIL_Probe": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Proj_Topq_MIL_Probe": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Vanilla_SAE_Topq": {
+            "auroc": 0.9974,
+            "auroc_ci95": [
+              0.9914,
+              1.0
+            ],
+            "auprc": 0.9889,
+            "auprc_ci95": [
+              0.9643,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              0.5625,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "CAS_SAE_Contrastive": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "CAS_SAE_LR": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj0_mean_raw": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj0_mean_pca": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj0_mean_sae": {
+            "auroc": 0.9826,
+            "auroc_ci95": [
+              0.9586,
+              1.0
+            ],
+            "auprc": 0.8619,
+            "auprc_ci95": [
+              0.7213,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 0.375,
+            "sens_at_1pct_fpr_ci95": [
+              0.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              0.5625,
+              1.0
+            ]
+          },
+          "Fac_proj0_topq_raw": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj0_topq_pca": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj0_topq_sae": {
+            "auroc": 0.9974,
+            "auroc_ci95": [
+              0.9906,
+              1.0
+            ],
+            "auprc": 0.9889,
+            "auprc_ci95": [
+              0.9613,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              0.5938,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj1_mean_raw": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj1_mean_pca": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj1_mean_sae": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj1_topq_raw": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj1_topq_pca": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj1_topq_sae": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "sdr_dehydrogenase": {
+        "n_train_pos": 40,
+        "n_test_pos": 40,
+        "n_test_neg": 120,
+        "methods": {
+          "Profile_HMM_pyhmmer": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "ESM_kNN_Raw": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "ESM_kNN_Projected": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Raw_Topq_MIL_Probe": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Proj_Topq_MIL_Probe": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Vanilla_SAE_Topq": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "CAS_SAE_Contrastive": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "CAS_SAE_LR": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj0_mean_raw": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj0_mean_pca": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj0_mean_sae": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj0_topq_raw": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj0_topq_pca": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj0_topq_sae": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj1_mean_raw": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj1_mean_pca": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj1_mean_sae": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj1_topq_raw": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj1_topq_pca": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj1_topq_sae": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "thioredoxin": {
+        "n_train_pos": 29,
+        "n_test_pos": 40,
+        "n_test_neg": 120,
+        "methods": {
+          "Profile_HMM_pyhmmer": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "ESM_kNN_Raw": {
+            "auroc": 0.9958,
+            "auroc_ci95": [
+              0.985,
+              1.0
+            ],
+            "auprc": 0.9836,
+            "auprc_ci95": [
+              0.9436,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              0.3994,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "ESM_kNN_Projected": {
+            "auroc": 0.9998,
+            "auroc_ci95": [
+              0.9988,
+              1.0
+            ],
+            "auprc": 0.9994,
+            "auprc_ci95": [
+              0.9965,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              0.95,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Raw_Topq_MIL_Probe": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Proj_Topq_MIL_Probe": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Vanilla_SAE_Topq": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "CAS_SAE_Contrastive": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "CAS_SAE_LR": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj0_mean_raw": {
+            "auroc": 0.9992,
+            "auroc_ci95": [
+              0.9962,
+              1.0
+            ],
+            "auprc": 0.9975,
+            "auprc_ci95": [
+              0.9889,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              0.825,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj0_mean_pca": {
+            "auroc": 0.9992,
+            "auroc_ci95": [
+              0.9962,
+              1.0
+            ],
+            "auprc": 0.9975,
+            "auprc_ci95": [
+              0.9889,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              0.825,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj0_mean_sae": {
+            "auroc": 0.9946,
+            "auroc_ci95": [
+              0.9835,
+              1.0
+            ],
+            "auprc": 0.9803,
+            "auprc_ci95": [
+              0.9422,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 0.825,
+            "sens_at_1pct_fpr_ci95": [
+              0.425,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj0_topq_raw": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj0_topq_pca": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj0_topq_sae": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj1_mean_raw": {
+            "auroc": 0.9992,
+            "auroc_ci95": [
+              0.9967,
+              1.0
+            ],
+            "auprc": 0.9975,
+            "auprc_ci95": [
+              0.9896,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              0.825,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj1_mean_pca": {
+            "auroc": 0.9985,
+            "auroc_ci95": [
+              0.9944,
+              1.0
+            ],
+            "auprc": 0.9954,
+            "auprc_ci95": [
+              0.9826,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              0.75,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj1_mean_sae": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj1_topq_raw": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj1_topq_pca": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj1_topq_sae": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          }
+        }
+      },
+      "response_regulator": {
+        "n_train_pos": 40,
+        "n_test_pos": 40,
+        "n_test_neg": 120,
+        "methods": {
+          "Profile_HMM_pyhmmer": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "ESM_kNN_Raw": {
+            "auroc": 0.8673,
+            "auroc_ci95": [
+              0.8125,
+              0.9221
+            ],
+            "auprc": 0.7737,
+            "auprc_ci95": [
+              0.6769,
+              0.8635
+            ],
+            "sens_at_1pct_fpr": 0.55,
+            "sens_at_1pct_fpr_ci95": [
+              0.35,
+              0.7
+            ],
+            "sens_at_5pct_fpr": 0.55,
+            "sens_at_5pct_fpr_ci95": [
+              0.4,
+              0.725
+            ]
+          },
+          "ESM_kNN_Projected": {
+            "auroc": 0.9779,
+            "auroc_ci95": [
+              0.9577,
+              0.9917
+            ],
+            "auprc": 0.9393,
+            "auprc_ci95": [
+              0.8861,
+              0.9763
+            ],
+            "sens_at_1pct_fpr": 0.675,
+            "sens_at_1pct_fpr_ci95": [
+              0.5,
+              0.825
+            ],
+            "sens_at_5pct_fpr": 0.825,
+            "sens_at_5pct_fpr_ci95": [
+              0.625,
+              0.975
+            ]
+          },
+          "Raw_Topq_MIL_Probe": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Proj_Topq_MIL_Probe": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Vanilla_SAE_Topq": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "CAS_SAE_Contrastive": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "CAS_SAE_LR": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj0_mean_raw": {
+            "auroc": 0.9513,
+            "auroc_ci95": [
+              0.9123,
+              0.9827
+            ],
+            "auprc": 0.9023,
+            "auprc_ci95": [
+              0.8305,
+              0.961
+            ],
+            "sens_at_1pct_fpr": 0.6,
+            "sens_at_1pct_fpr_ci95": [
+              0.45,
+              0.825
+            ],
+            "sens_at_5pct_fpr": 0.8,
+            "sens_at_5pct_fpr_ci95": [
+              0.55,
+              0.975
+            ]
+          },
+          "Fac_proj0_mean_pca": {
+            "auroc": 0.9715,
+            "auroc_ci95": [
+              0.9467,
+              0.9904
+            ],
+            "auprc": 0.9361,
+            "auprc_ci95": [
+              0.8832,
+              0.9782
+            ],
+            "sens_at_1pct_fpr": 0.65,
+            "sens_at_1pct_fpr_ci95": [
+              0.475,
+              0.95
+            ],
+            "sens_at_5pct_fpr": 0.9,
+            "sens_at_5pct_fpr_ci95": [
+              0.75,
+              0.975
+            ]
+          },
+          "Fac_proj0_mean_sae": {
+            "auroc": 0.9994,
+            "auroc_ci95": [
+              0.9975,
+              1.0
+            ],
+            "auprc": 0.9981,
+            "auprc_ci95": [
+              0.9924,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              0.875,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj0_topq_raw": {
+            "auroc": 0.9962,
+            "auroc_ci95": [
+              0.9902,
+              1.0
+            ],
+            "auprc": 0.9887,
+            "auprc_ci95": [
+              0.971,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 0.9,
+            "sens_at_1pct_fpr_ci95": [
+              0.7,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              0.925,
+              1.0
+            ]
+          },
+          "Fac_proj0_topq_pca": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj0_topq_sae": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj1_mean_raw": {
+            "auroc": 0.9498,
+            "auroc_ci95": [
+              0.9083,
+              0.98
+            ],
+            "auprc": 0.9011,
+            "auprc_ci95": [
+              0.8327,
+              0.9573
+            ],
+            "sens_at_1pct_fpr": 0.6,
+            "sens_at_1pct_fpr_ci95": [
+              0.45,
+              0.8
+            ],
+            "sens_at_5pct_fpr": 0.8,
+            "sens_at_5pct_fpr_ci95": [
+              0.575,
+              0.95
+            ]
+          },
+          "Fac_proj1_mean_pca": {
+            "auroc": 0.9702,
+            "auroc_ci95": [
+              0.9427,
+              0.9906
+            ],
+            "auprc": 0.9344,
+            "auprc_ci95": [
+              0.8803,
+              0.9771
+            ],
+            "sens_at_1pct_fpr": 0.625,
+            "sens_at_1pct_fpr_ci95": [
+              0.5,
+              0.925
+            ],
+            "sens_at_5pct_fpr": 0.9,
+            "sens_at_5pct_fpr_ci95": [
+              0.7,
+              0.975
+            ]
+          },
+          "Fac_proj1_mean_sae": {
+            "auroc": 0.9996,
+            "auroc_ci95": [
+              0.9979,
+              1.0
+            ],
+            "auprc": 0.9988,
+            "auprc_ci95": [
+              0.9937,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              0.9,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj1_topq_raw": {
+            "auroc": 0.9975,
+            "auroc_ci95": [
+              0.9919,
+              1.0
+            ],
+            "auprc": 0.9929,
+            "auprc_ci95": [
+              0.9778,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 0.925,
+            "sens_at_1pct_fpr_ci95": [
+              0.825,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              0.9,
+              1.0
+            ]
+          },
+          "Fac_proj1_topq_pca": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "Fac_proj1_topq_sae": {
+            "auroc": 1.0,
+            "auroc_ci95": [
+              1.0,
+              1.0
+            ],
+            "auprc": 1.0,
+            "auprc_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_1pct_fpr": 1.0,
+            "sens_at_1pct_fpr_ci95": [
+              1.0,
+              1.0
+            ],
+            "sens_at_5pct_fpr": 1.0,
+            "sens_at_5pct_fpr_ci95": [
+              1.0,
+              1.0
+            ]
+          }
+        }
+      }
+    }
+  },
+  "per_family_exp3": {
+    "globin": {
+      "n_annotated_remote": 37,
+      "methods": {
+        "RepNorm_Pos": {
+          "auroc": 0.1939,
+          "auroc_ci95": [
+            0.177,
+            0.2143
+          ],
+          "auprc": 0.0314,
+          "auprc_ci95": [
+            0.0282,
+            0.0351
+          ],
+          "top10_enrich": 0.0373,
+          "top10_enrich_ci95": [
+            0.0,
+            0.112
+          ],
+          "prec_at_10": 0.0027,
+          "prec_at_10_ci95": [
+            0.0,
+            0.0081
+          ]
+        },
+        "RepNorm_Flipped": {
+          "auroc": 0.8061,
+          "auroc_ci95": [
+            0.7854,
+            0.8242
+          ],
+          "auprc": 0.1585,
+          "auprc_ci95": [
+            0.1421,
+            0.1765
+          ],
+          "top10_enrich": 3.4433,
+          "top10_enrich_ci95": [
+            3.0307,
+            3.9254
+          ],
+          "prec_at_10": 0.0973,
+          "prec_at_10_ci95": [
+            0.0703,
+            0.1243
+          ]
+        },
+        "AA_Propensity": {
+          "auroc": 0.5589,
+          "auroc_ci95": [
+            0.5049,
+            0.613
+          ],
+          "auprc": 0.1371,
+          "auprc_ci95": [
+            0.1049,
+            0.1725
+          ],
+          "top10_enrich": 1.9459,
+          "top10_enrich_ci95": [
+            1.4221,
+            2.4899
+          ],
+          "prec_at_10": 0.1297,
+          "prec_at_10_ci95": [
+            0.1054,
+            0.1514
+          ]
+        },
+        "LinearProbe_Saliency": {
+          "auroc": 0.5409,
+          "auroc_ci95": [
+            0.4746,
+            0.6092
+          ],
+          "auprc": 0.0938,
+          "auprc_ci95": [
+            0.0739,
+            0.114
+          ],
+          "top10_enrich": 1.8242,
+          "top10_enrich_ci95": [
+            1.3363,
+            2.3233
+          ],
+          "prec_at_10": 0.0622,
+          "prec_at_10_ci95": [
+            0.0351,
+            0.0946
+          ]
+        },
+        "Proj_Topq_MIL_Saliency": {
+          "auroc": 0.6621,
+          "auroc_ci95": [
+            0.6209,
+            0.7035
+          ],
+          "auprc": 0.1135,
+          "auprc_ci95": [
+            0.0962,
+            0.1312
+          ],
+          "top10_enrich": 2.3322,
+          "top10_enrich_ci95": [
+            2.0268,
+            2.6868
+          ],
+          "prec_at_10": 0.1,
+          "prec_at_10_ci95": [
+            0.0811,
+            0.1189
+          ]
+        },
+        "Vanilla_SAE_Topq": {
+          "auroc": 0.4839,
+          "auroc_ci95": [
+            0.454,
+            0.514
+          ],
+          "auprc": 0.0537,
+          "auprc_ci95": [
+            0.0488,
+            0.059
+          ],
+          "top10_enrich": 0.4677,
+          "top10_enrich_ci95": [
+            0.3064,
+            0.6471
+          ],
+          "prec_at_10": 0.0297,
+          "prec_at_10_ci95": [
+            0.0162,
+            0.0459
+          ]
+        },
+        "CAS_SAE_PureSAE": {
+          "auroc": 0.4595,
+          "auroc_ci95": [
+            0.4312,
+            0.4917
+          ],
+          "auprc": 0.0549,
+          "auprc_ci95": [
+            0.0501,
+            0.0593
+          ],
+          "top10_enrich": 0.9982,
+          "top10_enrich_ci95": [
+            0.7947,
+            1.2182
+          ],
+          "prec_at_10": 0.0514,
+          "prec_at_10_ci95": [
+            0.0351,
+            0.0676
+          ]
+        },
+        "CAS_SAE_OrthEnergyOnly": {
+          "auroc": 0.843,
+          "auroc_ci95": [
+            0.8157,
+            0.8681
+          ],
+          "auprc": 0.3174,
+          "auprc_ci95": [
+            0.2845,
+            0.3552
+          ],
+          "top10_enrich": 4.5185,
+          "top10_enrich_ci95": [
+            4.0371,
+            5.0087
+          ],
+          "prec_at_10": 0.273,
+          "prec_at_10_ci95": [
+            0.227,
+            0.327
+          ]
+        },
+        "CAS_SAE_Full": {
+          "auroc": 0.7079,
+          "auroc_ci95": [
+            0.6921,
+            0.7236
+          ],
+          "auprc": 0.107,
+          "auprc_ci95": [
+            0.1005,
+            0.1125
+          ],
+          "top10_enrich": 2.5484,
+          "top10_enrich_ci95": [
+            2.2711,
+            2.8384
+          ],
+          "prec_at_10": 0.1216,
+          "prec_at_10_ci95": [
+            0.1027,
+            0.1405
+          ]
+        }
+      }
+    },
+    "serine_protease": {
+      "n_annotated_remote": 18,
+      "methods": {
+        "RepNorm_Pos": {
+          "auroc": 0.287,
+          "auroc_ci95": [
+            0.2355,
+            0.3437
+          ],
+          "auprc": 0.0107,
+          "auprc_ci95": [
+            0.0087,
+            0.0131
+          ],
+          "top10_enrich": 0.0,
+          "top10_enrich_ci95": [
+            0.0,
+            0.0
+          ],
+          "prec_at_10": 0.0,
+          "prec_at_10_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "RepNorm_Flipped": {
+          "auroc": 0.713,
+          "auroc_ci95": [
+            0.6504,
+            0.7635
+          ],
+          "auprc": 0.0312,
+          "auprc_ci95": [
+            0.0244,
+            0.0377
+          ],
+          "top10_enrich": 1.1922,
+          "top10_enrich_ci95": [
+            0.4565,
+            2.1507
+          ],
+          "prec_at_10": 0.0,
+          "prec_at_10_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "AA_Propensity": {
+          "auroc": 0.4794,
+          "auroc_ci95": [
+            0.4421,
+            0.5189
+          ],
+          "auprc": 0.0138,
+          "auprc_ci95": [
+            0.0126,
+            0.015
+          ],
+          "top10_enrich": 0.0,
+          "top10_enrich_ci95": [
+            0.0,
+            0.0
+          ],
+          "prec_at_10": 0.0,
+          "prec_at_10_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "LinearProbe_Saliency": {
+          "auroc": 0.6644,
+          "auroc_ci95": [
+            0.6032,
+            0.7193
+          ],
+          "auprc": 0.0463,
+          "auprc_ci95": [
+            0.0305,
+            0.0665
+          ],
+          "top10_enrich": 2.0151,
+          "top10_enrich_ci95": [
+            1.2808,
+            2.7521
+          ],
+          "prec_at_10": 0.0333,
+          "prec_at_10_ci95": [
+            0.0167,
+            0.0556
+          ]
+        },
+        "Proj_Topq_MIL_Saliency": {
+          "auroc": 0.5851,
+          "auroc_ci95": [
+            0.5363,
+            0.6354
+          ],
+          "auprc": 0.0274,
+          "auprc_ci95": [
+            0.0187,
+            0.0403
+          ],
+          "top10_enrich": 1.0999,
+          "top10_enrich_ci95": [
+            0.5479,
+            1.8337
+          ],
+          "prec_at_10": 0.0111,
+          "prec_at_10_ci95": [
+            0.0,
+            0.0278
+          ]
+        },
+        "Vanilla_SAE_Topq": {
+          "auroc": 0.9522,
+          "auroc_ci95": [
+            0.9331,
+            0.9671
+          ],
+          "auprc": 0.1932,
+          "auprc_ci95": [
+            0.1697,
+            0.2175
+          ],
+          "top10_enrich": 8.5052,
+          "top10_enrich_ci95": [
+            7.8445,
+            9.2347
+          ],
+          "prec_at_10": 0.1556,
+          "prec_at_10_ci95": [
+            0.1333,
+            0.1778
+          ]
+        },
+        "CAS_SAE_PureSAE": {
+          "auroc": 0.9187,
+          "auroc_ci95": [
+            0.8998,
+            0.9345
+          ],
+          "auprc": 0.1194,
+          "auprc_ci95": [
+            0.109,
+            0.1296
+          ],
+          "top10_enrich": 7.1313,
+          "top10_enrich_ci95": [
+            6.1749,
+            8.0213
+          ],
+          "prec_at_10": 0.0833,
+          "prec_at_10_ci95": [
+            0.0556,
+            0.1056
+          ]
+        },
+        "CAS_SAE_OrthEnergyOnly": {
+          "auroc": 0.8642,
+          "auroc_ci95": [
+            0.8298,
+            0.8926
+          ],
+          "auprc": 0.0882,
+          "auprc_ci95": [
+            0.0645,
+            0.1169
+          ],
+          "top10_enrich": 5.3971,
+          "top10_enrich_ci95": [
+            4.1102,
+            6.4782
+          ],
+          "prec_at_10": 0.0444,
+          "prec_at_10_ci95": [
+            0.0167,
+            0.0722
+          ]
+        },
+        "CAS_SAE_Full": {
+          "auroc": 0.9179,
+          "auroc_ci95": [
+            0.9015,
+            0.9322
+          ],
+          "auprc": 0.1233,
+          "auprc_ci95": [
+            0.1084,
+            0.1367
+          ],
+          "top10_enrich": 7.0458,
+          "top10_enrich_ci95": [
+            6.23,
+            7.8071
+          ],
+          "prec_at_10": 0.0889,
+          "prec_at_10_ci95": [
+            0.0611,
+            0.1222
+          ]
+        }
+      }
+    },
+    "protein_kinase": {
+      "n_annotated_remote": 31,
+      "methods": {
+        "RepNorm_Pos": {
+          "auroc": 0.2764,
+          "auroc_ci95": [
+            0.2553,
+            0.299
+          ],
+          "auprc": 0.0215,
+          "auprc_ci95": [
+            0.0199,
+            0.0228
+          ],
+          "top10_enrich": 0.0,
+          "top10_enrich_ci95": [
+            0.0,
+            0.0
+          ],
+          "prec_at_10": 0.0,
+          "prec_at_10_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "RepNorm_Flipped": {
+          "auroc": 0.7236,
+          "auroc_ci95": [
+            0.7011,
+            0.7455
+          ],
+          "auprc": 0.0738,
+          "auprc_ci95": [
+            0.0633,
+            0.0863
+          ],
+          "top10_enrich": 1.5427,
+          "top10_enrich_ci95": [
+            1.1959,
+            1.9412
+          ],
+          "prec_at_10": 0.0484,
+          "prec_at_10_ci95": [
+            0.0257,
+            0.071
+          ]
+        },
+        "AA_Propensity": {
+          "auroc": 0.4423,
+          "auroc_ci95": [
+            0.4144,
+            0.4765
+          ],
+          "auprc": 0.031,
+          "auprc_ci95": [
+            0.028,
+            0.0346
+          ],
+          "top10_enrich": 0.5499,
+          "top10_enrich_ci95": [
+            0.3176,
+            0.8083
+          ],
+          "prec_at_10": 0.0161,
+          "prec_at_10_ci95": [
+            0.0032,
+            0.029
+          ]
+        },
+        "LinearProbe_Saliency": {
+          "auroc": 0.7674,
+          "auroc_ci95": [
+            0.7321,
+            0.7948
+          ],
+          "auprc": 0.0799,
+          "auprc_ci95": [
+            0.0699,
+            0.0908
+          ],
+          "top10_enrich": 1.736,
+          "top10_enrich_ci95": [
+            1.2994,
+            2.1451
+          ],
+          "prec_at_10": 0.0516,
+          "prec_at_10_ci95": [
+            0.029,
+            0.0806
+          ]
+        },
+        "Proj_Topq_MIL_Saliency": {
+          "auroc": 0.6052,
+          "auroc_ci95": [
+            0.5553,
+            0.646
+          ],
+          "auprc": 0.046,
+          "auprc_ci95": [
+            0.0409,
+            0.0501
+          ],
+          "top10_enrich": 1.2721,
+          "top10_enrich_ci95": [
+            1.0118,
+            1.5046
+          ],
+          "prec_at_10": 0.0129,
+          "prec_at_10_ci95": [
+            0.0,
+            0.029
+          ]
+        },
+        "Vanilla_SAE_Topq": {
+          "auroc": 0.7868,
+          "auroc_ci95": [
+            0.7559,
+            0.8142
+          ],
+          "auprc": 0.1224,
+          "auprc_ci95": [
+            0.1054,
+            0.1392
+          ],
+          "top10_enrich": 2.6919,
+          "top10_enrich_ci95": [
+            2.2058,
+            3.2807
+          ],
+          "prec_at_10": 0.1032,
+          "prec_at_10_ci95": [
+            0.0903,
+            0.1194
+          ]
+        },
+        "CAS_SAE_PureSAE": {
+          "auroc": 0.8204,
+          "auroc_ci95": [
+            0.7866,
+            0.846
+          ],
+          "auprc": 0.1031,
+          "auprc_ci95": [
+            0.0895,
+            0.1168
+          ],
+          "top10_enrich": 2.3461,
+          "top10_enrich_ci95": [
+            1.7126,
+            3.134
+          ],
+          "prec_at_10": 0.0742,
+          "prec_at_10_ci95": [
+            0.0581,
+            0.0903
+          ]
+        },
+        "CAS_SAE_OrthEnergyOnly": {
+          "auroc": 0.7483,
+          "auroc_ci95": [
+            0.7179,
+            0.7779
+          ],
+          "auprc": 0.0833,
+          "auprc_ci95": [
+            0.0692,
+            0.1005
+          ],
+          "top10_enrich": 1.6847,
+          "top10_enrich_ci95": [
+            1.2769,
+            2.096
+          ],
+          "prec_at_10": 0.0581,
+          "prec_at_10_ci95": [
+            0.0355,
+            0.0807
+          ]
+        },
+        "CAS_SAE_Full": {
+          "auroc": 0.8068,
+          "auroc_ci95": [
+            0.7772,
+            0.8315
+          ],
+          "auprc": 0.1069,
+          "auprc_ci95": [
+            0.0888,
+            0.1244
+          ],
+          "top10_enrich": 1.825,
+          "top10_enrich_ci95": [
+            1.3348,
+            2.3442
+          ],
+          "prec_at_10": 0.0613,
+          "prec_at_10_ci95": [
+            0.0452,
+            0.0774
+          ]
+        }
+      }
+    },
+    "sdr_dehydrogenase": {
+      "n_annotated_remote": 40,
+      "methods": {
+        "RepNorm_Pos": {
+          "auroc": 0.3482,
+          "auroc_ci95": [
+            0.3191,
+            0.379
+          ],
+          "auprc": 0.0624,
+          "auprc_ci95": [
+            0.0533,
+            0.0723
+          ],
+          "top10_enrich": 0.0955,
+          "top10_enrich_ci95": [
+            0.0276,
+            0.1703
+          ],
+          "prec_at_10": 0.0,
+          "prec_at_10_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "RepNorm_Flipped": {
+          "auroc": 0.6518,
+          "auroc_ci95": [
+            0.6209,
+            0.6826
+          ],
+          "auprc": 0.1276,
+          "auprc_ci95": [
+            0.1115,
+            0.1457
+          ],
+          "top10_enrich": 1.3501,
+          "top10_enrich_ci95": [
+            1.057,
+            1.6661
+          ],
+          "prec_at_10": 0.0775,
+          "prec_at_10_ci95": [
+            0.0549,
+            0.1075
+          ]
+        },
+        "AA_Propensity": {
+          "auroc": 0.5047,
+          "auroc_ci95": [
+            0.4806,
+            0.5301
+          ],
+          "auprc": 0.0907,
+          "auprc_ci95": [
+            0.0764,
+            0.1042
+          ],
+          "top10_enrich": 0.8247,
+          "top10_enrich_ci95": [
+            0.6365,
+            1.0044
+          ],
+          "prec_at_10": 0.065,
+          "prec_at_10_ci95": [
+            0.04,
+            0.095
+          ]
+        },
+        "LinearProbe_Saliency": {
+          "auroc": 0.6207,
+          "auroc_ci95": [
+            0.5979,
+            0.6418
+          ],
+          "auprc": 0.1293,
+          "auprc_ci95": [
+            0.1126,
+            0.1467
+          ],
+          "top10_enrich": 1.1359,
+          "top10_enrich_ci95": [
+            0.8344,
+            1.4843
+          ],
+          "prec_at_10": 0.11,
+          "prec_at_10_ci95": [
+            0.0825,
+            0.14
+          ]
+        },
+        "Proj_Topq_MIL_Saliency": {
+          "auroc": 0.3653,
+          "auroc_ci95": [
+            0.3204,
+            0.4131
+          ],
+          "auprc": 0.0647,
+          "auprc_ci95": [
+            0.0573,
+            0.0712
+          ],
+          "top10_enrich": 0.2984,
+          "top10_enrich_ci95": [
+            0.119,
+            0.506
+          ],
+          "prec_at_10": 0.0275,
+          "prec_at_10_ci95": [
+            0.0125,
+            0.0451
+          ]
+        },
+        "Vanilla_SAE_Topq": {
+          "auroc": 0.817,
+          "auroc_ci95": [
+            0.7985,
+            0.8341
+          ],
+          "auprc": 0.2696,
+          "auprc_ci95": [
+            0.2312,
+            0.3072
+          ],
+          "top10_enrich": 3.4937,
+          "top10_enrich_ci95": [
+            3.0955,
+            3.9093
+          ],
+          "prec_at_10": 0.285,
+          "prec_at_10_ci95": [
+            0.2225,
+            0.3425
+          ]
+        },
+        "CAS_SAE_PureSAE": {
+          "auroc": 0.8117,
+          "auroc_ci95": [
+            0.7947,
+            0.8291
+          ],
+          "auprc": 0.2639,
+          "auprc_ci95": [
+            0.2306,
+            0.2971
+          ],
+          "top10_enrich": 3.1641,
+          "top10_enrich_ci95": [
+            2.768,
+            3.5611
+          ],
+          "prec_at_10": 0.345,
+          "prec_at_10_ci95": [
+            0.28,
+            0.4101
+          ]
+        },
+        "CAS_SAE_OrthEnergyOnly": {
+          "auroc": 0.6917,
+          "auroc_ci95": [
+            0.6491,
+            0.7342
+          ],
+          "auprc": 0.1608,
+          "auprc_ci95": [
+            0.1368,
+            0.1859
+          ],
+          "top10_enrich": 2.047,
+          "top10_enrich_ci95": [
+            1.5941,
+            2.5348
+          ],
+          "prec_at_10": 0.1125,
+          "prec_at_10_ci95": [
+            0.0825,
+            0.1475
+          ]
+        },
+        "CAS_SAE_Full": {
+          "auroc": 0.7791,
+          "auroc_ci95": [
+            0.7499,
+            0.8064
+          ],
+          "auprc": 0.232,
+          "auprc_ci95": [
+            0.2018,
+            0.2596
+          ],
+          "top10_enrich": 3.0794,
+          "top10_enrich_ci95": [
+            2.5952,
+            3.5874
+          ],
+          "prec_at_10": 0.2575,
+          "prec_at_10_ci95": [
+            0.2125,
+            0.3
+          ]
+        }
+      }
+    },
+    "thioredoxin": {
+      "n_annotated_remote": 40,
+      "methods": {
+        "RepNorm_Pos": {
+          "auroc": 0.127,
+          "auroc_ci95": [
+            0.1159,
+            0.1378
+          ],
+          "auprc": 0.0135,
+          "auprc_ci95": [
+            0.0119,
+            0.0149
+          ],
+          "top10_enrich": 0.0,
+          "top10_enrich_ci95": [
+            0.0,
+            0.0
+          ],
+          "prec_at_10": 0.0,
+          "prec_at_10_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "RepNorm_Flipped": {
+          "auroc": 0.873,
+          "auroc_ci95": [
+            0.862,
+            0.8837
+          ],
+          "auprc": 0.0915,
+          "auprc_ci95": [
+            0.0788,
+            0.1039
+          ],
+          "top10_enrich": 2.9221,
+          "top10_enrich_ci95": [
+            1.9423,
+            3.8414
+          ],
+          "prec_at_10": 0.02,
+          "prec_at_10_ci95": [
+            0.0075,
+            0.035
+          ]
+        },
+        "AA_Propensity": {
+          "auroc": 0.5288,
+          "auroc_ci95": [
+            0.4881,
+            0.5692
+          ],
+          "auprc": 0.0309,
+          "auprc_ci95": [
+            0.0283,
+            0.0334
+          ],
+          "top10_enrich": 0.0986,
+          "top10_enrich_ci95": [
+            0.0,
+            0.2472
+          ],
+          "prec_at_10": 0.0,
+          "prec_at_10_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "LinearProbe_Saliency": {
+          "auroc": 0.5205,
+          "auroc_ci95": [
+            0.4875,
+            0.5553
+          ],
+          "auprc": 0.0401,
+          "auprc_ci95": [
+            0.0228,
+            0.0644
+          ],
+          "top10_enrich": 0.1628,
+          "top10_enrich_ci95": [
+            0.0,
+            0.4067
+          ],
+          "prec_at_10": 0.005,
+          "prec_at_10_ci95": [
+            0.0,
+            0.0125
+          ]
+        },
+        "Proj_Topq_MIL_Saliency": {
+          "auroc": 0.1736,
+          "auroc_ci95": [
+            0.1426,
+            0.2069
+          ],
+          "auprc": 0.0223,
+          "auprc_ci95": [
+            0.0133,
+            0.0352
+          ],
+          "top10_enrich": 0.1628,
+          "top10_enrich_ci95": [
+            0.0,
+            0.4072
+          ],
+          "prec_at_10": 0.005,
+          "prec_at_10_ci95": [
+            0.0,
+            0.0125
+          ]
+        },
+        "Vanilla_SAE_Topq": {
+          "auroc": 0.933,
+          "auroc_ci95": [
+            0.9189,
+            0.9447
+          ],
+          "auprc": 0.2555,
+          "auprc_ci95": [
+            0.2291,
+            0.2823
+          ],
+          "top10_enrich": 7.3125,
+          "top10_enrich_ci95": [
+            6.7209,
+            7.9571
+          ],
+          "prec_at_10": 0.2275,
+          "prec_at_10_ci95": [
+            0.2125,
+            0.2425
+          ]
+        },
+        "CAS_SAE_PureSAE": {
+          "auroc": 0.9478,
+          "auroc_ci95": [
+            0.9388,
+            0.9551
+          ],
+          "auprc": 0.2559,
+          "auprc_ci95": [
+            0.2257,
+            0.2845
+          ],
+          "top10_enrich": 7.9004,
+          "top10_enrich_ci95": [
+            7.4191,
+            8.399
+          ],
+          "prec_at_10": 0.2125,
+          "prec_at_10_ci95": [
+            0.1775,
+            0.245
+          ]
+        },
+        "CAS_SAE_OrthEnergyOnly": {
+          "auroc": 0.8802,
+          "auroc_ci95": [
+            0.8617,
+            0.8985
+          ],
+          "auprc": 0.1102,
+          "auprc_ci95": [
+            0.0916,
+            0.1291
+          ],
+          "top10_enrich": 4.0375,
+          "top10_enrich_ci95": [
+            2.8963,
+            5.0962
+          ],
+          "prec_at_10": 0.05,
+          "prec_at_10_ci95": [
+            0.0275,
+            0.075
+          ]
+        },
+        "CAS_SAE_Full": {
+          "auroc": 0.9499,
+          "auroc_ci95": [
+            0.9425,
+            0.9566
+          ],
+          "auprc": 0.255,
+          "auprc_ci95": [
+            0.2215,
+            0.2862
+          ],
+          "top10_enrich": 8.3636,
+          "top10_enrich_ci95": [
+            7.7991,
+            8.8696
+          ],
+          "prec_at_10": 0.2,
+          "prec_at_10_ci95": [
+            0.1675,
+            0.2325
+          ]
+        }
+      }
+    },
+    "response_regulator": {
+      "n_annotated_remote": 7,
+      "methods": {
+        "RepNorm_Pos": {
+          "auroc": 0.2551,
+          "auroc_ci95": [
+            0.2372,
+            0.2728
+          ],
+          "auprc": 0.01,
+          "auprc_ci95": [
+            0.0093,
+            0.011
+          ],
+          "top10_enrich": 0.0,
+          "top10_enrich_ci95": [
+            0.0,
+            0.0
+          ],
+          "prec_at_10": 0.0,
+          "prec_at_10_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "RepNorm_Flipped": {
+          "auroc": 0.7449,
+          "auroc_ci95": [
+            0.7256,
+            0.7618
+          ],
+          "auprc": 0.0319,
+          "auprc_ci95": [
+            0.0297,
+            0.0345
+          ],
+          "top10_enrich": 0.4638,
+          "top10_enrich_ci95": [
+            0.0,
+            1.3915
+          ],
+          "prec_at_10": 0.0,
+          "prec_at_10_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "AA_Propensity": {
+          "auroc": 0.6413,
+          "auroc_ci95": [
+            0.6301,
+            0.651
+          ],
+          "auprc": 0.0298,
+          "auprc_ci95": [
+            0.0278,
+            0.032
+          ],
+          "top10_enrich": 0.0,
+          "top10_enrich_ci95": [
+            0.0,
+            0.0
+          ],
+          "prec_at_10": 0.0,
+          "prec_at_10_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "LinearProbe_Saliency": {
+          "auroc": 0.6011,
+          "auroc_ci95": [
+            0.5423,
+            0.6668
+          ],
+          "auprc": 0.0196,
+          "auprc_ci95": [
+            0.0169,
+            0.0233
+          ],
+          "top10_enrich": 0.0,
+          "top10_enrich_ci95": [
+            0.0,
+            0.0
+          ],
+          "prec_at_10": 0.0,
+          "prec_at_10_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "Proj_Topq_MIL_Saliency": {
+          "auroc": 0.772,
+          "auroc_ci95": [
+            0.7538,
+            0.7888
+          ],
+          "auprc": 0.0391,
+          "auprc_ci95": [
+            0.0375,
+            0.0408
+          ],
+          "top10_enrich": 3.2812,
+          "top10_enrich_ci95": [
+            3.2609,
+            3.3027
+          ],
+          "prec_at_10": 0.0,
+          "prec_at_10_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "Vanilla_SAE_Topq": {
+          "auroc": 0.9561,
+          "auroc_ci95": [
+            0.9512,
+            0.9636
+          ],
+          "auprc": 0.2482,
+          "auprc_ci95": [
+            0.2147,
+            0.2899
+          ],
+          "top10_enrich": 7.4994,
+          "top10_enrich_ci95": [
+            6.5444,
+            8.4618
+          ],
+          "prec_at_10": 0.1714,
+          "prec_at_10_ci95": [
+            0.1429,
+            0.2
+          ]
+        },
+        "CAS_SAE_PureSAE": {
+          "auroc": 0.956,
+          "auroc_ci95": [
+            0.9483,
+            0.9655
+          ],
+          "auprc": 0.2936,
+          "auprc_ci95": [
+            0.2323,
+            0.36
+          ],
+          "top10_enrich": 8.9034,
+          "top10_enrich_ci95": [
+            7.9188,
+            9.8493
+          ],
+          "prec_at_10": 0.1143,
+          "prec_at_10_ci95": [
+            0.1,
+            0.1429
+          ]
+        },
+        "CAS_SAE_OrthEnergyOnly": {
+          "auroc": 0.771,
+          "auroc_ci95": [
+            0.7378,
+            0.8108
+          ],
+          "auprc": 0.0408,
+          "auprc_ci95": [
+            0.0341,
+            0.0475
+          ],
+          "top10_enrich": 2.3432,
+          "top10_enrich_ci95": [
+            0.9286,
+            4.2251
+          ],
+          "prec_at_10": 0.0,
+          "prec_at_10_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "CAS_SAE_Full": {
+          "auroc": 0.9345,
+          "auroc_ci95": [
+            0.9174,
+            0.9529
+          ],
+          "auprc": 0.2223,
+          "auprc_ci95": [
+            0.1595,
+            0.3148
+          ],
+          "top10_enrich": 6.5572,
+          "top10_enrich_ci95": [
+            5.1717,
+            7.969
+          ],
+          "prec_at_10": 0.1143,
+          "prec_at_10_ci95": [
+            0.1,
+            0.1429
+          ]
+        }
+      }
+    }
+  }
+}

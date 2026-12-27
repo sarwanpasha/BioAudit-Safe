@@ -8,7 +8,7 @@ Experiments:
   Exp 3: Zero-Label Mechanistic Interpretability on real UniProt Active/Binding Site annotations
          (CAS-SAE Motif-Subspace Attribution vs RepNorm, Vanilla SAE, and Linear-Probe Saliency)
 
-Supports CPU (facebook/esm2_t6_8M_UR50D) and CUDA GPUs (esm2_t12_35M_UR50D through esm2_t36_3B_UR50D).
+Supports CPU (facebook/esm2_t6_8M_UR50D) and TACC Vista GH200 GPU (esm2_t33_650M_UR50D, esm2_t36_3B_UR50D).
 """
 import argparse, json, math, os, time, warnings
 from pathlib import Path
@@ -233,7 +233,7 @@ def main():
     ap.add_argument("--sae_epochs", type=int, default=12)
     ap.add_argument("--top_q", type=int, default=8)
     ap.add_argument("--top_m", type=int, default=24)
-    ap.add_argument("--out", default="results/pilot_results.json")
+    ap.add_argument("--out", default="results/pilot_results_v2.json")
     ap.add_argument("--seed", type=int, default=42)
     args = ap.parse_args()
 
@@ -534,7 +534,7 @@ def main():
     print("\n=== MACRO EXP 3: ZERO-LABEL UNIPROT ACTIVE-SITE INTERPRETABILITY ===")
     for k, v in macro_exp3.items():
         print(f"  {k:26s}: {v:.4f}")
-    print(f"\nSaved v3 results to {args.out} in {report['elapsed_sec']}s", flush=True)
+    print(f"\nSaved v2 results to {args.out} in {report['elapsed_sec']}s", flush=True)
 
 
 if __name__ == "__main__":

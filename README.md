@@ -72,6 +72,77 @@ Each ablation changes one flag relative to the 650M seed-42 setting (`d_nuis=16`
 
 Removing the nuisance subspace (`d_nuis=0`) drops Exp 3 CAS-SAE AUROC to 0.6423, below the Vanilla SAE AUROC of 0.7678 on that run. The other listed ablations stay above their Vanilla SAE AUROC. Theorem 2's empirical LFD retention is at least the analytical bound at ranks 1, 2, 4, and 8 in every matched seed and ablation file listed here.
 
+## Extended Validation (ProtT5-XL, 15-Family Hard-Matched Benchmark, LoRA Unlearning, & Alanine Scanning)
+
+All numbers below are directly verified from the saved JSON outputs in `results/`:
+
+### 1. Cross-Architecture Validation: ProtT5-XL (1.2B, 3 Seeds: 42–44)
+Files: `results/prott5_xl_v3_seed{42,43,44}.json`
+
+| Benchmark / Metric | Best Baseline | **CAS-SAE (Ours)** |
+| :--- | :---: | :---: |
+| Exp 1 Macro AUROC | 0.9619 ± 0.0011 (MLP) | **1.0000 ± 0.0000** |
+| Exp 1 Macro AUPRC | 0.9412 ± 0.0021 (MLP) | **1.0000 ± 0.0000** |
+| Exp 2 Rank-8 Erasure AUROC | 0.5000 ± 0.0000 (Linear) | **0.9984 ± 0.0017** |
+| Exp 2 Rank-8 10-Shot Recovery | 0.5389 ± 0.0047 (MeanPool) | **0.9672 ± 0.0007** |
+| Exp 3 Active-Site AUROC | 0.7584 ± 0.0000 (RepNorm) | **0.7869 ± 0.0035** |
+| Exp 3 Top-10% Enrichment | 3.38 ± 0.00× (RepNorm) | **4.05 ± 0.19×** |
+
+### 2. Expanded 15-Superfamily Benchmark (591 Remote Homologs, ESM-2 650M, Hard-Matched Negatives)
+Files: `results/esm2_650M_expanded_v2_seed42.json`, `results/matched_baselines_650M_expanded_v2_seed42.json`
+
+| Method | Hard-Matched AUROC [95% CI] | Hard-Matched AUPRC [95% CI] | Sens @ 1% FPR |
+| :--- | :---: | :---: | :---: |
+| Profile HMM (`pyhmmer`) | 0.9719 [0.9654, 0.9782] | 0.9253 [0.9174, 0.9369] | 0.8733 |
+| ESM k-NN (Raw) | 0.9830 [0.9762, 0.9893] | 0.9446 [0.9292, 0.9611] | 0.8744 |
+| ESM k-NN (Projected) | 0.9960 [0.9935, 0.9980] | 0.9699 [0.9581, 0.9823] | 0.8997 |
+| Proj. Top-$q$ MIL Probe | 0.9990 [0.9981, 0.9996] | 0.9872 [0.9767, 0.9958] | **0.9967** |
+| Vanilla TopK SAE (Top-$q$) | 0.9989 [0.9981, 0.9996] | 0.9862 [0.9770, 0.9960] | 0.9850 |
+| **CAS-SAE Contrastive (Ours)** | **0.9996 [0.9990, 0.9999]** | **0.9951 [0.9888, 0.9992]** | **0.9967** |
+
+On 15-family zero-residue-label active-site attribution, **CAS-SAE Full** reaches **0.8374 [0.8306, 0.8446]** AUROC and **4.90× [4.72, 5.08]** enrichment, outperforming sign-flipped RepNorm (0.7775, 2.19×), Vanilla SAE Top-$q$ (0.7875, 4.01×), OrthEnergyOnly (0.7913, 3.28×), and PureSAE (0.8062, 4.50×).
+
+### 3. Nonlinear LoRA Weight Unlearning & All-Layer Rank-8 Erasure (ESM-2 650M)
+File: `results/nonlinear_unlearning_esm2_650M_seed42.json` (Figure: `figures/fig6_nonlinear_unlearning.pdf`)
+
+| LoRA Step (Blocks 16–33) | Frozen Linear | Frozen Sign-Inv | Vanilla SAE | **CAS-SAE (3-Lyr)** | **CAS-SAE (Last)** | **Fresh 10-Shot CAS** | Retain Cosine |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 0 | 0.9237 | 0.9237 | 0.8886 | **1.0000** | 0.9990 | 0.9999 | 1.0000 |
+| 5 | 0.7985 | 0.7992 | 0.8457 | **1.0000** | 0.9992 | **1.0000** | 0.9989 |
+| 15 | 0.7524 | 0.7837 | 0.8582 | **1.0000** | 0.9987 | 0.9978 | 0.9985 |
+| 30 | 0.5455 | 0.6414 | 0.8634 | **1.0000** | 0.9991 | **1.0000** | 0.9994 |
+
+Simultaneous rank-8 linear erasure across all three audited layers (16, 24, 33) still leaves CAS-SAE at **1.0000** (vs. 0.7484 sign-invariant frozen probe, 0.9098 concatenated refit linear probe).
+
+### 4. Residue-Level Case Study & Causal In-Silico Alanine Scanning (ESM-2 650M)
+File: `results/case_study_esm2_650M_seed42.json` (Figure: `figures/fig5_case_study_residues.pdf`)
+
+- **Thioredoxin O2 (`Q93VQ9`, *A. thaliana*, `C83-G84-P85-C86`)**: CAS-SAE AUROC **0.9726** (7.45× enrich.); Ala scan $\Delta=4.95$ vs. $0.68 \pm 0.22$ random (**7.3×**, 5/5 draws beaten).
+- **Serine Protease SplA (`A5JJ15`, *S. aureus*, `H74/D113/S189`)**: CAS-SAE AUROC **0.8937** (3.26× enrich.); Ala scan $\Delta=2.14$ vs. $0.34 \pm 0.47$ random (**6.3×**, 5/5 draws beaten).
+- **Response Regulator (`P52938`, *C. difficile*, `D15/D16/D61`)**: CAS-SAE AUROC **0.8745**; Ala scan $\Delta=3.47$ vs. $0.22 \pm 0.38$ random (**15.9×**, 5/5 draws beaten).
+
+### Reproducing Extended Experiments & Figures
+
+```bash
+# Cross-architecture ProtT5-XL (1.2B)
+python src/run_second_family.py --model Rostlab/prot_t5_xl_half_uniref50-enc --seed 42 --out results/prott5_xl_v3_seed42.json
+
+# Matched baselines + pyhmmer + 2x2x3 factorial ablations + 95% bootstrap CIs
+python src/run_matched_baselines.py --model facebook/esm2_t33_650M_UR50D --seed 42 --out results/matched_baselines_650M_twilight_seed42.json
+
+# Nonlinear LoRA weight unlearning (blocks 16-33) + all-layer rank-8 erasure
+python src/run_nonlinear_unlearning.py --model facebook/esm2_t33_650M_UR50D --seed 42 --out results/nonlinear_unlearning_esm2_650M_seed42.json
+
+# Residue-level case study + in-silico alanine scanning
+python src/run_case_study.py --model facebook/esm2_t33_650M_UR50D --seed 42 --out results/case_study_esm2_650M_seed42.json
+
+# Regenerate Figures 5 and 6
+python src/plot_case_study.py --json results/case_study_esm2_650M_seed42.json --out figures/fig5_case_study_residues.pdf
+python src/plot_nonlinear_unlearning.py --json results/nonlinear_unlearning_esm2_650M_seed42.json --out figures/fig6_nonlinear_unlearning.pdf
+```
+
+---
+
 ## Installation
 
 Python 3.10+ is recommended. Install dependencies in a virtual environment:
