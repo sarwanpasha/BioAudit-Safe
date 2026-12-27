@@ -5,3 +5,4 @@ scipy>=1.11.0
 numpy>=1.24.0
 biopython>=1.81
 matplotlib>=3.8.0
+pyhmmer>=0.10.0

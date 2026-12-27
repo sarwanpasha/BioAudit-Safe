@@ -143,6 +143,53 @@ python src/plot_nonlinear_unlearning.py --json results/nonlinear_unlearning_esm2
 
 ---
 
+## Round-3 Results: Three-Seed 15-Family Benchmark and Removal-Utility Frontier
+
+**Three-seed 15-family benchmark (ESM-2 650M, seeds 42/43/44).** File: `results/round3_v2_multiseed_650M.json`. Values are macro means over 15 families, mean ± sample SD over seeds.
+
+| Split | Method | AUROC | AUPRC | Sens@1%FPR |
+| :--- | :--- | :---: | :---: | :---: |
+| Hard-matched | **CAS-SAE Contrastive** | **0.9996 ± 0.0001** | **0.9948 ± 0.0009** | **0.9967 ± 0.0000** |
+| Hard-matched | Projected Top-q MIL probe | 0.9990 ± 0.0001 | 0.9867 ± 0.0011 | 0.9961 ± 0.0010 |
+| Hard-matched | Raw Top-q MIL probe | 0.9990 ± 0.0000 | 0.9867 ± 0.0000 | 0.9950 ± 0.0000 |
+| Hard-matched | Vanilla Top-K SAE (Top-q) | 0.9989 ± 0.0001 | 0.9860 ± 0.0005 | 0.9855 ± 0.0025 |
+| Hard-matched | ESM k-NN (projected) | 0.9960 ± 0.0001 | 0.9700 ± 0.0002 | 0.9003 ± 0.0010 |
+| Hard-matched | Profile HMM (pyhmmer) | 0.9719 ± 0.0000 | 0.9253 ± 0.0000 | 0.8733 ± 0.0000 |
+| Standard | CAS-SAE Contrastive | 0.9999 ± 0.0000 | 0.9994 ± 0.0001 | 1.0000 ± 0.0000 |
+| Standard | Raw Top-q MIL probe | 1.0000 ± 0.0000 | 0.9999 ± 0.0000 | 1.0000 ± 0.0000 |
+
+Zero-residue-label residue attribution on the same benchmark: CAS-SAE Full residue AUROC **0.8348 ± 0.0029** (AUPRC 0.1792 ± 0.0023); HMM conservation residue AUROC 0.7300 but residue AUPRC **0.2096**, which is higher than CAS-SAE Full.
+
+**Removal-utility frontier (ESM-2 650M, seed 42, six families).** File: `results/round3_unlearning_frontier_650M.json`. Rank-8 LoRA unlearning on blocks 16-33 with RMU and an auditor-aware adaptive objective, at 0, 15, 30, 60, and 100 steps.
+
+| Method | Metric | Step 0 | Step 30 | Step 100 |
+| :--- | :--- | :---: | :---: | :---: |
+| RMU | CAS-SAE (multi-layer) AUROC | 1.0000 | 0.9999 | 0.9583 |
+| RMU | Frozen linear probe AUROC | 0.9237 | 0.9849 | 0.8288 |
+| RMU | Directional retention | 1.0000 | 1.4062 | 0.3950 |
+| Adaptive LoRA | CAS-SAE (multi-layer) AUROC | 1.0000 | 0.9999 | 0.9985 |
+| Adaptive LoRA | Frozen linear probe AUROC | 0.9237 | 0.1260 | 0.0081 |
+| Adaptive LoRA | Directional retention | 1.0000 | 0.3677 | 0.1270 |
+
+```bash
+# Three-seed 15-family multiseed benchmark (GPU; requires pyhmmer)
+python src/run_round3_v2_multiseed.py --data data/bioaudit_uniprot_expanded_v2.json --seeds 42,43,44 --out results/round3_v2_multiseed_650M.json
+
+# Removal-utility frontier (GPU)
+python src/run_unlearning_frontier.py --data data/bioaudit_uniprot_twilight.json --model facebook/esm2_t33_650M_UR50D --seed 42 --steps 0,15,30,60,100 --methods rmu,adaptive --out results/round3_unlearning_frontier_650M.json
+
+# Figure 7 (large fonts) and LaTeX tables from the saved JSON files
+python src/make_fig7_frontier.py --json results/round3_unlearning_frontier_650M.json --out figures/fig7_removal_utility_frontier.pdf
+python src/make_round3_tables.py --multiseed results/round3_v2_multiseed_650M.json --frontier results/round3_unlearning_frontier_650M.json --out-dir paper/tables_round3
+
+# Build the manuscript
+cd paper && pdflatex main && bibtex main && pdflatex main && pdflatex main
+```
+
+The manuscript sources are in `paper/` (`main.tex`, `references.bib`, style files, and `figures/`).
+
+---
+
 ## Installation
 
 Python 3.10+ is recommended. Install dependencies in a virtual environment:

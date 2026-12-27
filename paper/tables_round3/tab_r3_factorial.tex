@@ -1,0 +1,22 @@
+\begin{tabular}{lcccccc}
+\toprule
+ & & & \multicolumn{2}{c}{Hard-matched} & \multicolumn{2}{c}{Standard} \\
+\cmidrule(lr){4-5} \cmidrule(lr){6-7}
+Projection & Pooling & Representation & AUROC & AUPRC & AUROC & AUPRC \\
+\midrule
+none & mean & RAW & 0.9982 $\pm$ 0.0000 & 0.9864 $\pm$ 0.0000 & 0.9993 $\pm$ 0.0000 & 0.9958 $\pm$ 0.0000 \\
+none & mean & PCA & 0.9983 $\pm$ 0.0002 & 0.9834 $\pm$ 0.0012 & 0.9995 $\pm$ 0.0001 & 0.9956 $\pm$ 0.0003 \\
+none & mean & SAE & 0.9983 $\pm$ 0.0003 & 0.9762 $\pm$ 0.0054 & 0.9996 $\pm$ 0.0003 & 0.9934 $\pm$ 0.0059 \\
+none & Top-$q$ & RAW & 0.9989 $\pm$ 0.0000 & 0.9855 $\pm$ 0.0000 & 1.0000 $\pm$ 0.0000 & 0.9997 $\pm$ 0.0000 \\
+none & Top-$q$ & PCA & 0.9989 $\pm$ 0.0001 & 0.9860 $\pm$ 0.0014 & 0.9998 $\pm$ 0.0000 & 0.9985 $\pm$ 0.0003 \\
+none & Top-$q$ & SAE & 0.9989 $\pm$ 0.0001 & 0.9860 $\pm$ 0.0005 & 0.9999 $\pm$ 0.0001 & 0.9988 $\pm$ 0.0012 \\
+nuisance-orthogonal & mean & RAW & 0.9982 $\pm$ 0.0001 & 0.9854 $\pm$ 0.0003 & 0.9993 $\pm$ 0.0000 & 0.9953 $\pm$ 0.0005 \\
+nuisance-orthogonal & mean & PCA & 0.9981 $\pm$ 0.0001 & 0.9837 $\pm$ 0.0016 & 0.9994 $\pm$ 0.0001 & 0.9961 $\pm$ 0.0002 \\
+nuisance-orthogonal & mean & SAE & 0.9981 $\pm$ 0.0005 & 0.9709 $\pm$ 0.0129 & 0.9999 $\pm$ 0.0000 & 0.9993 $\pm$ 0.0001 \\
+nuisance-orthogonal & Top-$q$ & RAW & 0.9988 $\pm$ 0.0000 & 0.9849 $\pm$ 0.0002 & 0.9999 $\pm$ 0.0000 & 0.9989 $\pm$ 0.0001 \\
+nuisance-orthogonal & Top-$q$ & PCA & 0.9987 $\pm$ 0.0000 & 0.9849 $\pm$ 0.0011 & 0.9999 $\pm$ 0.0001 & 0.9990 $\pm$ 0.0002 \\
+nuisance-orthogonal & Top-$q$ & SAE & 0.9989 $\pm$ 0.0000 & 0.9858 $\pm$ 0.0004 & 0.9999 $\pm$ 0.0001 & 0.9996 $\pm$ 0.0004 \\
+\midrule
+\multicolumn{3}{l}{\textbf{CAS-SAE Contrastive (ours)}} & \textbf{0.9996 $\pm$ 0.0001} & \textbf{0.9948 $\pm$ 0.0009} & 0.9999 $\pm$ 0.0000 & 0.9994 $\pm$ 0.0001 \\
+\bottomrule
+\end{tabular}

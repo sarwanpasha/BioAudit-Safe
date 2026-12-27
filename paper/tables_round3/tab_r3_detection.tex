@@ -1,0 +1,21 @@
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{4}{c}{\textbf{Hard-matched negatives}} & \multicolumn{2}{c}{\textbf{Standard negatives}} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-7}
+Method & AUROC & AUPRC & Sens@1\%FPR & AUROC 95\% CI (seed 42) & AUROC & AUPRC \\
+\midrule
+Profile HMM (\texttt{pyhmmer}) & 0.9719 $\pm$ 0.0000 & 0.9253 $\pm$ 0.0000 & 0.8733 $\pm$ 0.0000 & [0.9656, 0.9784] & 0.9713 $\pm$ 0.0000 & 0.9380 $\pm$ 0.0000 \\
+ESM $k$-NN (raw) & 0.9830 $\pm$ 0.0000 & 0.9446 $\pm$ 0.0000 & 0.8744 $\pm$ 0.0000 & [0.9759, 0.9888] & 0.9914 $\pm$ 0.0000 & 0.9714 $\pm$ 0.0000 \\
+ESM $k$-NN (projected) & 0.9960 $\pm$ 0.0001 & 0.9700 $\pm$ 0.0002 & 0.9003 $\pm$ 0.0010 & [0.9933, 0.9979] & 0.9987 $\pm$ 0.0000 & 0.9916 $\pm$ 0.0001 \\
+Raw Top-$q$ MIL probe & 0.9990 $\pm$ 0.0000 & 0.9867 $\pm$ 0.0000 & 0.9950 $\pm$ 0.0000 & [0.9981, 0.9997] & 1.0000 $\pm$ 0.0000 & 0.9999 $\pm$ 0.0000 \\
+Projected Top-$q$ MIL probe & 0.9990 $\pm$ 0.0001 & 0.9867 $\pm$ 0.0011 & 0.9961 $\pm$ 0.0010 & [0.9981, 0.9997] & 0.9999 $\pm$ 0.0000 & 0.9991 $\pm$ 0.0002 \\
+Vanilla Top-$K$ SAE (Top-$q$) & 0.9989 $\pm$ 0.0001 & 0.9860 $\pm$ 0.0005 & 0.9855 $\pm$ 0.0025 & [0.9980, 0.9996] & 0.9999 $\pm$ 0.0001 & 0.9988 $\pm$ 0.0012 \\
+CAS-SAE LR readout & 0.9989 $\pm$ 0.0000 & 0.9858 $\pm$ 0.0004 & 0.9856 $\pm$ 0.0020 & [0.9980, 0.9996] & 0.9999 $\pm$ 0.0001 & 0.9996 $\pm$ 0.0004 \\
+\textbf{CAS-SAE Contrastive (ours)} & \textbf{0.9996 $\pm$ 0.0001} & \textbf{0.9948 $\pm$ 0.0009} & \textbf{0.9967 $\pm$ 0.0000} & [0.9990, 0.9999] & 0.9999 $\pm$ 0.0000 & 0.9994 $\pm$ 0.0001 \\
+\midrule
+\multicolumn{7}{l}{\emph{Paired difference, CAS-SAE Contrastive minus baseline (hard-matched): mean over seeds; seed-42 / 43 / 44 paired 95\% bootstrap CIs}} \\
+\quad vs.\ Projected Top-$q$ MIL probe & \multicolumn{3}{l}{$\Delta$AUROC +0.0006 [+0.0001, +0.0012]; [+0.0001, +0.0012]; [+0.0001, +0.0012]} & \multicolumn{3}{l}{$\Delta$AUPRC +0.0081 [+0.0009, +0.0154]; [+0.0002, +0.0163]; [+0.0003, +0.0158]} \\
+\quad vs.\ Vanilla Top-$K$ SAE (Top-$q$) & \multicolumn{3}{l}{$\Delta$AUROC +0.0006 [+0.0001, +0.0014]; [+0.0000, +0.0012]; [+0.0002, +0.0013]} & \multicolumn{3}{l}{$\Delta$AUPRC +0.0087 [+0.0003, +0.0170]; [-0.0017, +0.0160]; [+0.0014, +0.0177]} \\
+\quad vs.\ Profile HMM (\texttt{pyhmmer}) & \multicolumn{3}{l}{$\Delta$AUROC +0.0277 [+0.0212, +0.0337]; [+0.0214, +0.0339]; [+0.0216, +0.0340]} & \multicolumn{3}{l}{$\Delta$AUPRC +0.0695 [+0.0593, +0.0782]; [+0.0572, +0.0777]; [+0.0585, +0.0786]} \\
+\bottomrule
+\end{tabular}
