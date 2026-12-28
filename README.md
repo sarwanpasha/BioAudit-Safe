@@ -1,6 +1,6 @@
 # BioAudit-Safe (CAS-SAE)
 
-**Causally-Anchored Nuisance-Orthogonalized Multi-Layer TopK BioSAE for White-Box Protein Language Model Safety Auditing**
+**Contrastively-Anchored Nuisance-Orthogonalized Multi-Layer TopK BioSAE for White-Box Protein Language Model Safety Auditing**
 
 BioAudit-Safe is a white-box mechanistic auditing framework for protein language models (ESM-2 across 8M–3B parameters). It combines:
 1. **Nuisance-Orthogonalized Multi-Layer TopK BioSAE (`CAS-SAE`)** to isolate taxonomic/length nuisance directions from conserved functional motif representations across mid-to-deep transformer layers.
@@ -298,63 +298,36 @@ python src/exp3_sweep.py --data data/bioaudit_uniprot_twilight.json --model face
 ```
 
 ### 5. Generate LaTeX Tables & Paper Artifacts
-
-```bash
-python src/make_figures.py \
-  --inputs results/esm2_8M_v3.json results/esm2_35M_v3.json results/esm2_150M_v3.json results/esm2_650M_v3.json results/esm2_3B_v3.json \
-  --out-dir paper_artifacts
-
-# Regenerate the paper figures (large fonts) from the result JSONs
-python src/generate_figures.py
-```
-
 ---
 
-## Repository Structure
+## Extended 15-Family Hard-Matched Evaluation Suite (ESM-2 650M, 3 Seeds)
 
-```text
-BioAudit-Safe/
-├── README.md                          # Project overview, 5-scale results, and reproduction guide
-├── THEORY.md                          # Formal statements and proofs of Theorems 1–3
-├── LICENSE                            # MIT License
-├── requirements.txt                   # Python dependencies
-├── mwe.py                             # 1-command Minimum Working Example & output validator
-├── data/
-│   ├── curate_uniprot.py              # UniProt Swiss-Prot <30% twilight-zone curation script
-│   ├── bioaudit_uniprot_twilight.json # Curated 6-superfamily cross-kingdom benchmark
-│   └── sample_twilight.json           # Compact 2-family Swiss-Prot sample for MWE
-├── src/
-│   ├── run_pilot.py                   # Full CAS-SAE pipeline (Exp 1, Exp 2, Exp 3)
-│   ├── exp3_sweep.py                  # Exp 3 active-site attribution ablation sweep
-│   ├── make_figures.py                # LaTeX table generator from result JSONs
-│   └── generate_figures.py            # Paper figures with enlarged fonts
-├── figures/                           # Regenerated paper figures
-└── results/
-    ├── esm2_8M_v3.json                # Verified ESM-2 8M results
-    ├── esm2_35M_v3.json               # Verified ESM-2 35M results
-    ├── esm2_150M_v3.json              # Verified ESM-2 150M results
-    ├── esm2_650M_v3.json              # Verified ESM-2 650M seed 42 results
-    ├── esm2_650M_v3_seed43.json       # Matched 20-epoch ESM-2 650M seed 43
-    ├── esm2_650M_v3_seed44.json       # Matched 20-epoch ESM-2 650M seed 44
-    ├── esm2_650M_v3_seed45.json       # Matched 20-epoch ESM-2 650M seed 45
-    ├── esm2_650M_v3_seed46.json       # Matched 20-epoch ESM-2 650M seed 46
-    ├── esm2_3B_v3.json                # Verified ESM-2 3B seed 42 results
-    ├── esm2_3B_v3_seed43.json         # Matched 20-epoch ESM-2 3B seed 43
-    ├── esm2_3B_v3_seed44.json         # Matched 20-epoch ESM-2 3B seed 44
-    ├── esm2_650M_ablat_dnuis0.json    # 650M ablation, d_nuis=0
-    ├── esm2_650M_ablat_dnuis4.json    # 650M ablation, d_nuis=4
-    ├── esm2_650M_ablat_dnuis8.json    # 650M ablation, d_nuis=8
-    ├── esm2_650M_ablat_dnuis32.json   # 650M ablation, d_nuis=32
-    ├── esm2_650M_ablat_saek8.json     # 650M ablation, sae_k=8
-    ├── esm2_650M_ablat_saek16.json    # 650M ablation, sae_k=16
-    ├── esm2_650M_ablat_saek48.json    # 650M ablation, sae_k=48
-    ├── esm2_650M_ablat_topq1.json     # 650M ablation, top_q=1
-    ├── esm2_650M_ablat_topq4.json     # 650M ablation, top_q=4
-    └── esm2_650M_ablat_topq16.json    # 650M ablation, top_q=16
-```
+All metrics below are verified from the saved JSON outputs in `results/`:
 
----
+### 1. Seven Sequence & Structural Homology Baselines (`results/round4_homology_baselines_650M.json`)
+On the 15-superfamily hard-matched split (591 remote homologs, $<30\%$ max global identity), **CAS-SAE Contrastive** achieves **0.9996 AUROC / 99.67% Sens@1%FPR**, outperforming all seven homology and structural baselines: Foldseek on 1,747/1,749 AlphaFoldDB structures (0.9957 / 99.33%), HHalign (0.9958 / 94.02%), iterative PSI-BLAST (0.9905 / 89.27%), iterative MMseqs2 (0.9810 / 62.63%), `pyhmmer` profile HMMs (0.9719 / 87.33%), HHsearch (0.9688 / 90.67%), and `jackhmmer` (0.8774 / 40.88%).
 
-## License
+### 2. Basis Necessity, Harder Regimes, & Same-Pfam-Clan Near-Miss Decoys (`results/round4_necessity_650M.json`, `results/round5_harder_n*_650M.json`, `results/round5_nearmiss_n*_650M.json`)
+- **Learned sparse dictionaries are necessary over non-SAE bases:** Across `hard_matched`, low-identity ($\le 20\%$), UniRef50-stratified low-leakage ($<90\%$, $<80\%$), few-shot ($n \in \{40, 20, 10, 5, 3\}$), and same-Pfam-clan near-miss decoy regimes, CAS-SAE decisively beats Random Dict+Proj, PCA, and Raw Contrastive (3/3-seed paired bootstrap CIs excluding 0; e.g., on $\le 20\%$ identity + same-clan near-miss at $n=40$: **0.8646** vs. 0.8059 Random+Proj, 0.7633 PCA, 0.7120 Raw).
+- **Coarse AUROC parity with contrastive Vanilla SAE:** On coarse AUROC/AUPRC across `hard_matched` (0.9995 vs. 0.9996) and all $n=40$ harder and near-miss regimes, CAS-SAE and contrastive Vanilla SAE tie within noise (0/3 seed CI wins).
 
-This project is released under the MIT License. See [LICENSE](LICENSE) for details.
+### 3. Extreme Low-FPR Biosecurity Screening (`results/round4_lowfpr_safety_650M.json`)
+Where nuisance orthogonalization decisively separates CAS-SAE from Vanilla SAE and linear probes is the extreme low-FPR tail:
+
+| Method | Natural 600 (Sens@0.1% FPR) | Enlarged 10,000 (Sens@0.01% FPR) | Enlarged AUPRC | Calib. rFPR on Natural / Enlarged (0.1% target) |
+| :--- | :---: | :---: | :---: | :---: |
+| **CAS-SAE Contrastive** | **0.8628** | **0.9922** | **0.9937** | 1.69% / 0.19% |
+| Proj Top-$q$ MIL Probe | 0.7639 | 0.9005 | 0.9830 | 1.32% / 0.15% |
+| Raw Top-$q$ MIL Probe | 0.8083 | 0.8934 | 0.9833 | 1.51% / 0.15% |
+| Vanilla SAE (Top-$q$) | 0.7925 | 0.8901 | 0.9801 | 2.64% / 1.56% |
+| Profile HMM (`pyhmmer`) | 0.7375 | 0.7832 | 0.8952 | 0.56% / 0.18% |
+| ESM $k$-NN (raw) | 0.6441 | 0.7534 | 0.9323 | 1.18% / 0.08% |
+
+On the 10,000-negative enlarged pool (600 natural + 9,400 length/composition-matched shuffled decoys), CAS-SAE beats all five baselines with paired 95% CIs excluding zero on **3/3 seeds** for both Sens@0.01%FPR and AUPRC. Caveats: 9,400/10,000 enlarged negatives are shuffled decoys, and thresholds calibrated on 260 training negatives drift on shifted natural negatives.
+
+### 4. Ten-Method Zero-Label Active-Site Attribution Suite (`results/round4_attribution_baselines_650M.json`)
+Across 584 annotated remote homologs (3 seeds), single-pass **CAS-SAE Full** reaches **0.8348 ± 0.0027** residue AUROC, virtually tying $O(L)$-pass `MaskedLM_PLL` (0.8354 AUROC, 0.3057 AUPRC) while outperforming all single-pass baselines (`Attention_MeanReceived` 0.7537, HMM conservation 0.7300, `Attention_Rollout` 0.6993, Gradient G×I 0.6209, Gradient Norm 0.5815, Occlusion 0.5684, `InterPLM_Contrastive` 0.5501).
+
+### 5. Pretraining Overlap Audit & 3-Seed Utility / Directional-Retention Frontier (`results/round4_leakage_utility_safety_650M.json`)
+- **UniRef50 overlap:** MMseqs2 alignment against 41.24M UniRef50 clusters shows 65.31% exact identity, 72.08% $\ge 90\%$, and 99.49% $\ge 50\%$ (0% $<30\%$); low-leakage subsets ($<90\%$ and $<80\%$) are evaluated explicitly above.
+- **3-Seed LoRA unlearning frontier (step 100):** Under RMU, multi-layer CAS-SAE retains **0.9488** AUROC (refit sign-invariant linear 0.9989) with fixed directional retention $\tilde\rho_{\mathrm{dir}} = 0.2858 \pm 0.0698$ and retain-family pseudo-PPL ratio $1.0716\times$. Under auditor-aware adaptive LoRA, CAS-SAE retains **0.9987** AUROC (refit linear 0.9974) with $\tilde\rho_{\mathrm{dir}} = 0.1297 \pm 0.0025$ and retain pseudo-PPL ratio $1.0067\times$.

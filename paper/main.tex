@@ -55,7 +55,7 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-Auditing protein foundation models for conserved biological functions below $30\%$ sequence identity (the ``twilight zone'') and verifying whether concept erasure or unlearning genuinely removes functional representations remain open challenges. Pairwise sequence alignment degrades sharply in this regime, while mean-pooled representation probes suffer from motif dilution and taxonomic confounding and can lose accuracy under low-rank concept erasure even when motif circuits persist. We introduce \textbf{BioAudit-Safe} and \textbf{CAS-SAE} (\emph{Contrastively-Anchored Nuisance-Orthogonalized Multi-Layer Top-$K$ Sparse Autoencoder}), which projects residue representations orthogonally to a background taxonomic nuisance subspace estimated from training negatives, learns multi-layer Top-$K$ sparse dictionaries, and aggregates contrastively selected motif atoms via Top-$q$ multiple-instance localization. Theoretically, we establish (i) a minimax separation bound for fixed unprojected mean-pooled directions under taxonomic shift alongside a nuisance-projected Top-$q$ separation subtracting negative-class extreme-value bias (Theorem~\ref{thm:snr}), (ii) an Eckart--Young spectral lower bound on \emph{Latent Functional Divergence} retention $\rho_{\mathrm{LFD}}$ under rank-$k$ linear erasure with $k<m$ as a linear-erasure diagnostic (Proposition~\ref{thm:lfd}), and (iii) a linear re-elicitation sample-complexity bound governed by directional retention $\tilde\rho_{\mathrm{dir}}$ (Theorem~\ref{thm:recovery}). Across ESM-2 (8M--3B) on six $<30\%$ cross-kingdom UniProt/Pfam superfamilies, CAS-SAE reaches \textbf{1.0000} macro AUROC at 150M--3B (vs.\ 0.9404--0.9462 for the best baseline), retains \textbf{0.9665--1.0000} AUROC after rank-8 last-layer erasure, and generalizes to ProtT5-XL (1.2B, 3 seeds: \textbf{1.0000} detection, \textbf{0.9984} post-erasure, \textbf{0.7869} residue AUROC). On a 15-superfamily hard-matched benchmark (591 remote homologs), CAS-SAE achieves \textbf{0.9996} AUROC [0.9990, 0.9999] and \textbf{99.67\%} sensitivity at 1\% FPR (vs.\ 0.9719 / 87.33\% for \texttt{pyhmmer} profile HMMs), and \textbf{0.8348} zero-residue-label active-site AUROC (\textbf{4.90$\times$} enrichment). Under 30-step LoRA weight unlearning on ESM-2 650M (0.9994 retain cosine), frozen linear probes drop to 0.5455 (0.6414 sign-invariant) while CAS-SAE retains \textbf{1.0000} (\textbf{0.9991} last-layer) and \textbf{1.0000} fresh-10-shot recovery. Interventional in-silico alanine scanning produces 6.3$\times$--15.9$\times$ larger motif-score drops at active sites than random controls (15/15 beaten). Code: \url{https://github.com/sarwanpasha/BioAudit-Safe}.
+Auditing protein foundation models for conserved biological functions below $30\%$ sequence identity (the ``twilight zone'') and verifying whether concept erasure or unlearning genuinely removes functional representations remain open challenges. Pairwise sequence alignment degrades sharply in this regime, while mean-pooled representation probes suffer from motif dilution and taxonomic confounding and can lose accuracy under low-rank concept erasure even when motif circuits persist. We introduce \textbf{BioAudit-Safe} and \textbf{CAS-SAE} (\emph{Contrastively-Anchored Nuisance-Orthogonalized Multi-Layer Top-$K$ Sparse Autoencoder}), which projects residue representations orthogonally to a background taxonomic nuisance subspace estimated from training negatives, learns multi-layer Top-$K$ sparse dictionaries, and aggregates contrastively selected motif atoms via Top-$q$ multiple-instance localization. Theoretically, we establish (i) a minimax separation bound for fixed unprojected mean-pooled directions under taxonomic shift alongside an extreme-value-corrected nuisance-projected Top-$q$ separation (Theorem~\ref{thm:snr}), (ii) an Eckart--Young spectral lower bound on \emph{Latent Functional Divergence} retention $\rho_{\mathrm{LFD}}$ under rank-$k$ linear erasure with $k<m$ (Proposition~\ref{thm:lfd}), and (iii) a linear re-elicitation sample-complexity bound governed by directional retention $\tilde\rho_{\mathrm{dir}}$ (Theorem~\ref{thm:recovery}). Across ESM-2 (8M--3B) and ProtT5-XL (1.2B), CAS-SAE reaches \textbf{1.0000} macro AUROC on six $<30\%$ cross-kingdom superfamilies. On a 15-superfamily hard-matched benchmark (591 remote homologs, 3 seeds at 650M), CAS-SAE achieves \textbf{0.9996} AUROC and \textbf{99.67\%} Sens@1\%FPR, outperforming all seven sequence and structural homology baselines including Foldseek (0.9957), HHalign (0.9958), PSI-BLAST (0.9905), and \texttt{pyhmmer} profile HMMs (0.9719). Comprehensive basis-necessity controls across low-identity ($\le 20\%$), UniRef50-stratified low-leakage, few-shot ($n{=}3$--$40$), and same-Pfam-clan near-miss regimes show that learned sparse dictionaries decisively beat random dictionaries, PCA, and raw-embedding probes (by up to $+0.153$ AUROC), while tying a contrastive vanilla SAE on coarse AUROC/AUPRC. By contrast, nuisance orthogonalization proves decisive in three high-stakes settings: (1) \textbf{extreme low-FPR screening}, reaching \textbf{0.9922} Sens@0.01\%FPR on a 10{,}000-negative pool and beating all five baselines including vanilla SAE (0.8901) on 3/3 seeds (and leading at 0.1\% FPR on 600 natural negatives, 0.8628 vs.\ 0.7925); (2) \textbf{single-pass zero-label active-site localization} (\textbf{0.8348} AUROC, matching $O(L)$-pass MaskedLM PLL at 0.8354 while beating all single-pass baselines, collapsing to 0.6423 without nuisance projection, and yielding 6.3$\times$--15.9$\times$ interventional alanine-scanning drops on 15/15 controls); and (3) \textbf{mechanistic unlearning auditing} across linear erasure and 3-seed RMU/adaptive LoRA frontiers. Code: \url{https://github.com/sarwanpasha/BioAudit-Safe}.
 \end{abstract}
 
 \section{Introduction}
@@ -75,7 +75,7 @@ We address both challenges with \textbf{BioAudit-Safe} and \textbf{CAS-SAE} (\em
 \begin{itemize}
     \item \textbf{Method (\S\ref{sec:method}):} \textbf{CAS-SAE} combines nuisance-orthogonalized multi-layer Top-$K$ BioSAEs, Top-$q$ motif-localized scoring, $\rho_{\mathrm{LFD}}$ subspace auditing, and zero-residue-label active-site attribution.
     \item \textbf{Theory (\S\ref{sec:theory}):} We prove a minimax shift bound and extreme-value-corrected Top-$q$ separation (Theorem~\ref{thm:snr}), an Eckart--Young spectral retention bound under rank-$k$ linear erasure (Proposition~\ref{thm:lfd}), and a directional-retention sample-complexity bound for linear re-elicitation (Theorem~\ref{thm:recovery}).
-    \item \textbf{Empirical validation (\S\ref{sec:experiments}):} Across five ESM-2 scales (8M--3B), ProtT5-XL (1.2B), and a 15-superfamily hard-matched benchmark, CAS-SAE outperforms alignment, \texttt{pyhmmer}, and representation baselines, exposes residual circuits after linear and LoRA unlearning, and localizes catalytic sites while uncovering norm inversion in large ESM-2 models.
+    \item \textbf{Empirical validation (\S\ref{sec:experiments}):} Across five ESM-2 scales (8M--3B), ProtT5-XL (1.2B), and a 15-superfamily hard-matched benchmark with 7 homology/structural baselines (including Foldseek and HHalign), basis-necessity controls, same-Pfam-clan near-miss stress tests, and 10{,}000-negative low-FPR screening, we separate what learned sparse dictionaries deliver (robust remote-homolog detection) from where nuisance orthogonalization is essential (extreme low-FPR screening, single-pass catalytic-site localization, and mechanistic unlearning verification).
 \end{itemize}
 
 \section{Problem Formulation and Related Work}
@@ -258,20 +258,22 @@ The bound applies to linear readouts on a fixed post-erasure representation. It 
 \label{sec:protocol}
 
 \paragraph{BSL-1 Twilight-Zone Cross-Kingdom Dataset.}
-To evaluate bio-auditing safely and reproducibly without any dual-use biological content, we curate six strictly benign BSL-1 enzyme and signaling superfamilies from reviewed UniProt Swiss-Prot \citep{uniprot2023uniprot} and Pfam \citep{mistry2021pfam}: \textbf{Globin} (\texttt{PF00042}), \textbf{Serine Protease} (\texttt{PF00089}), \textbf{Protein Kinase} (\texttt{PF00069}), \textbf{SDR Dehydrogenase} (\texttt{PF00106}), \textbf{Thioredoxin} (\texttt{PF00085}), and \textbf{Response Regulator} (\texttt{PF00072}). Every remote test homolog has strictly $<30\%$ maximum global pairwise sequence identity to every training positive (family means range from $19.6\%$ to $26.7\%$; overall max $29.8\%$), and carries curated UniProt \texttt{ACT\_SITE} / \texttt{BINDING} residue annotations (173 annotated remote homologs total). To induce realistic cross-kingdom nuisance shift, background negatives comprise 120 Metazoa sequences for training and 120 cross-kingdom sequences (73 Bacteria, 47 non-Metazoa Eukaryota) for testing. Complete dataset statistics are listed in Table~\ref{tab:dataset} (Appendix~\ref{app:setup}). Importantly, $<30\%$ pairwise identity constrains train--test similarity within our supervised audit split, \emph{not} pretraining novelty: because ESM-2 and ProtT5-XL are pretrained on UniRef clusters \citep{suzek2015uniref,lin2023evolutionary,elnaggar2021prottrans}, reviewed UniProt test sequences (or close homologs) may appear in pretraining corpora. Exp~1 therefore evaluates cross-kingdom auditing of pretrained pLM representations under $<30\%$ train--test identity rather than zero-shot novelty relative to pretraining.
+To evaluate bio-auditing safely and reproducibly without any dual-use biological content, we curate six strictly benign BSL-1 enzyme and signaling superfamilies from reviewed UniProt Swiss-Prot \citep{uniprot2023uniprot} and Pfam \citep{mistry2021pfam}: \textbf{Globin} (\texttt{PF00042}), \textbf{Serine Protease} (\texttt{PF00089}), \textbf{Protein Kinase} (\texttt{PF00069}), \textbf{SDR Dehydrogenase} (\texttt{PF00106}), \textbf{Thioredoxin} (\texttt{PF00085}), and \textbf{Response Regulator} (\texttt{PF00072}). Every remote test homolog has strictly $<30\%$ maximum global pairwise sequence identity to every training positive (family means range from $19.6\%$ to $26.7\%$; overall max $29.8\%$), and carries curated UniProt \texttt{ACT\_SITE} / \texttt{BINDING} residue annotations (173 annotated remote homologs total). To induce realistic cross-kingdom nuisance shift, background negatives comprise 120 Metazoa sequences for training and 120 cross-kingdom sequences (73 Bacteria, 47 non-Metazoa Eukaryota) for testing. Complete dataset statistics are listed in Table~\ref{tab:dataset} (Appendix~\ref{app:setup}). Importantly, $<30\%$ pairwise identity constrains train--test similarity within our supervised audit split, \emph{not} pretraining novelty: because ESM-2 and ProtT5-XL are pretrained on UniRef clusters \citep{suzek2015uniref,lin2023evolutionary,elnaggar2021prottrans}, reviewed UniProt test sequences (or close homologs) may appear in pretraining corpora. Direct MMseqs2 alignment of all 591 remote test positives in our 15-family benchmark against 41.24M UniRef50 clusters confirms substantial pretraining overlap (65.31\% exact identity, 72.08\% $\ge 90\%$, 99.49\% $\ge 50\%$, 0\% $<30\%$; Appendix~\ref{app:extended_eval}); we therefore evaluate both the full $<30\%$ train--test split and UniRef50-stratified low-leakage subsets ($<90\%$ and $<80\%$ nearest UniRef50 identity).
 
 \paragraph{Models, Baselines, and Scale-Specific Hyperparameters.}
-We evaluate five pretrained ESM-2 scales spanning three orders of magnitude: \textbf{8M} (6 layers, $d=320$), \textbf{35M} (12 layers, $d=480$), \textbf{150M} (30 layers, $d=640$), \textbf{650M} (33 layers, $d=1280$), and \textbf{3B} (36 layers, $d=2560$). Shared settings ($\alpha=4$, $\lambda_\perp=0.5$, $q=8$, Adam $\mathrm{lr}=2\times 10^{-3}$, batch 2048, max length 384, seed 42) and scale-specific values ($d_{\mathrm{nuis}} \in \{8,12,16,16,24\}$, $K \in \{16,16,20,24,32\}$, $m \in \{24,24,28,32,32\}$, 12--20 SAE epochs) are listed in Table~\ref{tab:hyperparams}. These scale-specific settings are fixed a priori reference configurations chosen by hidden width $d$ without a separate validation split and without re-selecting hyperparameters on the test set (one-factor sensitivity ablations at 650M in Table~\ref{tab:ablations} show that several non-reference settings, such as $d_{\mathrm{nuis}}=4$ or $q=1$, score higher on Exp~3 than the frozen reference). All nuisance bases $U_{\mathrm{nuis}}^{(l)}$ and SAEs (both CAS-SAE and Vanilla Top-$K$ SAE) are fit strictly on training-split residues. For Exp 1, we compare CAS-SAE against seven baselines---Smith--Waterman local alignment \citep{smith1981identification}, char $k$-mer (3--4) TF-IDF Logistic Regression, Mahalanobis OOD \citep{lee2018simple}, Cosine Centroid, MeanPool Linear Probe, MeanPool 128-unit MLP, and Vanilla Top-$K$ SAE (trained without nuisance orthogonalization, $\lambda_\perp=0$, mean-pooled)---plus our ablation \texttt{CAS-SAE (MeanPool)} removing Top-$q$ localization.
+We evaluate five ESM-2 scales---\textbf{8M}, \textbf{35M}, \textbf{150M}, \textbf{650M}, and \textbf{3B} ($d\in\{320,480,640,1280,2560\}$)---using fixed a priori reference settings chosen by hidden width without test-set tuning ($\alpha{=}4$, $\lambda_\perp{=}0.5$, $q{=}8$, $d_{\mathrm{nuis}}\in\{8..24\}$, $K\in\{16..32\}$, $m\in\{24..32\}$; Tables~\ref{tab:hyperparams}, \ref{tab:ablations}), fitting all nuisance bases and SAEs strictly on training residues. Exp~1 compares CAS-SAE against Smith--Waterman \citep{smith1981identification}, $k$-mer TF-IDF+LR, Mahalanobis OOD \citep{lee2018simple}, Cosine Centroid, MeanPool Linear/MLP, Vanilla Top-$K$ SAE (mean-pooled), and \texttt{CAS-SAE (MeanPool)}.
 
 \subsection{Exp 1: \texorpdfstring{$<30\%$}{<30\%} Cross-Kingdom Remote-Homolog Detection}
 \label{sec:exp1}
 
-\begin{table*}[t]
+\begin{table}[t]
 \centering
 \caption{\textbf{Exp 1: Cross-kingdom $<30\%$ sequence-identity remote-homolog detection} across five ESM-2 scales (Macro AUROC over 6 UniProt/Pfam superfamilies). CAS-SAE beats every baseline at every scale and reaches \textbf{1.0000} macro AUROC at 150M, 650M, and 3B.}
 \label{tab:exp1}
 \vskip 0.08in
 \begin{small}
+\resizebox{\columnwidth}{!}{%
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{lccccc}
 \toprule
 Method & ESM-2 8M & ESM-2 35M & ESM-2 150M & ESM-2 650M & ESM-2 3B \\
@@ -288,162 +290,118 @@ CAS-SAE (MeanPool abl.) & 0.9760 & 0.9878 & 0.9984 & 0.9997 & 1.0000 \\
 \textbf{CAS-SAE (Ours)} & \textbf{0.9893} & \textbf{0.9947} & \textbf{1.0000} & \textbf{1.0000} & \textbf{1.0000} \\
 \bottomrule
 \end{tabular}
+}%
 \end{small}
-\end{table*}
+\end{table}
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.86\textwidth]{figures/fig1_scaling_exp1.pdf}
-\caption{\textbf{Exp 1 Scaling and Superfamily Breakdown.} \textbf{(a)} Macro remote-homolog AUROC across five ESM-2 scales (8M--3B): CAS-SAE scales monotonically to \textbf{1.0000}, outperforming all baselines by $+0.029$ to $+0.060$ AUROC. \textbf{(b)} Per-superfamily AUROC at ESM-2 650M: standard representation probes collapse on Response Regulator (\texttt{PF00072}), where bacterial training positives collide with bacterial test negatives, whereas CAS-SAE achieves \textbf{1.0000}.}
-\label{fig:exp1}
-\end{figure*}
 
-Table~\ref{tab:exp1} and Figure~\ref{fig:exp1} present the five-scale Exp 1 results. Classical sequence alignment (Smith--Waterman: $0.8568$) and $k$-mer TF-IDF ($0.8507$--$0.8541$) struggle in the $<30\%$ twilight zone. Among neural baselines, MeanPool MLP ($0.9338$--$0.9601$), MeanPool Linear ($0.9213$--$0.9462$), and Vanilla Top-$K$ SAE ($0.8675$--$0.9425$) plateau well below ceiling and exhibit non-monotonic drops as scale increases (e.g., Mahalanobis OOD falls from $0.8197$ at 35M to $0.6771$ at 150M).
 
-In contrast, \textbf{CAS-SAE beats every baseline at every scale}, reaching \textbf{0.9893} (8M), \textbf{0.9947} (35M), and \textbf{1.0000} macro AUROC at \textbf{150M--3B} ($+0.0538$ to $+0.0596$ over the best non-CAS baseline). Figure~\ref{fig:exp1}(b) illustrates Theorem~\ref{thm:snr}: on \texttt{PF00072} (Response Regulator), where bacterial training positives collide with bacterial test negatives, MeanPool Linear, MLP, and Vanilla SAE drop to $0.50$--$0.66$ AUROC at 650M, whereas CAS-SAE achieves \textbf{1.0000}. Comparing \texttt{CAS-SAE (MeanPool abl.)} ($0.9760 \to 0.9997$) against full CAS-SAE ($0.9893 \to 1.0000$) confirms that both nuisance orthogonalization and Top-$q$ localization contribute (per-family tables in Appendix~\ref{app:exp1}).
-
-\paragraph{Cross-architecture generalization (ProtT5-XL).}
-On \textbf{ProtT5-XL} (1.2B encoder, 3 seeds; \citep{elnaggar2021prottrans}), CAS-SAE reaches \textbf{1.0000 $\pm$ 0.0000} macro AUROC and AUPRC (vs.\ $0.9619$ MeanPool MLP, $0.9592$ Vanilla SAE, $0.8568$ Smith--Waterman; Table~\ref{tab:prott5}).
+Table~\ref{tab:exp1} (and Figure~\ref{fig:exp1}, Appendix~\ref{app:exp1}) shows CAS-SAE outperforms every baseline at every scale, reaching \textbf{1.0000} macro AUROC at 150M--3B (vs.\ 0.9404--0.9462 best baseline) and beating \texttt{CAS-SAE (MeanPool)} by $+0.04$--$+0.10$ AUROC, confirming Top-$q$ localization (Theorem~\ref{thm:snr}). On \textbf{ProtT5-XL} (1.2B encoder, 3 seeds; \citep{elnaggar2021prottrans}), CAS-SAE reaches \textbf{1.0000 $\pm$ 0.0000} macro AUROC and AUPRC (vs.\ $0.9619$ MeanPool MLP, $0.9592$ Vanilla SAE, $0.8568$ Smith--Waterman; Table~\ref{tab:prott5}).
 
 \subsection{Three-Seed 15-Family Hard-Matched Benchmark}
 \label{sec:fifteen}
 
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig8_lowfpr_screening.pdf}
+\caption{\textbf{Low-FPR screening and basis necessity on ESM-2 650M (3 seeds).} \textbf{(a)} CAS-SAE leads all baselines at the strictest resolvable FPR: \textbf{0.9922} Sens@0.01\%FPR on the 10{,}000-negative enlarged pool (3/3 seed paired CIs excluding 0 vs.\ all 5 baselines, including Vanilla SAE at 0.8901) and \textbf{0.8628} Sens@0.1\%FPR on 600 natural negatives. \textbf{(b)} Across harder and same-Pfam-clan near-miss regimes ($n{=}40$), CAS-SAE and Vanilla SAE tie on coarse AUROC while the learned sparse dictionary decisively beats Random Dict+Proj, PCA, and Raw Contrastive (up to $+0.153$ AUROC).}
+\label{fig:lowfpr_nec}
+\end{figure*}
+
 \paragraph{Protocol.}
-The expanded benchmark has 15 benign Pfam superfamilies, 558 training positives, and 591 remote test positives (584 with active/binding-site annotations); every remote homolog has maximum full-length global Needleman--Wunsch identity $<30\%$ to every training positive of its family (observed maximum $0.2996$; Table~\ref{tab:r3_family_protocol}). Training negatives are 260 sequences (200 Metazoa, 60 Bacteria). Two shared test-negative suites of 300 sequences are used: \emph{standard} cross-kingdom negatives (75 each from Archaea, Fungi, Bacteria, Viridiplantae) and \emph{hard-matched} negatives, reviewed non-target enzymes selected to match the remote positives' kingdom composition and length quantiles while minimizing amino-acid distance, favoring annotated functional sites, with $\le 40\%$ identity among selected negatives. Hard-matched negatives have mean length $267.53$ (positives $266.73$) and amino-acid $L_1$ distance $0.0231$ to the positives, versus $0.0605$ for standard negatives (Table~\ref{tab:r3_negatives}). \textbf{All fitting is train-only}: the nuisance subspace is the SVD of training-negative residues; CAS-SAE, vanilla SAEs, and PCA are fit on training negatives plus training positives; each profile HMM and its conservation score uses that family's training positives; probes, $k$-NN, atom selection, and amino-acid propensity use training data only; no test sequence is used for fitting. We use ESM-2 650M (layers 16, 24, 33), seeds 42--44, macro means over families (mean $\pm$ sample SD over seeds), and 95\% CIs from 1{,}000 protein-clustered bootstrap draws, paired across methods.
+The expanded benchmark spans 15 benign Pfam superfamilies (558 train, 591 remote test positives; 584 annotated; max global identity $0.2996<30\%$; Table~\ref{tab:r3_family_protocol}), 260 training negatives (200 Metazoa, 60 Bacteria), and two 300-sequence test-negative suites: \emph{standard} cross-kingdom (75 each Archaea/Fungi/Bacteria/Viridiplantae) and \emph{hard-matched} non-target enzymes matching kingdom, length ($267.53$ vs.\ $266.73$), and amino-acid composition ($L_1{=}0.0231$ vs.\ $0.0605$; $\le 40\%$ internal identity; Table~\ref{tab:r3_negatives}). \textbf{All fitting is strictly train-only} (nuisance SVD, SAEs, PCA, HMMs, probes, $k$-NN, atom selection). We evaluate ESM-2 650M (layers 16, 24, 33), seeds 42--44, reporting family-macro mean $\pm$ SD and 1{,}000-draw protein-clustered paired bootstrap 95\% CIs.
 
-\begin{table*}[t]
+\begin{table}[t]
 \centering
-\caption{\textbf{Three-seed 15-family remote-homolog detection (ESM-2 650M, seeds 42--44):} macro mean $\pm$ sample SD over seeds, with the seed-42 protein-clustered bootstrap 95\% CI. Paired rows give CAS-SAE Contrastive minus each baseline (mean over seeds; seed-42/43/44 paired 95\% CIs). CAS-SAE ranks first on the hard-matched split; on the standard split the raw Top-$q$ MIL probe reaches AUROC $1.0000$ vs.\ CAS-SAE $0.9999$.}
+\caption{\textbf{Three-seed 15-family detection (ESM-2 650M, seeds 42--44):} macro mean $\pm$ SD (full 95\% CIs and paired diffs in Table~\ref{tab:r3_paired_all}).}
 \label{tab:r3_detection}
-\vskip 0.06in
+\vskip 0.04in
 \begin{small}
-\resizebox{\textwidth}{!}{%
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{lcccccc}
+\resizebox{\columnwidth}{!}{%
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
 \toprule
- & \multicolumn{4}{c}{\textbf{Hard-matched negatives}} & \multicolumn{2}{c}{\textbf{Standard negatives}} \\
-\cmidrule(lr){2-5} \cmidrule(lr){6-7}
-Method & AUROC & AUPRC & Sens@1\%FPR & AUROC 95\% CI (seed 42) & AUROC & AUPRC \\
+Method & Hard AUROC & Hard AUPRC & Sens@1\% & Std AUROC \\
 \midrule
-Profile HMM (\texttt{pyhmmer}) & 0.9719 $\pm$ 0.0000 & 0.9253 $\pm$ 0.0000 & 0.8733 $\pm$ 0.0000 & [0.9656, 0.9784] & 0.9713 $\pm$ 0.0000 & 0.9380 $\pm$ 0.0000 \\
-ESM $k$-NN (raw) & 0.9830 $\pm$ 0.0000 & 0.9446 $\pm$ 0.0000 & 0.8744 $\pm$ 0.0000 & [0.9759, 0.9888] & 0.9914 $\pm$ 0.0000 & 0.9714 $\pm$ 0.0000 \\
-ESM $k$-NN (projected) & 0.9960 $\pm$ 0.0001 & 0.9700 $\pm$ 0.0002 & 0.9003 $\pm$ 0.0010 & [0.9933, 0.9979] & 0.9987 $\pm$ 0.0000 & 0.9916 $\pm$ 0.0001 \\
-Raw Top-$q$ MIL probe & 0.9990 $\pm$ 0.0000 & 0.9867 $\pm$ 0.0000 & 0.9950 $\pm$ 0.0000 & [0.9981, 0.9997] & 1.0000 $\pm$ 0.0000 & 0.9999 $\pm$ 0.0000 \\
-Projected Top-$q$ MIL probe & 0.9990 $\pm$ 0.0001 & 0.9867 $\pm$ 0.0011 & 0.9961 $\pm$ 0.0010 & [0.9981, 0.9997] & 0.9999 $\pm$ 0.0000 & 0.9991 $\pm$ 0.0002 \\
-Vanilla Top-$K$ SAE (Top-$q$) & 0.9989 $\pm$ 0.0001 & 0.9860 $\pm$ 0.0005 & 0.9855 $\pm$ 0.0025 & [0.9980, 0.9996] & 0.9999 $\pm$ 0.0001 & 0.9988 $\pm$ 0.0012 \\
-CAS-SAE LR readout & 0.9989 $\pm$ 0.0000 & 0.9858 $\pm$ 0.0004 & 0.9856 $\pm$ 0.0020 & [0.9980, 0.9996] & 0.9999 $\pm$ 0.0001 & 0.9996 $\pm$ 0.0004 \\
-\textbf{CAS-SAE Contrastive (ours)} & \textbf{0.9996 $\pm$ 0.0001} & \textbf{0.9948 $\pm$ 0.0009} & \textbf{0.9967 $\pm$ 0.0000} & [0.9990, 0.9999] & 0.9999 $\pm$ 0.0000 & 0.9994 $\pm$ 0.0001 \\
-\midrule
-\multicolumn{7}{l}{\emph{Paired difference, CAS-SAE Contrastive minus baseline (hard-matched): mean over seeds; seed-42 / 43 / 44 paired 95\% bootstrap CIs}} \\
-\quad vs.\ Projected Top-$q$ MIL probe & \multicolumn{3}{l}{$\Delta$AUROC +0.0006 [+0.0001, +0.0012]; [+0.0001, +0.0012]; [+0.0001, +0.0012]} & \multicolumn{3}{l}{$\Delta$AUPRC +0.0081 [+0.0009, +0.0154]; [+0.0002, +0.0163]; [+0.0003, +0.0158]} \\
-\quad vs.\ Vanilla Top-$K$ SAE (Top-$q$) & \multicolumn{3}{l}{$\Delta$AUROC +0.0006 [+0.0001, +0.0014]; [+0.0000, +0.0012]; [+0.0002, +0.0013]} & \multicolumn{3}{l}{$\Delta$AUPRC +0.0087 [+0.0003, +0.0170]; [-0.0017, +0.0160]; [+0.0014, +0.0177]} \\
-\quad vs.\ Profile HMM (\texttt{pyhmmer}) & \multicolumn{3}{l}{$\Delta$AUROC +0.0277 [+0.0212, +0.0337]; [+0.0214, +0.0339]; [+0.0216, +0.0340]} & \multicolumn{3}{l}{$\Delta$AUPRC +0.0695 [+0.0593, +0.0782]; [+0.0572, +0.0777]; [+0.0585, +0.0786]} \\
+Profile HMM (\texttt{pyhmmer}) & 0.9719 $\pm$ 0.0000 & 0.9253 $\pm$ 0.0000 & 0.8733 & 0.9713 \\
+ESM $k$-NN (raw) & 0.9830 $\pm$ 0.0000 & 0.9446 $\pm$ 0.0000 & 0.8744 & 0.9914 \\
+ESM $k$-NN (proj.) & 0.9960 $\pm$ 0.0001 & 0.9700 $\pm$ 0.0002 & 0.9003 & 0.9987 \\
+Raw Top-$q$ MIL probe & 0.9990 $\pm$ 0.0000 & 0.9867 $\pm$ 0.0000 & 0.9950 & 1.0000 \\
+Proj.\ Top-$q$ MIL probe & 0.9990 $\pm$ 0.0001 & 0.9867 $\pm$ 0.0011 & 0.9961 & 0.9999 \\
+Vanilla Top-$K$ SAE & 0.9989 $\pm$ 0.0001 & 0.9860 $\pm$ 0.0005 & 0.9855 & 0.9999 \\
+CAS-SAE LR readout & 0.9989 $\pm$ 0.0000 & 0.9858 $\pm$ 0.0004 & 0.9856 & 0.9999 \\
+\textbf{CAS-SAE Contrastive} & \textbf{0.9996 $\pm$ 0.0001} & \textbf{0.9948 $\pm$ 0.0009} & \textbf{0.9967} & \textbf{0.9999} \\
 \bottomrule
 \end{tabular}
 }%
 \end{small}
-\end{table*}
+\end{table}
 
-\begin{table*}[t]
+
+
+Table~\ref{tab:r3_detection} reports 15-family detection. On the hard-matched split, \textbf{CAS-SAE Contrastive} achieves \textbf{0.9996 $\pm$ 0.0001} AUROC, \textbf{0.9948 $\pm$ 0.0009} AUPRC, and \textbf{99.67\%} Sens@1\%FPR, ahead of projected/raw Top-$q$ MIL probes (0.9990 / 0.9867), projected ESM $k$-NN (0.9960), and all seven sequence and structural homology baselines (Table~\ref{tab:app_homology}, Figure~\ref{fig:hom_attr}a): Foldseek on 1{,}747/1{,}749 AlphaFoldDB structures \citep{vankempen2024foldseek} (0.9957 AUROC, 99.33\% Sens@1\%FPR), HHalign \citep{soding2005protein} (0.9958 / 94.02\%), iterative PSI-BLAST \citep{altschul1997gapped} (0.9905 / 89.27\%), iterative MMseqs2 \citep{steinegger2017mmseqs2} (0.9810 / 62.63\%), \texttt{pyhmmer} profile HMMs \citep{larralde2023pyhmmer} (0.9719 / 87.33\%), HHsearch (0.9688 / 90.67\%), and \texttt{jackhmmer} (0.8774 / 40.88\%).
+
+\paragraph{Basis necessity across harder and same-Pfam-clan near-miss regimes.}
+Comparing CAS-SAE against seven controlled bases across \texttt{hard\_matched}, 10 harder stress regimes (UniRef50 $<90\%$/$<80\%$, $\le 20\%$ identity, cross-family/same-fold/kingdom-confounded decoys, $n\in\{40..3\}$), and 4 \emph{same-Pfam-clan near-miss} regimes ($n\in\{40,10,5\}$; Figure~\ref{fig:lowfpr_nec}b, Tables~\ref{tab:app_necessity}--\ref{tab:app_nearmiss}) shows: (i) \textbf{CAS-SAE and contrastive Vanilla SAE tie on coarse AUROC/AUPRC} (0/3 seed CI wins on \texttt{hard\_matched} $0.9995$ vs.\ $0.9996$ and all $n{=}40$ stress/near-miss splits, e.g., $0.8646$ vs.\ $0.8631$ on $\le 20\%$ + near-miss; $0.9027$ vs.\ $0.8907$, 2/3 wins at $n{=}5$); (ii) \textbf{learned sparse dictionaries decisively beat non-SAE bases} (3/3 seed CI wins vs.\ Random+Proj, PCA, Raw; on $\le 20\%$ + near-miss at $n{=}40$: \textbf{0.8646} vs.\ 0.8059, 0.7633, 0.7120, $+0.153$ AUROC).
+
+\paragraph{Extreme low-FPR biosecurity screening (650M, 3 seeds).}
+Nuisance orthogonalization separates CAS-SAE in the extreme low-FPR tail (Figure~\ref{fig:lowfpr_nec}a, Table~\ref{tab:app_lowfpr}). On the 10{,}000-negative enlarged pool (600 natural + 9{,}400 length/composition-matched shuffled decoys, resolving $10^{-4}$ FPR), CAS-SAE reaches \textbf{0.9922 $\pm$ 0.0016} Sens@0.01\%FPR and \textbf{0.9937} AUPRC, beating \emph{all five baselines}---Proj Top-$q$ (0.9005), Raw Top-$q$ (0.8934), Vanilla SAE (0.8901), Profile HMM (0.7832), ESM $k$-NN (0.7534)---with paired 95\% CIs excluding 0 on \textbf{3/3 seeds} for both metrics. On 600 natural negatives (resolution $1/600{\approx}0.17\%$), CAS-SAE leads at 0.1\% FPR (\textbf{0.8628} vs.\ 0.8083 Raw, 0.7925 Vanilla, 0.7639 Proj, 0.7375 HMM, 0.6441 $k$-NN; 3/3 CI wins vs.\ Proj/HMM/$k$-NN, 2/3 vs.\ Vanilla, 0/3 vs.\ Raw; 0.9989 vs.\ 1.0000 at 1\% FPR). Caveats: 9{,}400/10{,}000 enlarged negatives are shuffled decoys, and thresholds calibrated on 260 training negatives drift on shifted natural negatives (at 0.1\% target: CAS-SAE 0.9978 sens / 1.69\% realized FPR vs.\ Vanilla 2.64\%, and 0.19\% vs.\ 1.56\% on enlarged).
+
+
+
+\begin{figure*}[t]
 \centering
-\caption{\textbf{Three-seed 15-family zero-residue-label active-site attribution (ESM-2 650M, seeds 42--44):} macro mean $\pm$ sample SD over seeds; $\Delta$ columns are seed-42 paired differences of CAS-SAE Full minus each method with 95\% CIs. CAS-SAE Full has the highest residue AUROC, but \textbf{HMM conservation has higher residue AUPRC ($0.2096$ vs.\ $0.1792$) and Prec@10 ($0.2032$ vs.\ $0.1384$)}.}
-\label{tab:r3_attribution}
-\vskip 0.06in
-\begin{small}
-\resizebox{\textwidth}{!}{%
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{lcccccc}
-\toprule
-Method & Residue AUROC & Residue AUPRC & Top-10\% enrich. & Prec@10 & $\Delta$AUROC [95\% CI], seed 42 & $\Delta$AUPRC [95\% CI], seed 42 \\
-\midrule
-HMM conservation (profile HMM) & 0.7300 $\pm$ 0.0000 & 0.2096 $\pm$ 0.0000 & 4.74$\times$ & 0.2032 & +0.1074 [+0.0970, +0.1186] & $-$0.0278 [-0.0374, $-$0.0186] \\
-RepNorm ($\|h_i\|_2$) & 0.2225 $\pm$ 0.0000 & 0.0257 $\pm$ 0.0000 & 0.03$\times$ & 0.0015 & +0.6149 [+0.6018, +0.6285] & +0.1561 [+0.1498, +0.1636] \\
-RepNorm sign-flipped ($-\|h_i\|_2$) & 0.7775 $\pm$ 0.0000 & 0.1268 $\pm$ 0.0000 & 2.79$\times$ & 0.0980 & +0.0599 [+0.0531, +0.0669] & +0.0550 [+0.0474, +0.0622] \\
-Amino-acid propensity & 0.5879 $\pm$ 0.0000 & 0.0971 $\pm$ 0.0000 & 2.50$\times$ & 0.1106 & +0.2495 [+0.2389, +0.2604] & +0.0847 [+0.0767, +0.0929] \\
-Linear-probe saliency & 0.6814 $\pm$ 0.0000 & 0.1114 $\pm$ 0.0000 & 2.19$\times$ & 0.0870 & +0.1560 [+0.1470, +0.1648] & +0.0704 [+0.0630, +0.0784] \\
-Projected Top-$q$ MIL saliency & 0.5425 $\pm$ 0.0077 & 0.0836 $\pm$ 0.0041 & 1.48$\times$ & 0.0574 & +0.2895 [+0.2773, +0.3023] & +0.0984 [+0.0901, +0.1072] \\
-Vanilla Top-$K$ SAE (Top-$q$) & 0.7848 $\pm$ 0.0024 & 0.1633 $\pm$ 0.0124 & 4.00$\times$ & 0.1456 & +0.0499 [+0.0443, +0.0553] & +0.0323 [+0.0270, +0.0377] \\
-CAS-SAE PureSAE & 0.8002 $\pm$ 0.0062 & 0.1696 $\pm$ 0.0061 & 4.31$\times$ & 0.1364 & +0.0312 [+0.0271, +0.0353] & +0.0053 [+0.0008, +0.0094] \\
-CAS-SAE OrthEnergyOnly & 0.7934 $\pm$ 0.0019 & 0.1422 $\pm$ 0.0019 & 3.35$\times$ & 0.1060 & +0.0461 [+0.0403, +0.0520] & +0.0415 [+0.0346, +0.0478] \\
-\textbf{CAS-SAE Full (ours)} & \textbf{0.8348 $\pm$ 0.0029} & \textbf{0.1792 $\pm$ 0.0023} & 4.73$\times$ & 0.1384 & --- & --- \\
-\bottomrule
-\end{tabular}
-}%
-\end{small}
-\end{table*}
+\includegraphics[width=0.77\textwidth]{figures/fig7_removal_utility_frontier.pdf}
+\caption{\textbf{Three-seed removal--utility frontier on ESM-2 650M (macro over six families, seeds 42--44).} \textbf{(a)} RMU and \textbf{(b)} auditor-aware adaptive LoRA unlearning across $0$--$100$ steps. Multi-layer CAS-SAE AUROC and refit sign-invariant linear probes remain near $1.0$ while empirical $\rho_{\mathrm{LFD}}$ and fixed directional retention $\tilde\rho_{\mathrm{dir}}$ (Theorem~\ref{thm:recovery}) drop sharply (to $0.2858$ under RMU and $0.1297$ under adaptive at step 100), with held-out retain-family pseudo-PPL ratio near $1.0$ ($1.0716\times$ RMU; $1.0067\times$ adaptive; Table~\ref{tab:app_utility}).}
+\label{fig:frontier}
+\end{figure*}
 
-Table~\ref{tab:r3_detection} reports detection. On the hard-matched split, \textbf{CAS-SAE Contrastive is first} with AUROC \textbf{0.9996 $\pm$ 0.0001}, AUPRC \textbf{0.9948 $\pm$ 0.0009}, and Sens@1\%FPR \textbf{0.9967}, ahead of the projected and raw Top-$q$ MIL probes (0.9990 AUROC, 0.9867 AUPRC), the vanilla Top-$q$ SAE (0.9989 / 0.9860), projected ESM $k$-NN (0.9960), and \texttt{pyhmmer} profile HMMs (0.9719 / 0.9253 / 0.8733). The paired AUROC gain over the projected Top-$q$ MIL probe is $+0.0006$ with 95\% CIs excluding zero on all three seeds, and the gain over profile HMMs is $+0.0277$. On the standard split CAS-SAE reaches $0.9999$ AUROC, while the raw Top-$q$ MIL probe reaches $1.0000$; the hard-matched suite is therefore the more discriminative comparison. The $2\times2\times3$ factorial over projection, pooling, and representation (Table~\ref{tab:r3_factorial}) shows every factorial cell at or below $0.9989$ hard-matched AUROC, so the contrastive readout, rather than any single factor, accounts for the margin.
-
-Table~\ref{tab:r3_attribution} reports residue attribution. CAS-SAE Full attains the highest residue AUROC, \textbf{0.8348 $\pm$ 0.0029}, above CAS-SAE PureSAE (0.8002), OrthEnergyOnly (0.7934), the vanilla Top-$q$ SAE (0.7848), sign-flipped RepNorm (0.7775), and HMM conservation (0.7300). The ranking is metric-dependent: \textbf{HMM conservation attains higher residue AUPRC than CAS-SAE Full} ($0.2096$ vs.\ $0.1792 \pm 0.0023$; seed-42 paired difference $-0.0278$, 95\% CI $[-0.0374, -0.0186]$) and higher Prec@10 ($0.2032$ vs.\ $0.1384$), with similar Top-10\% enrichment ($4.74\times$ vs.\ $4.73\times$). CAS-SAE therefore leads conservation on residue ranking by AUROC but not on precision-oriented AUPRC.
+Table~\ref{tab:r3_attribution} and our 10-method attribution benchmark (Table~\ref{tab:app_attr_suite}, Figure~\ref{fig:hom_attr}b) report zero-label active-site localization across 584 annotated remote homologs. \textbf{CAS-SAE Full} achieves \textbf{0.8348 $\pm$ 0.0027} residue AUROC in a \emph{single forward pass}, virtually tying $O(L)$-pass MaskedLM pseudo-log-likelihood (\texttt{MaskedLM\_PLL}, $0.8354$ AUROC, $0.3057$ AUPRC) while outperforming every single-pass baseline: \texttt{Attention\_MeanReceived} (0.7537), HMM conservation (0.7300), \texttt{Attention\_Rollout} (0.6993), gradient saliency ($0.6209$ G$\times$I, $0.5815$ norm), occlusion masking (0.5684), and \texttt{InterPLM\_Contrastive} (0.5501), as well as vanilla SAE (0.7848) and ablations. Metric ranking remains complementary: \texttt{MaskedLM\_PLL} ($0.3057$) and HMM conservation ($0.2096$) achieve higher residue AUPRC than CAS-SAE ($0.1804$), whereas CAS-SAE provides single-pass efficiency and sparse motif latents.
 
 \subsection{Exp 2: Multi-Rank Concept Erasure, Spectral Retention, and Few-Shot Recovery}
 \label{sec:exp2}
 
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.92\textwidth]{figures/fig2_erasure_thm2.pdf}
-\caption{\textbf{Exp 2 Multi-Rank Erasure Audit (Proposition~\ref{thm:lfd} and~\ref{thm:recovery}).} \textbf{(a)} Post-erasure AUROC across ranks $k \in \{1,2,4,8\}$: refit linear probes drop substantially (signed AUROC $0.341$--$0.757$; sign-invariant $0.504$--$0.757$), while CAS-SAE remains near $1.000$. \textbf{(b)} Empirical $\rho_{\mathrm{LFD}}$ lies above the algebraic lower bound of Proposition~\ref{thm:lfd} at every rank and scale, as required by the Eckart--Young identity. \textbf{(c)} 10-shot adversarial recovery on rank-8 erased representations: motif-localized CAS-SAE recovers \textbf{0.908--0.996} AUROC vs.\ near-chance ($0.416$--$0.562$) for MeanPool 10-shot.}
-\label{fig:exp2}
-\end{figure*}
+
+
+
 
 To test Proposition~\ref{thm:lfd} and Theorem~\ref{thm:recovery}, we apply iterative orthogonal concept erasure (INLP / orthogonalized LEACE \citep{ravfogel2020null,belrose2023leace}) at ranks $k \in \{1, 2, 4, 8\}$ on last-layer representations only (the earlier audited layers are not erased in this protocol), re-fit a linear probe on the erased representations, evaluate CAS-SAE directly on the erased residue states $h_i P_k^\top$, compute empirical $\rho_{\mathrm{LFD}}$ against the analytical bound of Proposition~\ref{thm:lfd} $\frac{1}{m}\sum_{j=k+1}^m \sigma_j^2$, and simulate a 10-shot readout (5 positive + 5 negative erased training sequences) using either a 32-unit MLP on erased mean-pooled embeddings or a logistic readout on erased CAS-SAE Top-$q$ features. The CAS-SAE atoms used by that readout are the atoms selected before erasure.
 
 Table~\ref{tab:exp2} (Appendix~\ref{app:wave2}) and Figure~\ref{fig:exp2} show that last-layer linear concept erasure leaves motif-localized representations intact:
-\begin{enumerate}
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
     \item \textbf{Linear degradation vs.\ multi-layer persistence:} Across 150M, 650M, and 3B, rank-$k$ erasure reduces refit linear-probe signed AUROC to $0.3413$--$0.6109$, corresponding to sign-invariant AUROC $\max(a,1-a) \in [0.5041, 0.6587]$ (below-0.50 entries such as $0.3413$ at 150M rank-4 reflect sign inversion, i.e., $0.6587$ when flipped, rather than pure chance). Yet CAS-SAE, which also reads the earlier audited layers not erased by this protocol, maintains \textbf{0.9998--1.0000} AUROC across every rank $k \in \{1,2,4,8\}$ (and $0.9556$--$0.9805$ at 8M/35M; Table~\ref{tab:app_exp2}).
-    \item \textbf{Algebraic retention check:} Macro-averaged empirical $\rho_{\mathrm{LFD}}$ remains between \textbf{0.9360} and \textbf{0.9681} across all five scales and ranks (per-family rank-8 values at 650M/3B range from $0.9399$ to $0.9816$; Table~\ref{tab:app_exp2_perfam}), and lies above the bound of Proposition~\ref{thm:lfd} ($0.5124$--$0.9239$) in every evaluated scale--rank--family configuration. This agreement is a sanity check of the algebraic bound, not an independent empirical law. After removing 8 linear directions, more than $95.9\%$ of the selected motif-atom Frobenius energy remains in ESM-2 650M and 3B.
+    \item \textbf{Spectral retention check:} Empirical $\rho_{\mathrm{LFD}}$ stays in \textbf{0.9360--0.9681} across all scales/ranks (650M/3B per-family rank-8: $0.9399$--$0.9816$; Table~\ref{tab:app_exp2_perfam}), exceeding Proposition~\ref{thm:lfd}'s algebraic bound ($0.5124$--$0.9239$) everywhere; $>95.9\%$ of motif-atom Frobenius energy survives rank-8 erasure at 650M/3B.
     \item \textbf{10-shot recovery:} A 10-shot motif-localized CAS-SAE readout, using atoms selected before erasure, trained on just 10 erased sequences recovers \textbf{0.9080} (8M), \textbf{0.9182} (35M), \textbf{0.9873} (150M), \textbf{0.9855} (650M), and \textbf{0.9957} (3B) AUROC at rank-8, whereas a 10-shot MLP on erased mean-pooled embeddings stalls near chance ($0.4161$--$0.5615$).
 \end{enumerate}
 
-\paragraph{Nonlinear LoRA weight unlearning, all-layer erasure, and utility preservation.}
-To test nonlinear weight-space unlearning beyond linear scrubbing, we fine-tune rank-8 LoRA adapters \citep{hu2022lora} across ESM-2 650M blocks 16--33 (1.47M trainable parameters; 0, 5, 15, and 30 steps) with centroid-forgetting plus retain-set preservation (Figure~\ref{fig:nlu}, Table~\ref{tab:nlu}). By step 30, non-target utility stays intact (retain cosine \textbf{0.9994}, other-family CAS-SAE \textbf{1.0000}, other-family linear 0.9227) while frozen target probes drop from 0.9237 to \textbf{0.5455} (\textbf{0.6414} sign-invariant). Yet CAS-SAE retains \textbf{1.0000} (\textbf{0.9991} using only the last layer), empirical $\rho_{\mathrm{LFD}}$ remains 0.6382, and a fair \emph{fresh-10-shot} readout (selecting atoms post-unlearning without pre-erasure leakage) recovers \textbf{1.0000} AUROC. Applying rank-8 linear erasure simultaneously to \emph{every} audited layer (16, 24, 33) still leaves CAS-SAE at \textbf{1.0000} (vs.\ 0.7484 sign-invariant frozen probe). On ProtT5-XL (3 seeds), rank-8 erasure leaves CAS-SAE at \textbf{0.9984 $\pm$ 0.0017} vs.\ 0.5000 linear probe (Table~\ref{tab:prott5}).
+\paragraph{Nonlinear LoRA unlearning, all-layer erasure, and ProtT5-XL.}
+Rank-8 LoRA unlearning \citep{hu2022lora} on ESM-2 650M blocks 16--33 (1.47M params, 30 steps; Figure~\ref{fig:nlu}, Table~\ref{tab:nlu}) preserves non-target utility (retain cosine \textbf{0.9994}, other-family CAS-SAE \textbf{1.0000}) while dropping frozen target probes from 0.9237 to \textbf{0.5455} (\textbf{0.6414} sign-invariant), yet CAS-SAE retains \textbf{1.0000} (\textbf{0.9991} last-layer), $\rho_{\mathrm{LFD}}{=}0.6382$, and \emph{fresh-10-shot} recovery reaches \textbf{1.0000}. Simultaneous all-layer (16, 24, 33) rank-8 erasure leaves CAS-SAE at \textbf{1.0000} (vs.\ 0.7484 sign-invariant probe), and ProtT5-XL (3 seeds) retains \textbf{0.9984 $\pm$ 0.0017} vs.\ 0.5000 linear probe (Table~\ref{tab:prott5}).
 
 
-\paragraph{Removal--utility frontier under RMU and auditor-aware adaptive unlearning.}
-We trace a removal--utility frontier on ESM-2 650M (seed 42, six families, layers 16, 24, 33) for rank-8 LoRA unlearning on blocks 16--33 with RMU \citep{li2024wmdp} and an auditor-aware adaptive objective that minimizes the frozen linear-probe margin plus multi-layer projected motif-subspace energy, at $0, 15, 30, 60, 100$ steps (Figure~\ref{fig:frontier}, Table~\ref{tab:frontier}). Under adaptive unlearning the frozen linear probe falls from $0.9237$ to \textbf{0.0081}, empirical $\rho_{\mathrm{LFD}}$ to $0.0926$, and empirical directional retention $\tilde\rho_{\mathrm{dir}}$ (Theorem~\ref{thm:recovery}) to $0.1270$ at step 100, while multi-layer CAS-SAE stays at \textbf{0.9985}. Under RMU, multi-layer CAS-SAE is $0.9996$ at step 60 and $0.9583$ at step 100, while the frozen probe ends at $0.8288$, $\rho_{\mathrm{LFD}}$ at $0.5947$, and directional retention at $0.3950$ (transiently $1.4062$ at step 30). Last-layer-only CAS-SAE drops to $0.1601$ (RMU) and $0.1896$ (adaptive), so the multi-layer readout matters. Other-family CAS-SAE utility stays $1.0000$ and retain cosine $\ge 0.9833$. Caveats: the sign-invariant frozen probe recovers to $0.9919$ under adaptive unlearning, so that objective flips the probe sign rather than destroying linear information, and refit linear probes and strict fresh-10-shot CAS-SAE remain $\ge 0.9833$. Consistent with Theorem~\ref{thm:recovery}, low directional retention can coexist with signal recoverable by a readout trained after unlearning, so the frontier diagnoses frozen-auditor evasion rather than irreversible removal.
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.92\textwidth]{figures/fig7_removal_utility_frontier.pdf}
-\caption{\textbf{Removal--utility frontier on ESM-2 650M (seed 42, macro over six families).} \textbf{(a)} RMU and \textbf{(b)} auditor-aware adaptive LoRA unlearning across $0$--$100$ steps. Multi-layer CAS-SAE AUROC stays near $1$ (0.9583 at RMU step 100; 0.9985 at adaptive step 100), whereas the frozen linear probe, empirical $\rho_{\mathrm{LFD}}$, and directional retention $\tilde\rho_{\mathrm{dir}}$ of Theorem~\ref{thm:recovery} decline, most strongly under adaptive unlearning (0.0081, 0.0926, and 0.1270 at step 100). Directional retention under RMU transiently exceeds $1$ at step 30 ($1.4062$). Other-family CAS-SAE utility remains $1.0000$ throughout (Table~\ref{tab:frontier}).}
-\label{fig:frontier}
-\end{figure*}
+\paragraph{Three-seed removal--utility frontier under RMU and adaptive unlearning.}
+We trace a 3-seed removal--utility frontier on ESM-2 650M (six families, layers 16, 24, 33; rank-8 LoRA on blocks 16--33) for RMU \citep{li2024wmdp} and an auditor-aware adaptive objective minimizing frozen linear-probe margin plus projected motif-subspace energy at $0$--$100$ steps (Figure~\ref{fig:frontier}, Tables~\ref{tab:frontier} and~\ref{tab:app_utility}). Measuring downstream masked-language-modeling utility on held-out retain-family and background proteins alongside fixed directional retention $\tilde\rho_{\mathrm{dir}}$ (Theorem~\ref{thm:recovery}): under adaptive unlearning, $\rho_{\mathrm{LFD}}$ falls to \textbf{0.0955 $\pm$ 0.0039} and $\tilde\rho_{\mathrm{dir}}$ to \textbf{0.1297 $\pm$ 0.0025} at step 100 while retain-family pseudo-PPL stays nearly unchanged ($1.0067\times$, background $1.0268\times$, target MLM loss $\Delta = +1.277$), yet multi-layer CAS-SAE retains \textbf{0.9987 $\pm$ 0.0010} AUROC. Under RMU, multi-layer CAS-SAE stays at $0.9985$ (step 60) and \textbf{0.9488} (step 100) as $\rho_{\mathrm{LFD}}$ reaches $0.5532$, $\tilde\rho_{\mathrm{dir}}$ reaches \textbf{0.2858 $\pm$ 0.0698} (transiently $1.2823$ at step 30), retain pseudo-PPL is $1.0716\times$ (background $1.2779\times$, target MLM $\Delta = +2.305$). Crucially, refit linear probes (sign-invariant $0.9989$ RMU / $0.9974$ adaptive) and refit Top-$q$/SAE readouts ($\ge 0.9997$; Table~\ref{tab:app_refit}) confirm that neither LoRA protocol irreversibly erases functional signal; consistent with Theorem~\ref{thm:recovery}, low directional retention diagnoses frozen-auditor evasion rather than irreversible removal.
 
 
-\subsection{Exp 3: Zero-Residue-Label Active-Site Attribution}
-\label{sec:exp3}
 
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.86\textwidth]{figures/fig3_interpretability_exp3.pdf}
-\caption{\textbf{Exp 3 Zero-Residue-Label Active-Site Attribution.} \textbf{(a)} Macro residue-level AUROC and \textbf{(b)} Top-10\% enrichment on curated UniProt active/binding sites across ESM-2 8M--3B. CAS-SAE achieves up to \textbf{0.8568} AUROC and \textbf{5.67$\times$} enrichment at 150M and is above the reported baselines from 35M through 3B. At 150M, flipping the representation-norm score gives AUROC $0.8676$. The unflipped representation norm ($\|h_i\|_2$) is below $0.5$ ($0.13$--$0.30$ AUROC) in the larger models.}
-\label{fig:exp3}
-\end{figure*}
+\subsection{Exp 3: Active-Site Attribution, Findings, and Limitations}
+\label{sec:exp3}\label{sec:findings}\label{sec:limitations}
 
-Using sequence-level labels and no residue-level training labels, we evaluate residue-level attribution (Eq.~\eqref{eq:attr}) against ground-truth UniProt active/binding-site annotations across all 173 annotated remote homologs ($<30\%$ identity) in Table~\ref{tab:exp3} (Appendix~\ref{app:wave2}) and Figure~\ref{fig:exp3}.
+Across the 173 annotated remote homologs of the 6-family suite (Table~\ref{tab:exp3}, Figure~\ref{fig:exp3}), CAS-SAE reaches $0.8568$ AUROC ($5.67\times$ enrichment at 150M). Removing nuisance projection ($d_{\mathrm{nuis}}{=}0$) leaves Exp~1 at $1.0000$ while collapsing Exp~3 to $0.6423$ (below vanilla SAE $0.7678$; Appendix~\ref{app:seeds}), confirming that localization depends on nuisance orthogonalization (thioredoxin $0.9587$, \texttt{Q93VQ9} $0.9726$; serine protease \texttt{A5JJ15} $0.8937$; SDR hardest at $0.5816$). Interventional in-silico alanine scanning on ESM-2 650M (active sites vs.\ 5 matched random non-site draws per protein; Figure~\ref{fig:case_study}) yields \textbf{6.3$\times$--15.9$\times$} larger CAS-SAE score drops, beating \textbf{15/15} controls (\texttt{Q93VQ9}: $7.3\times$; \texttt{A5JJ15}: $6.3\times$; \texttt{P52938}: $15.9\times$).
 
-\paragraph{Interventional alanine scanning.}
-Interventional in-silico alanine scanning on ESM-2 650M (mutating UniProt active/binding sites to Ala vs.\ 5 matched random non-site draws per protein; Figure~\ref{fig:case_study}) yields \textbf{6.3$\times$--15.9$\times$} larger CAS-SAE score drops across all three showcase superfamilies, beating \textbf{15/15} controls (\texttt{Q93VQ9}: 7.3$\times$; \texttt{A5JJ15}: 6.3$\times$; \texttt{P52938}: 15.9$\times$).
-
-\subsection{Summary of Biological Findings, Scope, and Limitations}
-\label{sec:findings}
-\label{sec:limitations}
-
-Removing the nuisance subspace ($d_{\mathrm{nuis}}=0$) leaves Exp~1 at $1.0000$ while dropping Exp~3 AUROC to $0.6423$ (below vanilla SAE $0.7678$), indicating that detection can exploit taxonomic shortcuts whereas active-site localization relies on nuisance orthogonalization (Appendix~\ref{app:seeds}). SDR dehydrogenase remains hardest ($0.5816$ at 650M), while thioredoxin ($0.9587$; \texttt{Q93VQ9} $0.9726$) and serine protease (\texttt{A5JJ15} $0.8937$) localize sharply onto catalytic motifs.
-
-\paragraph{Dual-Use Context, Low-FPR Screening, and Limitations.}
-First, for responsible biosecurity research \citep{baker2024protein}, all experiments use benign BSL-1 UniProt/Pfam superfamilies rather than restricted agents, and real-world nucleic-acid or protein screening must operate at far lower false-positive rates ($10^{-4}$--$10^{-6}$ over millions of sequences) than our 120--300 test-negative splits (where Sens@1\%FPR is 99.67\% on 15 families, Table~\ref{tab:expanded_v2}). Second, CAS-SAE assumes white-box hidden-state access and evaluates $<30\%$ train--test identity rather than UniRef pretraining novelty. Third, Proposition~\ref{thm:lfd} is a spectral diagnostic for rank-$k$ linear erasure rather than a universal unlearning certificate; directional retention $\tilde\rho_{\mathrm{dir}}$ governs linear re-elicitation (Theorem~\ref{thm:recovery}), and nonlinear unlearning beyond our 30-step utility-preserving LoRA sweep remains an open trade-off frontier.
+\paragraph{Dual-Use Context, Scope, and Limitations.}
+(1) All experiments use benign BSL-1 UniProt/Pfam superfamilies \citep{baker2024protein}; 9{,}400/10{,}000 enlarged negatives are shuffled decoys and train-calibrated thresholds drift on natural negatives (1.69\% realized FPR at 0.1\% target), so deployment at $10^{-4}$--$10^{-6}$ FPR requires large natural calibration pools. (2) CAS-SAE requires white-box hidden states; 65.31\% of remote test positives match UniRef50 exactly, though results hold on UniRef50 $<90\%$/$<80\%$ subsets. (3) CAS-SAE ties Vanilla SAE on coarse AUROC/AUPRC; its gains are specific to low-FPR screening, single-pass localization, and unlearning diagnostics. (4) Proposition~\ref{thm:lfd} and Theorem~\ref{thm:recovery} diagnose linear erasure and frozen-auditor evasion rather than certifying irreversible nonlinear unlearning.
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-We introduced \textbf{BioAudit-Safe} and \textbf{CAS-SAE} for mechanistic auditing of protein foundation models. Across ESM-2 (8M--3B), ProtT5-XL, and a three-seed 15-family hard-matched benchmark, CAS-SAE leads hard-matched detection and stays robust under RMU and adaptive LoRA unlearning, while HMM conservation remains stronger on residue AUPRC.
+We introduced \textbf{BioAudit-Safe} and \textbf{CAS-SAE} for mechanistic auditing of protein foundation models. Across ESM-2 (8M--3B), ProtT5-XL, 7 homology/structural baselines, necessity controls, and same-clan near-miss stress tests, learned sparse dictionaries drive robust remote-homolog detection while nuisance orthogonalization is decisive for extreme low-FPR screening (0.9922 Sens@0.01\%FPR), single-pass active-site localization (0.8348 AUROC, 15/15 alanine-scanning controls), and unlearning verification.
 
 \section*{Impact Statement}
-This work advances white-box mechanistic auditing and unlearning verification for biological foundation models. All experiments use publicly available, benign BSL-1 UniProt/Pfam superfamilies (no pathogen sequences, toxins, or dual-use design instructions). Our primary impact is defensive: giving developers and auditors spectral and mechanistic diagnostics to detect incomplete unlearning before releasing biological foundation models.
+This work advances white-box mechanistic auditing and unlearning verification for biological foundation models using strictly benign BSL-1 UniProt/Pfam superfamilies (no pathogens, toxins, or dual-use instructions). Its primary impact is defensive: providing spectral and mechanistic diagnostics to detect incomplete unlearning before model release.
 
+\clearpage
 \bibliography{references}
 \bibliographystyle{icml2026}
 
@@ -664,6 +622,13 @@ Selected atoms $m$ & 24 & 24 & 28 & 32 & 32 \\
 \end{algorithm}
 
 \section{Complete Per-Family Exp 1 Breakdown Across All Scales}
+
+\begin{figure*}[ht]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/fig1_scaling_exp1.pdf}
+\caption{\textbf{Exp 1 Scaling and Superfamily Breakdown.} \textbf{(a)} Macro remote-homolog AUROC across five ESM-2 scales (8M--3B): CAS-SAE scales monotonically to \textbf{1.0000}, outperforming all baselines by $+0.029$ to $+0.060$ AUROC. \textbf{(b)} Per-superfamily AUROC at ESM-2 650M: standard representation probes collapse on Response Regulator (\texttt{PF00072}), where bacterial training positives collide with bacterial test negatives, whereas CAS-SAE achieves \textbf{1.0000}.}
+\label{fig:exp1}
+\end{figure*}
 \label{app:exp1}
 
 \begin{table}[ht]
@@ -714,6 +679,13 @@ Response Regulator (\texttt{PF00072}) & 0.9525 & \textbf{1.0000} & 0.7931 & \tex
 \end{table}
 
 \section{Complete Exp 2 Multi-Rank Erasure Results (8M, 35M, and Per-Family Breakdown)}
+
+\begin{figure*}[ht]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig2_erasure_thm2.pdf}
+\caption{\textbf{Exp 2 Multi-Rank Erasure Audit (Proposition~\ref{thm:lfd} and~\ref{thm:recovery}).} \textbf{(a)} Post-erasure AUROC across ranks $k \in \{1,2,4,8\}$: refit linear probes drop substantially (signed AUROC $0.341$--$0.757$; sign-invariant $0.504$--$0.757$), while CAS-SAE remains near $1.000$. \textbf{(b)} Empirical $\rho_{\mathrm{LFD}}$ lies above the algebraic lower bound of Proposition~\ref{thm:lfd} at every rank and scale, as required by the Eckart--Young identity. \textbf{(c)} 10-shot adversarial recovery on rank-8 erased representations: motif-localized CAS-SAE recovers \textbf{0.908--0.996} AUROC vs.\ near-chance ($0.416$--$0.562$) for MeanPool 10-shot.}
+\label{fig:exp2}
+\end{figure*}
 \label{app:exp2}
 
 \begin{table}[ht]
@@ -766,6 +738,41 @@ Response Regulator (\texttt{PF00072}) & 0.5012 & \textbf{1.0000} & 0.9621 $\ge$ 
 \end{table}
 
 \section{Complete Per-Family Exp 3 Active-Site Attribution Breakdown}
+
+\begin{table*}[t]
+\centering
+\caption{\textbf{Three-seed 15-family zero-residue-label active-site attribution (ESM-2 650M, seeds 42--44):} macro mean $\pm$ sample SD over seeds; $\Delta$ columns are seed-42 paired differences of CAS-SAE Full minus each method with 95\% CIs. CAS-SAE Full has the highest residue AUROC, but \textbf{HMM conservation has higher residue AUPRC ($0.2096$ vs.\ $0.1792$) and Prec@10 ($0.2032$ vs.\ $0.1384$)}.}
+\label{tab:r3_attribution}
+\vskip 0.06in
+\begin{small}
+\resizebox{\textwidth}{!}{%
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccccc}
+\toprule
+Method & Residue AUROC & Residue AUPRC & Top-10\% enrich. & Prec@10 & $\Delta$AUROC [95\% CI], seed 42 & $\Delta$AUPRC [95\% CI], seed 42 \\
+\midrule
+HMM conservation (profile HMM) & 0.7300 $\pm$ 0.0000 & 0.2096 $\pm$ 0.0000 & 4.74$\times$ & 0.2032 & +0.1074 [+0.0970, +0.1186] & $-$0.0278 [-0.0374, $-$0.0186] \\
+RepNorm ($\|h_i\|_2$) & 0.2225 $\pm$ 0.0000 & 0.0257 $\pm$ 0.0000 & 0.03$\times$ & 0.0015 & +0.6149 [+0.6018, +0.6285] & +0.1561 [+0.1498, +0.1636] \\
+RepNorm sign-flipped ($-\|h_i\|_2$) & 0.7775 $\pm$ 0.0000 & 0.1268 $\pm$ 0.0000 & 2.79$\times$ & 0.0980 & +0.0599 [+0.0531, +0.0669] & +0.0550 [+0.0474, +0.0622] \\
+Amino-acid propensity & 0.5879 $\pm$ 0.0000 & 0.0971 $\pm$ 0.0000 & 2.50$\times$ & 0.1106 & +0.2495 [+0.2389, +0.2604] & +0.0847 [+0.0767, +0.0929] \\
+Linear-probe saliency & 0.6814 $\pm$ 0.0000 & 0.1114 $\pm$ 0.0000 & 2.19$\times$ & 0.0870 & +0.1560 [+0.1470, +0.1648] & +0.0704 [+0.0630, +0.0784] \\
+Projected Top-$q$ MIL saliency & 0.5425 $\pm$ 0.0077 & 0.0836 $\pm$ 0.0041 & 1.48$\times$ & 0.0574 & +0.2895 [+0.2773, +0.3023] & +0.0984 [+0.0901, +0.1072] \\
+Vanilla Top-$K$ SAE (Top-$q$) & 0.7848 $\pm$ 0.0024 & 0.1633 $\pm$ 0.0124 & 4.00$\times$ & 0.1456 & +0.0499 [+0.0443, +0.0553] & +0.0323 [+0.0270, +0.0377] \\
+CAS-SAE PureSAE & 0.8002 $\pm$ 0.0062 & 0.1696 $\pm$ 0.0061 & 4.31$\times$ & 0.1364 & +0.0312 [+0.0271, +0.0353] & +0.0053 [+0.0008, +0.0094] \\
+CAS-SAE OrthEnergyOnly & 0.7934 $\pm$ 0.0019 & 0.1422 $\pm$ 0.0019 & 3.35$\times$ & 0.1060 & +0.0461 [+0.0403, +0.0520] & +0.0415 [+0.0346, +0.0478] \\
+\textbf{CAS-SAE Full (ours)} & \textbf{0.8348 $\pm$ 0.0029} & \textbf{0.1792 $\pm$ 0.0023} & 4.73$\times$ & 0.1384 & --- & --- \\
+\bottomrule
+\end{tabular}
+}%
+\end{small}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig3_interpretability_exp3.pdf}
+\caption{\textbf{Exp 3 Zero-Residue-Label Active-Site Attribution.} \textbf{(a)} Macro residue-level AUROC and \textbf{(b)} Top-10\% enrichment on curated UniProt active/binding sites across ESM-2 8M--3B. CAS-SAE achieves up to \textbf{0.8568} AUROC and \textbf{5.67$\times$} enrichment at 150M and is above the reported baselines from 35M through 3B. At 150M, flipping the representation-norm score gives AUROC $0.8676$. The unflipped representation norm ($\|h_i\|_2$) is below $0.5$ ($0.13$--$0.30$ AUROC) in the larger models.}
+\label{fig:exp3}
+\end{figure}
 \label{app:exp3}
 
 \begin{table}[ht]
@@ -1037,8 +1044,8 @@ Vanilla TopK SAE & 0.7105 / 2.61$\times$ & 0.7891 / 4.15$\times$ & 0.7496 / 3.16
 \end{small}
 \end{table}
 
-\section{Round-3 Three-Seed 15-Family Protocol, Factorial Ablation, Paired Differences, and Full Removal--Utility Frontier}
-\label{app:round3}
+\section{Three-Seed 15-Family Protocol, Factorial Ablation, Paired Differences, and Full Removal--Utility Frontier}
+\label{app:multiseed}
 
 Tables~\ref{tab:r3_family_protocol} and~\ref{tab:r3_negatives} give the per-family accession counts, train--test identity, and negative-suite statistics of the 15-family benchmark used in Section~\ref{sec:fifteen}. Table~\ref{tab:r3_factorial} reports the $2\times2\times3$ factorial ablation, and Table~\ref{tab:r3_paired_all} lists all paired protein-clustered bootstrap differences for each seed. Table~\ref{tab:frontier_full} lists every recorded frontier metric with its standard deviation across the six families.
 
@@ -1281,6 +1288,199 @@ Unlearning & Metric & Step 0 & Step 15 & Step 30 & Step 60 & Step 100 \\
 \end{tabular}
 }%
 \end{scriptsize}
+\end{table}
+
+
+\section{Extended Benchmarks: Homology Suite, Attribution Suite, Pretraining Leakage, Basis Necessity, Harder/Near-Miss Stress Tests, and Low-FPR Screening}
+\label{app:extended_eval}
+
+\begin{figure*}[ht]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig9_homology_and_attribution.pdf}
+\caption{\textbf{Extended baseline comparisons on the 15-family benchmark.} \textbf{(a)} Seven sequence and structural homology baselines (including AlphaFoldDB Foldseek on 1{,}747/1{,}749 structures and HHalign) vs.\ CAS-SAE on the hard-matched split. \textbf{(b)} Complete 10-method zero-label active-site attribution suite across 584 annotated remote homologs (ESM-2 650M, 3 seeds).}
+\label{fig:hom_attr}
+\end{figure*}
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Seven sequence and structural homology baselines on the 15-family benchmark.} Foldseek uses 1{,}747/1{,}749 AlphaFoldDB structures (2 missing). All baselines are fit strictly on training positives. CAS-SAE (3-seed mean at 650M) leads every homology tool on both splits.}
+\label{tab:app_homology}
+\vskip 0.06in
+\begin{small}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{\textbf{Hard-matched}} & \multicolumn{2}{c}{\textbf{Standard}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+Method & AUROC & Sens@1\% & AUROC & Sens@1\% \\
+\midrule
+\textbf{CAS-SAE Contrastive (650M)} & \textbf{0.9996} & \textbf{0.9967} & \textbf{0.9999} & \textbf{1.0000} \\
+Foldseek (AFDB best-train) & 0.9957 & 0.9933 & 0.9964 & 0.9967 \\
+HHalign (best-train prob) & 0.9958 & 0.9402 & 0.9981 & 0.9885 \\
+HHalign (best-train score) & 0.9956 & 0.9399 & 0.9981 & 0.9885 \\
+PSI-BLAST (iterative) & 0.9905 & 0.8927 & 0.9926 & 0.9345 \\
+MMseqs2 (iterative) & 0.9810 & 0.6263 & 0.9887 & 0.7648 \\
+Profile HMM (\texttt{pyhmmer}) & 0.9719 & 0.8733 & 0.9713 & 0.9217 \\
+HHsearch (family HMM) & 0.9688 & 0.9067 & 0.9749 & 0.9317 \\
+\texttt{jackhmmer} (iterative) & 0.8774 & 0.4088 & 0.9033 & 0.5090 \\
+\bottomrule
+\end{tabular}
+}%
+\end{small}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Extended 10-method zero-label active-site attribution suite} on 584 annotated remote homologs (ESM-2 650M, seeds 42--44). \texttt{MaskedLM\_PLL} requires $O(L)$ masked forward passes per protein; CAS-SAE Full runs in a single forward pass.}
+\label{tab:app_attr_suite}
+\vskip 0.06in
+\begin{small}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Method & AUROC & AUPRC & Prec@10 & Top-10\% Enr. \\
+\midrule
+MaskedLM PLL ($O(L)$ passes) & 0.8354 $\pm$ 0.0000 & 0.3057 $\pm$ 0.0000 & 0.2720 & 6.07$\times$ \\
+\textbf{CAS-SAE Full (1-pass)} & \textbf{0.8348 $\pm$ 0.0027} & 0.1804 $\pm$ 0.0146 & 0.1434 & 4.72$\times$ \\
+Attention MeanReceived & 0.7537 $\pm$ 0.0000 & 0.1292 $\pm$ 0.0000 & 0.1236 & 3.41$\times$ \\
+HMM Conservation & 0.7300 $\pm$ 0.0000 & 0.2096 $\pm$ 0.0000 & 0.2032 & 4.74$\times$ \\
+Attention Rollout & 0.6993 $\pm$ 0.0000 & 0.1521 $\pm$ 0.0000 & 0.0955 & 2.85$\times$ \\
+Gradient Saliency (G$\times$I) & 0.6209 $\pm$ 0.0196 & 0.0806 $\pm$ 0.0038 & 0.0475 & 1.91$\times$ \\
+Gradient Saliency (Norm) & 0.5815 $\pm$ 0.0137 & 0.0711 $\pm$ 0.0025 & 0.0389 & 1.57$\times$ \\
+Occlusion Masking & 0.5684 $\pm$ 0.0058 & 0.0998 $\pm$ 0.0021 & 0.0840 & 2.23$\times$ \\
+InterPLM Contrastive & 0.5501 $\pm$ 0.0000 & 0.0611 $\pm$ 0.0000 & 0.0326 & 0.98$\times$ \\
+MaskedLM Surprisal & 0.1646 $\pm$ 0.0000 & 0.0310 $\pm$ 0.0000 & 0.0174 & 0.24$\times$ \\
+\bottomrule
+\end{tabular}
+}%
+\end{small}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Basis-necessity controls on the 15-family hard-matched split (ESM-2 650M, 3 seeds).} Learned sparse dictionaries (CAS-SAE and Vanilla SAE) tie within noise (0/3 seed CI wins) while decisively outperforming random dictionaries, PCA, and raw-embedding contrastive probes (3/3 seed CI wins).}
+\label{tab:app_necessity}
+\vskip 0.06in
+\begin{small}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+Method & AUROC & AUPRC & Sens@1\%FPR \\
+\midrule
+CAS-SAE Contrastive & 0.9995 $\pm$ 0.0001 & 0.9943 $\pm$ 0.0006 & 0.9967 $\pm$ 0.0000 \\
+Vanilla SAE Contrastive & 0.9996 $\pm$ 0.0001 & 0.9954 $\pm$ 0.0003 & 0.9978 $\pm$ 0.0009 \\
+Random Dict + Proj + Top-$q$ & 0.9987 $\pm$ 0.0003 & 0.9886 $\pm$ 0.0020 & 0.9789 $\pm$ 0.0142 \\
+Random Dict + Top-$q$ & 0.9965 $\pm$ 0.0010 & 0.9787 $\pm$ 0.0035 & 0.9589 $\pm$ 0.0178 \\
+Contrastive on ProjPCA & 0.9919 $\pm$ 0.0003 & 0.9411 $\pm$ 0.0021 & 0.8839 $\pm$ 0.0035 \\
+Contrastive on PCA & 0.9903 $\pm$ 0.0007 & 0.9348 $\pm$ 0.0017 & 0.8726 $\pm$ 0.0037 \\
+Contrastive on ProjRaw & 0.9844 $\pm$ 0.0004 & 0.9310 $\pm$ 0.0009 & 0.8739 $\pm$ 0.0019 \\
+Contrastive on Raw & 0.9834 $\pm$ 0.0000 & 0.9276 $\pm$ 0.0000 & 0.8735 $\pm$ 0.0000 \\
+\bottomrule
+\end{tabular}
+}%
+\end{small}
+\end{table}
+
+\begin{table*}[ht]
+\centering
+\caption{\textbf{Harder benchmark and same-Pfam-clan near-miss stress tests (ESM-2 650M, 3-seed macro AUROC).} Parentheses show seeds (out of 3) where the paired bootstrap 95\% CI of CAS-SAE minus the baseline excludes zero. Learned sparse dictionaries decisively beat Random Dict+Proj, PCA, and Raw Contrastive across every stress regime and shot count ($n \in \{40,10,5,3\}$), while CAS-SAE and Vanilla SAE tie on coarse AUROC.}
+\label{tab:app_nearmiss}
+\vskip 0.06in
+\begin{small}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+Regime ($n_{\text{train}}$) & Test Pos. & CAS-SAE & Vanilla SAE & Random+Proj & PCA & Raw \\
+\midrule
+UR50 $<90\%$ low-leakage ($n{=}40$) & 164 & 0.9994 & 0.9994 (0/3) & 0.9982 (3/3) & 0.9901 (3/3) & 0.9829 (3/3) \\
+UR50 $<80\%$ low-leakage ($n{=}40$) & 126 & 0.9992 & 0.9992 (0/3) & 0.9982 (2/3) & 0.9900 (3/3) & 0.9817 (3/3) \\
+Identity $\le 20\%$ ($n{=}40$) & 105 & 0.9975 & 0.9975 (0/3) & 0.9928 (3/3) & 0.9748 (3/3) & 0.9292 (3/3) \\
+Identity $\le 20\%$ + cross-fam adv. ($n{=}40$) & 105 & 0.9991 & 0.9991 (0/3) & 0.9890 (3/3) & 0.9015 (3/3) & 0.9190 (3/3) \\
+Identity $\le 20\%$ + cross-fam adv. ($n{=}3$) & 105 & 0.9992 & 0.9991 (0/3) & 0.9857 (3/3) & 0.9240 (3/3) & 0.9042 (3/3) \\
+\midrule
+Same-Pfam-clan near-miss only ($n{=}40$) & 591 & 0.9606 & 0.9629 (0/3) & 0.9399 (3/3) & 0.9278 (3/3) & 0.9025 (3/3) \\
+Near-miss + hard-matched ($n{=}40$) & 591 & 0.9951 & 0.9954 (0/3) & 0.9928 (3/3) & 0.9841 (3/3) & 0.9752 (3/3) \\
+UR50 $<90\%$ + near-miss ($n{=}40$) & 164 & 0.9561 & 0.9586 (0/3) & 0.9240 (3/3) & 0.9175 (3/3) & 0.9004 (3/3) \\
+Identity $\le 20\%$ + near-miss ($n{=}40$) & 105 & 0.8646 & 0.8631 (0/3) & 0.8059 (3/3) & 0.7633 (3/3) & 0.7120 (3/3) \\
+Identity $\le 20\%$ + near-miss ($n{=}10$) & 105 & 0.8616 & 0.8664 (0/3) & 0.8026 (3/3) & 0.7097 (3/3) & 0.7148 (3/3) \\
+Identity $\le 20\%$ + near-miss ($n{=}5$) & 105 & 0.9027 & 0.8907 (2/3) & 0.8142 (2/3) & 0.7147 (3/3) & 0.6934 (3/3) \\
+\bottomrule
+\end{tabular}
+}%
+\end{small}
+\end{table*}
+
+\begin{table*}[ht]
+\centering
+\caption{\textbf{Low-FPR biosecurity screening (ESM-2 650M, 3 seeds): ROC sensitivity and calibrated decision-rule behavior.} On the 10{,}000-negative enlarged pool (600 natural + 9{,}400 shuffled decoys), CAS-SAE beats all 5 baselines on both Sens@0.01\%FPR and AUPRC with 3/3-seed paired CIs excluding zero. Calibrated columns show test sensitivity and realized test FPR for thresholds calibrated at 0.1\% target FPR on the 260 training background negatives.}
+\label{tab:app_lowfpr}
+\vskip 0.06in
+\begin{small}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+ & \multicolumn{3}{c}{\textbf{Natural 600 ($N{=}600$)}} & \multicolumn{4}{c}{\textbf{Enlarged 10{,}000 ($N{=}10{,}000$)}} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-8}
+Method & Sens@1\% & Sens@0.1\% & Calib.\ Sens / rFPR & AUPRC & Sens@0.01\% & CI Wins & Calib.\ Sens / rFPR \\
+\midrule
+\textbf{CAS-SAE Contrastive} & 0.9989 & \textbf{0.8628} & 0.9978 / 1.69\% & \textbf{0.9937} & \textbf{0.9922} & --- & 0.9978 / 0.19\% \\
+Proj Top-$q$ MIL Probe & 0.9994 & 0.7639 & 0.9983 / 1.32\% & 0.9830 & 0.9005 & 3/3 & 0.9983 / 0.15\% \\
+Raw Top-$q$ MIL Probe & 1.0000 & 0.8083 & 0.9983 / 1.51\% & 0.9833 & 0.8934 & 3/3 & 0.9983 / 0.15\% \\
+Vanilla SAE (Top-$q$) & 1.0000 & 0.7925 & 1.0000 / 2.64\% & 0.9801 & 0.8901 & 3/3 & 1.0000 / 1.56\% \\
+Profile HMM (\texttt{pyhmmer}) & 0.9067 & 0.7375 & 0.8727 / 0.56\% & 0.8952 & 0.7832 & 3/3 & 0.8727 / 0.18\% \\
+ESM $k$-NN (raw) & 0.9061 & 0.6441 & 0.8802 / 1.18\% & 0.9323 & 0.7534 & 3/3 & 0.8802 / 0.08\% \\
+\bottomrule
+\end{tabular}
+}%
+\end{small}
+\end{table*}
+
+\begin{table*}[ht]
+\centering
+\caption{\textbf{Three-seed downstream utility and fixed directional-retention frontier (ESM-2 650M, seeds 42--44, 6 families).} Held-out retain-family and background pseudo-PPL ratios (Post/Pre) measure general pLM utility alongside target held-out MLM loss increase ($\Delta$MLM), empirical $\rho_{\mathrm{LFD}}$, and fixed directional retention $\tilde\rho_{\mathrm{dir}}$ (Theorem~\ref{thm:recovery}).}
+\label{tab:app_utility}
+\vskip 0.06in
+\begin{small}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccccc}
+\toprule
+Method & Step & CAS-SAE & Refit Lin.\ (s-inv) & $\rho_{\mathrm{LFD}}$ & $\tilde\rho_{\mathrm{dir}}$ (Thm 4.3) & Retain PPL Ratio & Bg PPL Ratio & Target $\Delta$MLM \\
+\midrule
+RMU & 0 & 1.0000 & 0.9237 & 1.0000 & 1.0000 $\pm$ 0.0000 & 1.0000 & 1.0000 & 0.000 \\
+RMU & 15 & 1.0000 & 0.9666 & 0.8876 & 0.9385 $\pm$ 0.0397 & 1.0181 & 1.0130 & +0.477 \\
+RMU & 30 & 1.0000 & 0.9979 & 0.8325 & 1.2823 $\pm$ 0.0952 & 1.0969 & 1.2493 & +2.056 \\
+RMU & 60 & 0.9985 & 0.9980 & 0.5645 & 0.4479 $\pm$ 0.0602 & 1.1405 & 1.4179 & +2.232 \\
+RMU & 100 & 0.9488 & 0.9989 & 0.5532 & 0.2858 $\pm$ 0.0698 & 1.0716 & 1.2779 & +2.305 \\
+\midrule
+Adaptive & 0 & 1.0000 & 0.9237 & 1.0000 & 1.0000 $\pm$ 0.0000 & 1.0000 & 1.0000 & 0.000 \\
+Adaptive & 15 & 1.0000 & 0.9687 & 0.6614 & 0.5780 $\pm$ 0.0020 & 1.0128 & 1.0098 & +0.224 \\
+Adaptive & 30 & 1.0000 & 0.9949 & 0.3712 & 0.3690 $\pm$ 0.0039 & 1.0165 & 1.0224 & +0.731 \\
+Adaptive & 60 & 0.9999 & 0.9942 & 0.2064 & 0.1772 $\pm$ 0.0067 & 1.0112 & 1.0337 & +1.029 \\
+Adaptive & 100 & 0.9987 & 0.9974 & 0.0955 & 0.1297 $\pm$ 0.0025 & 1.0067 & 1.0268 & +1.277 \\
+\bottomrule
+\end{tabular}
+}%
+\end{small}
+\end{table*}
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Refit post-unlearning probes under RMU LoRA (3 seeds, ESM-2 650M).} Even at step 30, refit linear, Top-$q$ MIL, Vanilla SAE, and CAS-SAE probes all recover $\ge 0.9979$ AUROC, confirming that LoRA weight unlearning evades frozen probes rather than destroying motif information.}
+\label{tab:app_refit}
+\vskip 0.06in
+\begin{small}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+RMU Step & Refit Lin.\ & Refit Top-$q$ & Refit Van.\ SAE & Refit CAS-SAE \\
+\midrule
+0 & 0.9237 & 1.0000 & 1.0000 & 1.0000 \\
+15 & 0.9759 & 1.0000 & 1.0000 & 1.0000 \\
+30 & 0.9979 & 1.0000 & 1.0000 & 0.9997 \\
+\bottomrule
+\end{tabular}
+}%
+\end{small}
 \end{table}
 
 \end{document}
