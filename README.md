@@ -248,86 +248,14 @@ python src/run_pilot.py --data data/bioaudit_uniprot_twilight.json --model faceb
 python src/run_pilot.py --data data/bioaudit_uniprot_twilight.json --model facebook/esm2_t36_3B_UR50D --d_nuis 24 --sae_mult 4 --sae_k 32 --sae_epochs 20 --top_q 8 --top_m 32 --seed 42 --out results/esm2_3B_v3.json
 ```
 
-| Scale | `d_nuis` | `sae_mult` | `sae_k` | `sae_epochs` | `top_q` | `top_m` | seed |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 8M | 8 | 4 | 16 | 12 | 8 | 24 | 42 |
-| 35M | 12 | 4 | 16 | 20 | 8 | 24 | 42 |
-| 150M | 16 | 4 | 20 | 20 | 8 | 28 | 42 |
-| 650M | 16 | 4 | 24 | 20 | 8 | 32 | 42 |
-| 3B | 24 | 4 | 32 | 20 | 8 | 32 | 42 |
-
-### 3. Multi-Seed Replicates & Ablations
-
-Matched 20-epoch GPU replicates keep the scale-specific flags above and change only the seed.
-
-```bash
-# ESM-2 650M seeds 43-46 (seed 42 is results/esm2_650M_v3.json)
-for s in 43 44 45 46; do
-  python src/run_pilot.py --data data/bioaudit_uniprot_twilight.json --model facebook/esm2_t33_650M_UR50D --d_nuis 16 --sae_mult 4 --sae_k 24 --sae_epochs 20 --top_q 8 --top_m 32 --seed "${s}" --out "results/esm2_650M_v3_seed${s}.json"
-done
-
-# ESM-2 3B seeds 43-44 (seed 42 is results/esm2_3B_v3.json)
-for s in 43 44; do
-  python src/run_pilot.py --data data/bioaudit_uniprot_twilight.json --model facebook/esm2_t36_3B_UR50D --d_nuis 24 --sae_mult 4 --sae_k 32 --sae_epochs 20 --top_q 8 --top_m 32 --seed "${s}" --out "results/esm2_3B_v3_seed${s}.json"
-done
-```
-
-650M ablations are seed 42, 20 SAE epochs, and the 650M defaults except for the one flag being varied.
-
-```bash
-# Nuisance-dimension ablation
-for d in 0 4 8 32; do
-  python src/run_pilot.py --data data/bioaudit_uniprot_twilight.json --model facebook/esm2_t33_650M_UR50D --d_nuis "${d}" --sae_mult 4 --sae_k 24 --sae_epochs 20 --top_q 8 --top_m 32 --seed 42 --out "results/esm2_650M_ablat_dnuis${d}.json"
-done
-
-# Top-K sparsity ablation
-for k in 8 16 48; do
-  python src/run_pilot.py --data data/bioaudit_uniprot_twilight.json --model facebook/esm2_t33_650M_UR50D --d_nuis 16 --sae_mult 4 --sae_k "${k}" --sae_epochs 20 --top_q 8 --top_m 32 --seed 42 --out "results/esm2_650M_ablat_saek${k}.json"
-done
-
-# Top-q pooling ablation
-for q in 1 4 16; do
-  python src/run_pilot.py --data data/bioaudit_uniprot_twilight.json --model facebook/esm2_t33_650M_UR50D --d_nuis 16 --sae_mult 4 --sae_k 24 --sae_epochs 20 --top_q "${q}" --top_m 32 --seed 42 --out "results/esm2_650M_ablat_topq${q}.json"
-done
-```
-
-### 4. Exp 3 Active-Site Attribution Sweep
-
-```bash
-python src/exp3_sweep.py --data data/bioaudit_uniprot_twilight.json --model facebook/esm2_t6_8M_UR50D
-```
-
-### 5. Generate LaTeX Tables & Paper Artifacts
 ---
 
-## Extended 15-Family Hard-Matched Evaluation Suite (ESM-2 650M, 3 Seeds)
+## Round 6 Mechanistic Interventions, Matched InterPLM, Bounded Retention & Theory Instantiation (ESM-2 650M, 15 Families, 3 Seeds)
 
-All metrics below are verified from the saved JSON outputs in `results/`:
+Verified from `results/vista_round6_atom_mechanistic_650M.json` and `results/vista_round6_diagnostic_theory_650M.json`:
 
-### 1. Seven Sequence & Structural Homology Baselines (`results/round4_homology_baselines_650M.json`)
-On the 15-superfamily hard-matched split (591 remote homologs, $<30\%$ max global identity), **CAS-SAE Contrastive** achieves **0.9996 AUROC / 99.67% Sens@1%FPR**, outperforming all seven homology and structural baselines: Foldseek on 1,747/1,749 AlphaFoldDB structures (0.9957 / 99.33%), HHalign (0.9958 / 94.02%), iterative PSI-BLAST (0.9905 / 89.27%), iterative MMseqs2 (0.9810 / 62.63%), `pyhmmer` profile HMMs (0.9719 / 87.33%), HHsearch (0.9688 / 90.67%), and `jackhmmer` (0.8774 / 40.88%).
-
-### 2. Basis Necessity, Harder Regimes, & Same-Pfam-Clan Near-Miss Decoys (`results/round4_necessity_650M.json`, `results/round5_harder_n*_650M.json`, `results/round5_nearmiss_n*_650M.json`)
-- **Learned sparse dictionaries are necessary over non-SAE bases:** Across `hard_matched`, low-identity ($\le 20\%$), UniRef50-stratified low-leakage ($<90\%$, $<80\%$), few-shot ($n \in \{40, 20, 10, 5, 3\}$), and same-Pfam-clan near-miss decoy regimes, CAS-SAE decisively beats Random Dict+Proj, PCA, and Raw Contrastive (3/3-seed paired bootstrap CIs excluding 0; e.g., on $\le 20\%$ identity + same-clan near-miss at $n=40$: **0.8646** vs. 0.8059 Random+Proj, 0.7633 PCA, 0.7120 Raw).
-- **Coarse AUROC parity with contrastive Vanilla SAE:** On coarse AUROC/AUPRC across `hard_matched` (0.9995 vs. 0.9996) and all $n=40$ harder and near-miss regimes, CAS-SAE and contrastive Vanilla SAE tie within noise (0/3 seed CI wins).
-
-### 3. Extreme Low-FPR Biosecurity Screening (`results/round4_lowfpr_safety_650M.json`)
-Where nuisance orthogonalization decisively separates CAS-SAE from Vanilla SAE and linear probes is the extreme low-FPR tail:
-
-| Method | Natural 600 (Sens@0.1% FPR) | Enlarged 10,000 (Sens@0.01% FPR) | Enlarged AUPRC | Calib. rFPR on Natural / Enlarged (0.1% target) |
-| :--- | :---: | :---: | :---: | :---: |
-| **CAS-SAE Contrastive** | **0.8628** | **0.9922** | **0.9937** | 1.69% / 0.19% |
-| Proj Top-$q$ MIL Probe | 0.7639 | 0.9005 | 0.9830 | 1.32% / 0.15% |
-| Raw Top-$q$ MIL Probe | 0.8083 | 0.8934 | 0.9833 | 1.51% / 0.15% |
-| Vanilla SAE (Top-$q$) | 0.7925 | 0.8901 | 0.9801 | 2.64% / 1.56% |
-| Profile HMM (`pyhmmer`) | 0.7375 | 0.7832 | 0.8952 | 0.56% / 0.18% |
-| ESM $k$-NN (raw) | 0.6441 | 0.7534 | 0.9323 | 1.18% / 0.08% |
-
-On the 10,000-negative enlarged pool (600 natural + 9,400 length/composition-matched shuffled decoys), CAS-SAE beats all five baselines with paired 95% CIs excluding zero on **3/3 seeds** for both Sens@0.01%FPR and AUPRC. Caveats: 9,400/10,000 enlarged negatives are shuffled decoys, and thresholds calibrated on 260 training negatives drift on shifted natural negatives.
-
-### 4. Ten-Method Zero-Label Active-Site Attribution Suite (`results/round4_attribution_baselines_650M.json`)
-Across 584 annotated remote homologs (3 seeds), single-pass **CAS-SAE Full** reaches **0.8348 ± 0.0027** residue AUROC, virtually tying $O(L)$-pass `MaskedLM_PLL` (0.8354 AUROC, 0.3057 AUPRC) while outperforming all single-pass baselines (`Attention_MeanReceived` 0.7537, HMM conservation 0.7300, `Attention_Rollout` 0.6993, Gradient G×I 0.6209, Gradient Norm 0.5815, Occlusion 0.5684, `InterPLM_Contrastive` 0.5501).
-
-### 5. Pretraining Overlap Audit & 3-Seed Utility / Directional-Retention Frontier (`results/round4_leakage_utility_safety_650M.json`)
-- **UniRef50 overlap:** MMseqs2 alignment against 41.24M UniRef50 clusters shows 65.31% exact identity, 72.08% $\ge 90\%$, and 99.49% $\ge 50\%$ (0% $<30\%$); low-leakage subsets ($<90\%$ and $<80\%$) are evaluated explicitly above.
-- **3-Seed LoRA unlearning frontier (step 100):** Under RMU, multi-layer CAS-SAE retains **0.9488** AUROC (refit sign-invariant linear 0.9989) with fixed directional retention $\tilde\rho_{\mathrm{dir}} = 0.2858 \pm 0.0698$ and retain-family pseudo-PPL ratio $1.0716\times$. Under auditor-aware adaptive LoRA, CAS-SAE retains **0.9987** AUROC (refit linear 0.9974) with $\tilde\rho_{\mathrm{dir}} = 0.1297 \pm 0.0025$ and retain pseudo-PPL ratio $1.0067\times$.
+- **Layer-24 Causal Forward-Pass Atom Interventions:** Ablating target $\mathcal{S}_f$ drops independent raw-ESM-2 probe logits by **3.53** (linear) and **5.23** (Top-$q$ MIL) vs. **0.03 / 0.04** for matched random atoms and **0.001** for non-target families, and drops active-site Masked-LM PLL by **0.232** vs. **0.157** non-site (**0.009** random), while positive steering adds **+2.53 / +3.50** logits.
+- **Expanded 150-Protein Alanine Scanning (15 families):** **2.52×** CAS-SAE drop ratio (2.290 vs. 0.866; independent Raw Top-$q$ MIL 0.276 vs. 0.160; active-site minus control PLL +0.592). Individual top-5 atoms are *not* enriched for active sites on average (0.91× mean, 2.07× best atom/family), showing localization emerges from the signed multi-layer readout + orthogonal energy.
+- **Readout-Parity InterPLM & Single-Pass Hybrids (584 proteins):** Matching the Top-$q$ LR + orthogonal-energy readout lifts InterPLM from 0.5527 to **0.8027** AUROC (0.1711 AUPRC), nearly tying CAS-SAE Full (**0.8095** AUROC, 0.1626 AUPRC). Single-pass CAS-SAE + HMM hybrids lift AUPRC to **0.1823** (50/50) and **0.1797** (70/30, 0.8073 AUROC).
+- **Bounded Directional Retention & Calibrated Zero-Refit Diagnostics ($N=1{,}035$ checkpoints):** Replacing the legacy projection ratio with bounded $\tilde{\rho}_{\mathrm{dir}}^{\mathrm{cos}} = \cos^2(d_{\mathrm{post}}, d_0) \in [0,1]$ gives 0.1215 (RMU step 30) and 0.0042 (step 100), paired with $\tilde{\rho}_{\mathrm{SNR}}$ (13.09× / 34.89× norm inflation), while refit probes stay $\ge 0.9935$. Calibrated LOFO zero-refit rules reach modest OOF AUROC (0.667–0.683 combined; 0.775–0.857 for $\tilde{\rho}_{\mathrm{SNR}}$ on LoRA) at 4,375 ms (0 labels) vs. 51.3 ms for 10-shot refit (20 labels).
+- **Empirical Theory Instantiation (Theorems 4.1–4.3):** Measured 15-family constants ($\gamma = 0.6679$, $\gamma\|\mu_f\|_2 = 2.7196 > b_q = 0.6893$, $\sigma_{\mathrm{iso}} = 0.1709$, $r = 0.0352$) satisfy all hypotheses; **304/315 (96.5%)** empirical 10-shot AUROCs lie below the instantiated Theorem 4.3 Bayes ceiling.
