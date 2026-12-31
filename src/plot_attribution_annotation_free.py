@@ -3,9 +3,9 @@
 
 Outputs:
   - fig14_attribution_final.pdf: Headline annotation-free comparison (Panel a) and
-    train-CV per-family supervised oracle upper bound (Panel b).
+    train-CV per-family supervised oracle upper bound (Panel b), stacked 2x1 for ICML legibility.
   - fig11_round7_summary.pdf: Three-panel summary (recovery rules, annotation-free
-    attribution vs. supervised oracle bound, and InterPLM readout transfer).
+    attribution vs. supervised oracle bound, and InterPLM readout transfer), stacked 3x1.
 
 All numbers are loaded directly from verified 3-seed ESM-2 650M result JSONs.
 """
@@ -28,24 +28,33 @@ def make_summary_fig(results_dir: Path, out_path: Path):
     d3 = json.loads((results_dir / "vista_round7_interplm_separation_650M.json").read_text())
 
     plt.rcParams.update({
-        "font.size": 14.5,
-        "axes.titlesize": 16,
-        "axes.labelsize": 15,
-        "xtick.labelsize": 13.5,
-        "ytick.labelsize": 13,
-        "legend.fontsize": 12,
+        "font.family": "DejaVu Sans",
+        "font.size": 10.2,
+        "axes.titlesize": 11.4,
+        "axes.titleweight": "bold",
+        "axes.labelsize": 10.4,
+        "axes.labelweight": "bold",
+        "xtick.labelsize": 9.5,
+        "ytick.labelsize": 9.4,
+        "legend.fontsize": 8.8,
         "axes.spines.top": False,
         "axes.spines.right": False,
+        "pdf.fonttype": 42,
+        "ps.fonttype": 42,
     })
 
-    fig, axes = plt.subplots(1, 3, figsize=(21.5, 6.8), gridspec_kw={"width_ratios": [1.0, 1.50, 1.15]})
+    fig = plt.figure(figsize=(7.6, 8.6))
+    # Independent left/right bounds per row so Panel (b)'s long labels don't squeeze (a) or (c)
+    ax_a = fig.add_axes([0.11, 0.755, 0.56, 0.205])
+    ax_b = fig.add_axes([0.38, 0.375, 0.59, 0.295])
+    ax_c = fig.add_axes([0.11, 0.050, 0.56, 0.210])
 
     # Panel (a): Decision Rule LOFO OOF AUROC
-    ax = axes[0]
+    ax = ax_a
     taus = ["tau_0.80", "tau_0.90", "tau_0.95"]
     tau_labels = [r"$\tau=0.80$", r"$\tau=0.90$", r"$\tau=0.95$"]
     x = np.arange(len(taus))
-    w = 0.20
+    w = 0.19
 
     ref_pool = d1["audit_ref_set_zero_test_touch_lofo"]["pooled_single_rule_lofo"]["all_checkpoints"]
     ev_pool = d1["audit_eval_set_lofo"]["pooled_single_rule_lofo"]["all_checkpoints"]
@@ -55,29 +64,29 @@ def make_summary_fig(results_dir: Path, out_path: Path):
     reg = [ref_pool[t]["rules"]["regime_aware_geom_logreg"]["auroc_oof"] for t in taus]
     ev_lr = [ev_pool[t]["rules"]["geom_logreg_no_regime"]["auroc_oof"] for t in taus]
 
-    b1 = ax.bar(x - 1.5 * w, comb, w, label="LFD+Dir Combined (Ref)", color="#8C8C8C", edgecolor="black", linewidth=0.7)
-    b2 = ax.bar(x - 0.5 * w, ev_lr, w, label="Geom LR (Eval)", color="#4C78A8", edgecolor="black", linewidth=0.7)
-    b3 = ax.bar(x + 0.5 * w, reg, w, label="Regime-Aware LR (Ref)", color="#F58518", edgecolor="black", linewidth=0.7)
-    b4 = ax.bar(x + 1.5 * w, mahal, w, label="Mahal SNR (Ref)", color="#2CA02C", edgecolor="black", linewidth=0.7)
+    b1 = ax.bar(x - 1.5 * w, comb, w, label="LFD+Dir Combined (Ref)", color="#8C8C8C", edgecolor="black", linewidth=0.6)
+    b2 = ax.bar(x - 0.5 * w, ev_lr, w, label="Geom LR (Eval)", color="#4C78A8", edgecolor="black", linewidth=0.6)
+    b3 = ax.bar(x + 0.5 * w, reg, w, label="Regime-Aware LR (Ref)", color="#F58518", edgecolor="black", linewidth=0.6)
+    b4 = ax.bar(x + 1.5 * w, mahal, w, label="Mahal SNR (Ref)", color="#2CA02C", edgecolor="black", linewidth=0.6)
 
     for bars in [b1, b2, b3, b4]:
         for bar in bars:
             h = bar.get_height()
-            ax.text(bar.get_x() + bar.get_width() / 2, h + 0.011, f"{h:.2f}",
-                    ha="center", va="bottom", fontsize=11.0, fontweight="bold")
+            ax.text(bar.get_x() + bar.get_width() / 2, h + 0.012, f"{h:.2f}",
+                    ha="center", va="bottom", fontsize=8.4, fontweight="bold")
 
     ax.set_xticks(x)
     ax.set_xticklabels(tau_labels)
-    ax.set_ylim(0.50, 1.09)
-    ax.set_ylabel("Pooled LOFO OOF AUROC")
-    ax.set_title("(a) No-Refit Recovery Rules (1,035 Ckpts)")
+    ax.set_ylim(0.50, 1.14)
+    ax.set_ylabel("Pooled LOFO AUROC")
+    ax.set_title("(a) No-Refit Recovery Rules (1,035 Checkpoints)", pad=6)
     ax.grid(axis="y", alpha=0.28, linestyle="--")
-    ax.legend(loc="lower right", bbox_to_anchor=(0.99, 0.01), ncol=2, frameon=True, framealpha=0.96, fontsize=11.5)
-    ax.text(0.03, 0.94, "120.4 ms vs. 4,355.7 ms (36x faster)", transform=ax.transAxes,
-            fontsize=11.5, bbox=dict(boxstyle="round,pad=0.28", fc="#F7F7F7", ec="#BBBBBB"))
+    ax.legend(loc="center left", bbox_to_anchor=(1.02, 0.50), ncol=1, frameon=True, framealpha=0.96, fontsize=8.8)
+    ax.text(0.02, 0.94, "120.4 ms vs. 4,355.7 ms (36x faster)", transform=ax.transAxes,
+            fontsize=8.6, va="top", bbox=dict(boxstyle="round,pad=0.24", fc="#F7F7F7", ec="#BBBBBB"))
 
     # Panel (b): Annotation-Free Attribution + Supervised Oracle Upper Bound
-    ax = axes[1]
+    ax = ax_b
     m_af = d2_af["macro_3seed"]
     m_cv = d2_cv["macro_3seed"]
     m_old = d2_old["across_seeds"]["macro_exp3"]
@@ -125,27 +134,27 @@ def make_summary_fig(results_dir: Path, out_path: Path):
         else:
             colors.append("#9E9E9E")
 
-    bars = ax.barh(y, means, xerr=stds, color=colors, edgecolor="black", linewidth=0.7, capsize=3)
+    bars = ax.barh(y, means, xerr=stds, color=colors, edgecolor="black", linewidth=0.6, capsize=2.5)
     for bar, sup, m, au in zip(bars, is_sup, means, aurocs):
         if sup:
             bar.set_hatch("//")
-        ax.text(m + 0.018, bar.get_y() + bar.get_height() / 2, f"{m:.3f} (AUC {au:.3f})",
-                va="center", ha="left", fontsize=11.5, fontweight="bold" if (sup or m > 0.305) else "normal")
+        ax.text(m + 0.015, bar.get_y() + bar.get_height() / 2, f"{m:.3f} (AUC {au:.3f})",
+                va="center", ha="left", fontsize=8.4, fontweight="bold" if (sup or m > 0.305) else "normal")
 
-    ax.axhline(len(labels) - 3.5, color="#7B4EA3", linestyle=":", linewidth=2.0)
-    ax.text(1.35, 1.55, "Above dotted line:\nSupervised oracle bound\n(unavailable in deployment)\n\nBelow dotted line:\nAnnotation-free regime\n(zero target-family labels)",
-            color="#222222", fontsize=10.5, fontweight="bold", ha="right", va="center",
-            bbox=dict(boxstyle="round,pad=0.34", fc="#F7F5FA", ec="#B07AA1"))
+    ax.axhline(len(labels) - 3.5, color="#7B4EA3", linestyle=":", linewidth=1.8)
+    ax.text(1.48, 1.8, "Above dotted: Supervised\noracle (unavailable in\ndeployment)\nBelow: Annotation-free\n(zero target-family labels)",
+            color="#222222", fontsize=7.8, fontweight="bold", ha="right", va="center",
+            bbox=dict(boxstyle="round,pad=0.28", fc="#F7F5FA", ec="#B07AA1"))
 
     ax.set_yticks(y)
-    ax.set_yticklabels(labels)
-    ax.set_xlim(0.0, 1.38)
+    ax.set_yticklabels(labels, fontsize=8.8)
+    ax.set_xlim(0.0, 1.50)
     ax.set_xlabel("Macro Residue AUPRC (3 Seeds)")
-    ax.set_title("(b) Active-Site Attribution (584 Homologs)")
+    ax.set_title("(b) Active-Site Attribution (584 Annotated Remote Homologs)", pad=6)
     ax.grid(axis="x", alpha=0.28, linestyle="--")
 
     # Panel (c): CAS-SAE vs Real InterPLM across n_train
-    ax = axes[2]
+    ax = ax_c
     ns = [3, 5, 10, 20, 40]
     series = [
         ("InterPLM_Full_CASOrthE", "InterPLM + CAS OrthE", "#F58518", "s", "--"),
@@ -158,7 +167,7 @@ def make_summary_fig(results_dir: Path, out_path: Path):
     for key, lbl, col, mk, ls in series:
         ys = [d3["results_by_n_train_pos"][str(n)]["partA_attribution"]["all_annotated"]["across_seeds_macro"][key]["auprc"]["mean"] for n in ns]
         es = [d3["results_by_n_train_pos"][str(n)]["partA_attribution"]["all_annotated"]["across_seeds_macro"][key]["auprc"]["sd"] for n in ns]
-        ax.errorbar(ns, ys, yerr=es, label=lbl, color=col, marker=mk, linestyle=ls, linewidth=2.4, markersize=8.0, capsize=3)
+        ax.errorbar(ns, ys, yerr=es, label=lbl, color=col, marker=mk, linestyle=ls, linewidth=2.0, markersize=6.0, capsize=2.5)
 
     ax.set_xscale("log")
     ax.xaxis.set_minor_locator(NullLocator())
@@ -167,13 +176,11 @@ def make_summary_fig(results_dir: Path, out_path: Path):
     ax.set_xticklabels([str(n) for n in ns])
     ax.set_ylim(0.05, 0.205)
     ax.set_xlabel(r"Training Positives per Family ($n_{\mathrm{train}}$)")
-    ax.set_ylabel("Macro Residue AUPRC (3 Seeds)")
-    ax.set_title("(c) Readout Transfer vs. Real InterPLM")
+    ax.set_ylabel("Macro Residue AUPRC")
+    ax.set_title("(c) Readout Transfer vs. Real InterPLM Weights (3 Seeds)", pad=6)
     ax.grid(True, alpha=0.28, linestyle="--")
-    ax.legend(loc="center", bbox_to_anchor=(0.52, 0.385), ncol=2, frameon=True, framealpha=0.95,
-              fontsize=10.8, columnspacing=0.9, handlelength=2.0)
+    ax.legend(loc="center left", bbox_to_anchor=(1.02, 0.50), ncol=1, frameon=True, framealpha=0.96, fontsize=8.8)
 
-    fig.tight_layout(w_pad=2.2)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
@@ -187,17 +194,22 @@ def make_attribution_fig(results_dir: Path, out_path: Path):
     m_cv = d_cv["macro_3seed"]
 
     plt.rcParams.update({
-        "font.size": 15,
-        "axes.titlesize": 16.5,
-        "axes.labelsize": 15.5,
-        "xtick.labelsize": 14,
-        "ytick.labelsize": 13.5,
-        "legend.fontsize": 13,
+        "font.family": "DejaVu Sans",
+        "font.size": 10.4,
+        "axes.titlesize": 11.6,
+        "axes.titleweight": "bold",
+        "axes.labelsize": 10.6,
+        "axes.labelweight": "bold",
+        "xtick.labelsize": 9.8,
+        "ytick.labelsize": 9.6,
+        "legend.fontsize": 9.4,
         "axes.spines.top": False,
         "axes.spines.right": False,
+        "pdf.fonttype": 42,
+        "ps.fonttype": 42,
     })
 
-    fig, axes = plt.subplots(1, 2, figsize=(19.5, 6.8), gridspec_kw={"width_ratios": [1.18, 1.0]})
+    fig, axes = plt.subplots(2, 1, figsize=(7.2, 7.0), gridspec_kw={"height_ratios": [1.15, 1.0]})
 
     # Panel (a): Headline — Annotation-Free Deployment Regime
     ax = axes[0]
@@ -219,29 +231,29 @@ def make_attribution_fig(results_dir: Path, out_path: Path):
     enrs = [m_af[k]["top10_enrich_mean"] for k, _ in af_rows]
 
     b_roc = ax.barh(y + h / 2, aurocs, height=h, xerr=auroc_s, color="#2E8B57",
-                    edgecolor="black", linewidth=0.75, capsize=3, label="Macro AUROC")
+                    edgecolor="black", linewidth=0.65, capsize=2.5, label="Macro AUROC")
     b_prc = ax.barh(y - h / 2, auprcs, height=h, xerr=auprc_s, color="#4C78A8",
-                    edgecolor="black", linewidth=0.75, capsize=3, label="Macro AUPRC")
+                    edgecolor="black", linewidth=0.65, capsize=2.5, label="Macro AUPRC")
 
     for i, (br, bp, roc, prc, enr) in enumerate(zip(b_roc, b_prc, aurocs, auprcs, enrs)):
         bold = "bold" if i in (0, 1, 4) else "normal"
-        ax.text(roc + 0.014, br.get_y() + br.get_height() / 2, f"{roc:.4f} (Enr {enr:.2f}x)",
-                va="center", ha="left", fontsize=12.5, fontweight=bold)
-        ax.text(prc + 0.014, bp.get_y() + bp.get_height() / 2, f"{prc:.4f}",
-                va="center", ha="left", fontsize=12.5, fontweight=bold)
+        ax.text(roc + 0.012, br.get_y() + br.get_height() / 2, f"{roc:.4f} (Enr {enr:.2f}x)",
+                va="center", ha="left", fontsize=9.0, fontweight=bold)
+        ax.text(prc + 0.012, bp.get_y() + bp.get_height() / 2, f"{prc:.4f}",
+                va="center", ha="left", fontsize=9.0, fontweight=bold)
 
-    ax.axvline(m_af["MaskedLM_PLL"]["auroc_mean"], color="#D62728", linestyle="--", linewidth=1.5, alpha=0.8,
+    ax.axvline(m_af["MaskedLM_PLL"]["auroc_mean"], color="#D62728", linestyle="--", linewidth=1.4, alpha=0.8,
                label="MaskedLM PLL ref.")
-    ax.axvline(m_af["MaskedLM_PLL"]["auprc_mean"], color="#D62728", linestyle=":", linewidth=1.5, alpha=0.8)
+    ax.axvline(m_af["MaskedLM_PLL"]["auprc_mean"], color="#D62728", linestyle=":", linewidth=1.4, alpha=0.8)
 
     ax.set_yticks(y)
-    ax.set_yticklabels([lbl for _, lbl in af_rows])
-    ax.set_xlim(0.0, 1.36)
-    ax.set_ylim(-1.35, len(af_rows) - 0.35)
+    ax.set_yticklabels([lbl for _, lbl in af_rows], fontsize=9.2)
+    ax.set_xlim(0.0, 1.32)
+    ax.set_ylim(-1.25, len(af_rows) - 0.35)
     ax.set_xlabel(r"Score on 584 Remote Homologs (3-Seed Mean $\pm$ SD)")
-    ax.set_title("(a) Annotation-Free Attribution (Deployment Regime)")
+    ax.set_title("(a) Annotation-Free Attribution (Deployment Regime)", pad=6)
     ax.grid(axis="x", alpha=0.28, linestyle="--")
-    ax.legend(loc="lower center", ncol=3, frameon=True, framealpha=0.96, fontsize=11.8, columnspacing=1.0)
+    ax.legend(loc="lower center", ncol=3, frameon=True, framealpha=0.96, fontsize=9.0, columnspacing=1.0)
 
     # Panel (b): Secondary Reference — Per-Family Supervised Oracle Upper Bound (Train 5-Fold CV)
     ax = axes[1]
@@ -260,30 +272,30 @@ def make_attribution_fig(results_dir: Path, out_path: Path):
     s_enr = [m_cv[k]["top10_enrich_mean"] for k, _, _, _ in oracle_rows]
     s_cols = [c for _, _, c, _ in oracle_rows]
 
-    bars = ax.barh(y2, s_auprc, xerr=s_std, color=s_cols, edgecolor="black", linewidth=0.75, capsize=3)
+    bars = ax.barh(y2, s_auprc, xerr=s_std, color=s_cols, edgecolor="black", linewidth=0.65, capsize=2.5)
     for bar, (k, _, _, is_dense), prc, roc, enr in zip(bars, oracle_rows, s_auprc, s_auroc, s_enr):
         if is_dense:
             bar.set_hatch("//")
         bold = "bold" if k in ("CV_ESM2_Hidden", "CV_ESM2_Best", "CV_CAS_SAE_Best") else "normal"
         ax.text(prc + 0.0025, bar.get_y() + bar.get_height() / 2,
                 f"{prc:.4f} (AUC {roc:.3f}, {enr:.2f}x)",
-                va="center", ha="left", fontsize=12.0, fontweight=bold)
+                va="center", ha="left", fontsize=9.0, fontweight=bold)
 
-    ax.axvline(m_cv["CV_ESM2_Hidden"]["auprc_mean"], color="#7B4EA3", linestyle="--", linewidth=1.5, alpha=0.85)
-    ax.text(0.8075, -1.38,
+    ax.axvline(m_cv["CV_ESM2_Hidden"]["auprc_mean"], color="#7B4EA3", linestyle="--", linewidth=1.4, alpha=0.85)
+    ax.text(0.8075, -1.35,
             "Oracle reference only (per-family residue labels unavailable in deployment);\nannotation-free deployment best = 0.3174-0.3216 AUPRC",
-            ha="center", va="bottom", fontsize=11.2, color="#333333",
-            bbox=dict(boxstyle="round,pad=0.34", fc="#F7F4FA", ec="#B07AA1", linewidth=1.0))
+            ha="center", va="bottom", fontsize=8.6, color="#333333",
+            bbox=dict(boxstyle="round,pad=0.30", fc="#F7F4FA", ec="#B07AA1", linewidth=0.9))
 
     ax.set_yticks(y2)
-    ax.set_yticklabels([lbl for _, lbl, _, _ in oracle_rows])
+    ax.set_yticklabels([lbl for _, lbl, _, _ in oracle_rows], fontsize=9.2)
     ax.set_xlim(0.73, 0.885)
     ax.set_ylim(-1.55, len(oracle_rows) - 0.35)
     ax.set_xlabel(r"Macro Residue AUPRC (3-Seed Mean $\pm$ SD)")
-    ax.set_title("(b) Per-Family Supervised Oracle Bound (Train CV)")
+    ax.set_title("(b) Per-Family Supervised Oracle Bound (Train CV)", pad=6)
     ax.grid(axis="x", alpha=0.28, linestyle="--")
 
-    fig.tight_layout(w_pad=2.4)
+    fig.tight_layout(h_pad=1.8)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
@@ -292,7 +304,7 @@ def make_attribution_fig(results_dir: Path, out_path: Path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--results-dir", type=Path, default=Path("results"))
+    ap.add_argument("--results-dir", type=Path, default=Path("/workspace/bioaudit-safe/results"))
     ap.add_argument("--copy-to", type=Path, nargs="*", default=[])
     args = ap.parse_args()
 
