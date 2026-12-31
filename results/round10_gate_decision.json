@@ -1,0 +1,192 @@
+{
+  "experiment": "BioAudit-Safe Round-10 Train-Only LOFO Global Cluster-CV Gate Decision (v2)",
+  "model": "facebook/esm2_t33_650M_UR50D",
+  "audit_layers": [
+    16,
+    24,
+    33
+  ],
+  "gate_spec_path": "results/round10_preregistered_gate_v2.json",
+  "dev_inputs": [
+    "results/round10_dev_seed101.json",
+    "results/round10_dev_seed102.json"
+  ],
+  "status": "GATE_FAILED",
+  "passed": false,
+  "selected_candidate": null,
+  "reason": "NO_CANDIDATE_PASSED_GATE",
+  "candidate_evaluations": {
+    "EB_CAS_SAE_Full": {
+      "candidate_mean_auprc": 0.85306,
+      "candidate_per_seed": [
+        0.85336,
+        0.85275
+      ],
+      "strongest_opponent": "EB_ESM2_Hidden",
+      "strongest_opponent_mean_auprc": 0.86401,
+      "opponent_means": {
+        "EB_ESM2_Hidden": 0.86401,
+        "CV_ESM2_Hidden": 0.86312,
+        "CV_ESM2_Best": 0.85845
+      },
+      "margin": -0.01095,
+      "diffs_per_seed": [
+        -0.01065,
+        -0.01126
+      ],
+      "positive_in_all_dev_seeds": false,
+      "n_families_beating_strongest_opp": 3,
+      "n_families_total": 15,
+      "per_family_diff_vs_strongest_opp": {
+        "globin": 0.00209,
+        "serine_protease": -0.00153,
+        "protein_kinase": -0.00565,
+        "sdr_dehydrogenase": -0.00883,
+        "thioredoxin": -0.02207,
+        "response_regulator": 0.0,
+        "had_hydrolase": -0.02419,
+        "metallophosphoesterase": -0.00795,
+        "adh_zinc": 0.04178,
+        "nudix_hydrolase": -0.05976,
+        "gst_n": -0.0107,
+        "abhydrolase_1": 0.01803,
+        "aldo_ket_red": -0.03662,
+        "abc_tran": 0.0,
+        "acetyltransf_1": -0.04889
+      },
+      "passed_gate": false
+    },
+    "EB_CAS_SAE_Residual": {
+      "candidate_mean_auprc": 0.85102,
+      "candidate_per_seed": [
+        0.84872,
+        0.85332
+      ],
+      "strongest_opponent": "EB_ESM2_Hidden",
+      "strongest_opponent_mean_auprc": 0.86401,
+      "opponent_means": {
+        "EB_ESM2_Hidden": 0.86401,
+        "CV_ESM2_Hidden": 0.86312,
+        "CV_ESM2_Best": 0.85845
+      },
+      "margin": -0.01299,
+      "diffs_per_seed": [
+        -0.01529,
+        -0.01069
+      ],
+      "positive_in_all_dev_seeds": false,
+      "n_families_beating_strongest_opp": 4,
+      "n_families_total": 15,
+      "per_family_diff_vs_strongest_opp": {
+        "globin": 0.00209,
+        "serine_protease": 0.00124,
+        "protein_kinase": -0.00676,
+        "sdr_dehydrogenase": 0.00532,
+        "thioredoxin": -0.02176,
+        "response_regulator": 0.0,
+        "had_hydrolase": -0.04148,
+        "metallophosphoesterase": -0.0025,
+        "adh_zinc": 0.04253,
+        "nudix_hydrolase": -0.05322,
+        "gst_n": -0.01508,
+        "abhydrolase_1": -0.00539,
+        "aldo_ket_red": -0.05102,
+        "abc_tran": 0.0,
+        "acetyltransf_1": -0.04883
+      },
+      "passed_gate": false
+    },
+    "TaskAware_CAS_SAE_EB": {
+      "candidate_mean_auprc": 0.8537,
+      "candidate_per_seed": [
+        0.8502,
+        0.85721
+      ],
+      "strongest_opponent": "EB_ESM2_Hidden",
+      "strongest_opponent_mean_auprc": 0.86401,
+      "opponent_means": {
+        "TaskAware_ESM2_EB": 0.85708,
+        "EB_ESM2_Hidden": 0.86401,
+        "CV_ESM2_Hidden": 0.86312,
+        "CV_ESM2_Best": 0.85845
+      },
+      "margin": -0.01031,
+      "diffs_per_seed": [
+        -0.01381,
+        -0.0068
+      ],
+      "positive_in_all_dev_seeds": false,
+      "n_families_beating_strongest_opp": 2,
+      "n_families_total": 15,
+      "per_family_diff_vs_strongest_opp": {
+        "globin": 0.0,
+        "serine_protease": -0.00245,
+        "protein_kinase": -0.00137,
+        "sdr_dehydrogenase": 0.00449,
+        "thioredoxin": -0.00722,
+        "response_regulator": 0.0,
+        "had_hydrolase": -0.02213,
+        "metallophosphoesterase": -0.01226,
+        "adh_zinc": 0.03082,
+        "nudix_hydrolase": -0.03317,
+        "gst_n": -0.01937,
+        "abhydrolase_1": -0.01411,
+        "aldo_ket_red": -0.04473,
+        "abc_tran": 0.0,
+        "acetyltransf_1": -0.03311
+      },
+      "passed_gate": false
+    }
+  },
+  "macro_2seed_full_data": {
+    "CV_ESM2_Hidden": {
+      "auroc": 0.97692,
+      "auprc": 0.86312,
+      "top10_enrich": 8.9354,
+      "prec_at_10": 0.57314,
+      "prec_at_10pct": 0.30303
+    },
+    "CV_ESM2_Best": {
+      "auroc": 0.97558,
+      "auprc": 0.85845,
+      "top10_enrich": 8.86843,
+      "prec_at_10": 0.56366,
+      "prec_at_10pct": 0.29902
+    },
+    "EB_ESM2_Hidden": {
+      "auroc": 0.97714,
+      "auprc": 0.86401,
+      "top10_enrich": 8.93847,
+      "prec_at_10": 0.57303,
+      "prec_at_10pct": 0.30329
+    },
+    "TaskAware_ESM2_EB": {
+      "auroc": 0.97723,
+      "auprc": 0.85708,
+      "top10_enrich": 8.93237,
+      "prec_at_10": 0.57052,
+      "prec_at_10pct": 0.30214
+    },
+    "EB_CAS_SAE_Full": {
+      "auroc": 0.96982,
+      "auprc": 0.85306,
+      "top10_enrich": 8.76795,
+      "prec_at_10": 0.56189,
+      "prec_at_10pct": 0.29461
+    },
+    "EB_CAS_SAE_Residual": {
+      "auroc": 0.96718,
+      "auprc": 0.85102,
+      "top10_enrich": 8.7027,
+      "prec_at_10": 0.56265,
+      "prec_at_10pct": 0.29197
+    },
+    "TaskAware_CAS_SAE_EB": {
+      "auroc": 0.97098,
+      "auprc": 0.8537,
+      "top10_enrich": 8.8031,
+      "prec_at_10": 0.56594,
+      "prec_at_10pct": 0.29656
+    }
+  }
+}

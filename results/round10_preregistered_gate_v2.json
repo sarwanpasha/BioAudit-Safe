@@ -1,0 +1,81 @@
+{
+  "version": "round10_v2",
+  "created_before_run": true,
+  "description": "Pre-registered train-only gating protocol (v2) for BioAudit-Safe Round 10 supervised attribution. All development and gating use 650M features on TRAIN proteins only (ZERO test_remote access). Each arm runs 5-fold sequence-cluster-grouped CV (3-mer Jaccard agglomerative clustering) per family on TRAIN. Hyperparameters (C, gamma) for target family f are selected via Leave-One-Family-Out (LOFO) global selection maximizing mean cluster-CV AUPRC across the OTHER 14 families (zero leakage from family f, identical for all candidates and controls, and identical in dev and test). Evaluated across 2 dev seeds (101, 102) distinct from test seeds (42, 43, 44). All gate thresholds are unchanged from v1.",
+  "primary_metric": "macro_auprc",
+  "primary_regime": "full_data",
+  "secondary_regimes_in_test_only": [
+    "few_shot_k2",
+    "few_shot_k5"
+  ],
+  "dev_seeds": [
+    101,
+    102
+  ],
+  "test_seeds": [
+    42,
+    43,
+    44
+  ],
+  "c_grid": [
+    0.00001,
+    0.0001,
+    0.001,
+    0.01,
+    0.1
+  ],
+  "gamma_grid": [
+    0,
+    0.5,
+    1,
+    2
+  ],
+  "candidates": {
+    "EB_CAS_SAE_Full": {
+      "matched_control": "EB_ESM2_Hidden",
+      "opponents": [
+        "EB_ESM2_Hidden",
+        "CV_ESM2_Hidden",
+        "CV_ESM2_Best"
+      ],
+      "summary": "Full-data shared 3-layer NuisanceOrthogonalTopKSAE (no 60k subsampling, 30 epochs) + floored-RMS-normalized log1p(z128) + preserved nuisance coords (x @ U_nuis) + Hierarchical Empirical-Bayes LOFO cross-family prior."
+    },
+    "EB_CAS_SAE_Residual": {
+      "matched_control": "EB_ESM2_Hidden",
+      "opponents": [
+        "EB_ESM2_Hidden",
+        "CV_ESM2_Hidden",
+        "CV_ESM2_Best"
+      ],
+      "summary": "Information-preserving lossless decomposition [log1p(z128), x @ U_nuis, x_orth - x_hat] + Hierarchical Empirical-Bayes LOFO cross-family prior."
+    },
+    "TaskAware_CAS_SAE_EB": {
+      "matched_control": "TaskAware_ESM2_EB",
+      "opponents": [
+        "TaskAware_ESM2_EB",
+        "EB_ESM2_Hidden",
+        "CV_ESM2_Hidden",
+        "CV_ESM2_Best"
+      ],
+      "summary": "Target-family-excluded semi-supervised task-aware SAE fine-tuned on the other 14 families' train labels + preserved nuisance coords + Hierarchical EB LOFO cross-family prior."
+    }
+  },
+  "dense_controls": [
+    "CV_ESM2_Hidden",
+    "CV_ESM2_Best",
+    "EB_ESM2_Hidden",
+    "TaskAware_ESM2_EB"
+  ],
+  "gate_criteria": {
+    "min_macro_auprc_margin_over_strongest_opponent": 0.01,
+    "require_positive_in_both_dev_seeds": true,
+    "min_families_beating_strongest_opponent": 8,
+    "n_families_total": 15,
+    "selection_rule_if_multiple_pass": "Highest 2-dev-seed mean macro AUPRC margin over strongest opponent; tie-break by highest absolute 2-dev-seed mean macro AUPRC."
+  },
+  "exit_codes": {
+    "GATE_PASSED": 0,
+    "GATE_FAILED": 42,
+    "CRASH_OR_ERROR": "any other non-zero exit code (or missing round10_gate_decision.json)"
+  }
+}
