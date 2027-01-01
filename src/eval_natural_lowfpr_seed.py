@@ -179,6 +179,8 @@ def main():
     ap.add_argument("--sae_epochs", type=int, default=20)
     ap.add_argument("--top_q", type=int, default=8)
     ap.add_argument("--top_m", type=int, default=32)
+    ap.add_argument("--lambda_orth", type=float, default=0.5)
+    ap.add_argument("--use_dictionary_train_split", action="store_true", help="Train CAS/Vanilla SAE dictionaries on ds[dictionary_train_families] + neg_tr (clan-disjoint from eval families)")
     ap.add_argument("--max_len", type=int, default=384)
     ap.add_argument("--batch_size", type=int, default=16)
     ap.add_argument("--stream_chunk", type=int, default=1000)
@@ -203,8 +205,10 @@ def main():
         fams = fams[: args.pilot_n_fam]
 
     neg_tr = ds["negatives"]["train"]
-    test_neg = npool["natural_test_10000"]
-    cal_neg = npool["natural_calibration_2000"]
+    test_key = npool.get("test_pool_key", "natural_test_10000")
+    cal_key = npool.get("cal_pool_key", "natural_calibration_2000")
+    test_neg = npool[test_key]
+    cal_neg = npool[cal_key]
     if args.pilot_n_neg > 0:
         test_neg = test_neg[: args.pilot_n_neg]
     if args.pilot_n_cal > 0:
@@ -233,18 +237,35 @@ def main():
     # 2. Train nuisance subspaces + CAS-SAE + Vanilla SAE once per audit layer
     t_sae = time.time()
     all_train = {l: [x["layer_reps"][l] for x in neg_tr_feats] for l in audit_layers}
-    for f in fams:
-        for l in audit_layers:
-            all_train[l].extend([x["layer_reps"][l] for x in fam_feats[f]["train"]])
+    dict_train_mode = "eval_families_train"
+    if args.use_dictionary_train_split and "dictionary_train_families" in ds:
+        dict_fams = list(ds["dictionary_train_families"].keys())
+        if args.pilot_n_fam > 0:
+            dict_fams = dict_fams[: args.pilot_n_fam]
+        dict_train_mode = f"clan_disjoint_split({len(dict_fams)})"
+        print(f"[NaturalLowFPR] extracting dictionary_train_families ({len(dict_fams)} families)...", flush=True)
+        for df in dict_fams:
+            df_feats = extract_plm_features(
+                model, tokenizer, model_kind, ds["dictionary_train_families"][df]["train"],
+                audit_layers, device, max_len=args.max_len, batch_size=args.batch_size,
+            )
+            for l in audit_layers:
+                all_train[l].extend([x["layer_reps"][l] for x in df_feats])
+            del df_feats
+    else:
+        for f in fams:
+            for l in audit_layers:
+                all_train[l].extend([x["layer_reps"][l] for x in fam_feats[f]["train"]])
 
     nuis, cas, van = {}, {}, {}
     for l in audit_layers:
         U = mb.estimate_nuisance_subspace([x["layer_reps"][l] for x in neg_tr_feats], d_nuis=args.d_nuis)
         nuis[l] = U
         cas[l] = mb.train_sae(all_train[l], U, d_sae_mult=args.sae_mult, k=args.sae_k,
-                              epochs=args.sae_epochs, lambda_orth=0.5, device=device)
+                              epochs=args.sae_epochs, lambda_orth=args.lambda_orth, device=device)
         van[l] = mb.train_sae(all_train[l], None, d_sae_mult=args.sae_mult, k=args.sae_k,
                               epochs=args.sae_epochs, lambda_orth=0.0, device=device)
+    del all_train
     print(f"[NaturalLowFPR] trained SAEs for {audit_layers} in {time.time() - t_sae:.1f}s", flush=True)
 
     # 3. Fit all 15 families' per-layer detectors ONCE & score train_neg (260) and test_pos
@@ -464,6 +485,8 @@ def main():
         "seed": args.seed,
         "model": args.model,
         "audit_layers": audit_layers,
+        "dictionary_train_mode": dict_train_mode,
+        "lambda_orth": args.lambda_orth,
         "n_families": n_fams,
         "n_train_neg": n_tr_neg,
         "n_cal_neg": n_cal,
