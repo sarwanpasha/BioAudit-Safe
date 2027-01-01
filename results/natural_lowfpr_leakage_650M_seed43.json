@@ -1,0 +1,84 @@
+{
+  "seed": 43,
+  "model": "facebook/esm2_t33_650M_UR50D",
+  "audit_layers": [
+    16,
+    24,
+    33
+  ],
+  "n_families": 15,
+  "n_train_neg": 260,
+  "n_cal_neg": 2000,
+  "n_test_neg": 10000,
+  "all_finite": true,
+  "elapsed_sec": 1174.3,
+  "out_npz": "results/natural_lowfpr_leakage_650M_seed43_scores.npz",
+  "quick_natural_pool_summary": {
+    "CAS_SAE_Contrastive": {
+      "macro_auroc": 0.9997,
+      "worst_fam_auroc": 0.9991,
+      "macro_auprc": 0.9266,
+      "macro_sens_1pct": 1.0,
+      "worst_fam_sens_1pct": 1.0,
+      "macro_sens_0.1pct": 0.925,
+      "worst_fam_sens_0.1pct": 0.675,
+      "macro_sens_0.01pct": 0.7154,
+      "worst_fam_sens_0.01pct": 0.025
+    },
+    "Proj_Topq_MIL_Probe": {
+      "macro_auroc": 0.9996,
+      "worst_fam_auroc": 0.9984,
+      "macro_auprc": 0.8861,
+      "macro_sens_1pct": 1.0,
+      "worst_fam_sens_1pct": 1.0,
+      "macro_sens_0.1pct": 0.8467,
+      "worst_fam_sens_0.1pct": 0.4,
+      "macro_sens_0.01pct": 0.6437,
+      "worst_fam_sens_0.01pct": 0.0
+    },
+    "Raw_Topq_MIL_Probe": {
+      "macro_auroc": 0.9996,
+      "worst_fam_auroc": 0.998,
+      "macro_auprc": 0.8983,
+      "macro_sens_1pct": 1.0,
+      "worst_fam_sens_1pct": 1.0,
+      "macro_sens_0.1pct": 0.8717,
+      "worst_fam_sens_0.1pct": 0.175,
+      "macro_sens_0.01pct": 0.6937,
+      "worst_fam_sens_0.01pct": 0.025
+    },
+    "Vanilla_SAE_Topq": {
+      "macro_auroc": 0.9996,
+      "worst_fam_auroc": 0.9979,
+      "macro_auprc": 0.8862,
+      "macro_sens_1pct": 1.0,
+      "worst_fam_sens_1pct": 1.0,
+      "macro_sens_0.1pct": 0.8625,
+      "worst_fam_sens_0.1pct": 0.15,
+      "macro_sens_0.01pct": 0.6237,
+      "worst_fam_sens_0.01pct": 0.0
+    },
+    "ESM_kNN_Raw": {
+      "macro_auroc": 0.9902,
+      "worst_fam_auroc": 0.9064,
+      "macro_auprc": 0.7623,
+      "macro_sens_1pct": 0.9527,
+      "worst_fam_sens_1pct": 0.5,
+      "macro_sens_0.1pct": 0.6485,
+      "worst_fam_sens_0.1pct": 0.1,
+      "macro_sens_0.01pct": 0.4549,
+      "worst_fam_sens_0.01pct": 0.025
+    },
+    "Profile_HMM_pyhmmer": {
+      "macro_auroc": 0.9712,
+      "worst_fam_auroc": 0.6007,
+      "macro_auprc": 0.8032,
+      "macro_sens_1pct": 0.9167,
+      "worst_fam_sens_1pct": 0.0,
+      "macro_sens_0.1pct": 0.7755,
+      "worst_fam_sens_0.1pct": 0.0,
+      "macro_sens_0.01pct": 0.564,
+      "worst_fam_sens_0.01pct": 0.0
+    }
+  }
+}

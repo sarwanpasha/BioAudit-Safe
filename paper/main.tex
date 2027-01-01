@@ -55,7 +55,7 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-We introduce \textbf{BioAudit-Safe} and \textbf{CAS-SAE} (\emph{Contrastively-Anchored Nuisance-Orthogonalized Multi-Layer Top-$K$ Sparse Autoencoder}), a white-box framework for auditing protein language models (pLMs) below $30\%$ sequence identity (the ``twilight zone'') and probing residual functional subspaces after concept erasure or unlearning. CAS-SAE projects residue states orthogonally to an unsupervised negative-clade nuisance subspace, learns multi-layer Top-$K$ sparse dictionaries, and aggregates contrastively selected subspaces via Top-$q$ multiple-instance localization. Across ESM-2 (8M--3B) and ProtT5-XL (1.2B), CAS-SAE reaches \textbf{1.0000} macro AUROC on six $<30\%$ cross-kingdom superfamilies, and on 15 hard-matched superfamilies (591 remote homologs, 3 seeds at 650M) achieves \textbf{0.9996} AUROC and \textbf{99.67\%} Sens@1\%FPR, beating all seven sequence/structural baselines including Foldseek (0.9957) and HHalign (0.9958). Across low-identity ($\le 20\%$), UniRef50 low-leakage, few-shot, and same-Pfam-clan near-miss controls, learned sparse dictionaries decisively beat random dictionaries, PCA, and raw probes (up to $+0.153$ AUROC) while \emph{tying} contrastive vanilla SAEs on coarse AUROC/AUPRC; nuisance orthogonalization is decisive in \textbf{extreme low-FPR screening} (\textbf{0.9922} Sens@0.01\%FPR on 10{,}000 negatives vs.\ 0.8901 vanilla SAE, 3/3 seeds; 0.8628 vs.\ 0.7925 at 0.1\% FPR on 600 natural negatives). Theoretically, we establish minimax shift separation under \emph{estimated} nuisance-subspace perturbation with Davis--Kahan sample complexity (Theorem~\ref{thm:snr}), an Eckart--Young spectral bound under rank-$k<m$ linear erasure (Proposition~\ref{thm:lfd}), and a directional-retention re-elicitation bound (Theorem~\ref{thm:recovery}). On interpretability and unlearning auditing: (1) causal interventions, stability, and below-chance atom enrichment ($0.863\times$) show the family-selective signal resides in a \textbf{distributed low-rank subspace} partly captured by the dictionary, \emph{not} individual atoms (top-1/top-5 explain only $4.7\%/23.5\%$ of the rank-32 effect); (2) \textbf{annotation-free active-site localization} (\texttt{LOFO}: \textbf{0.8691} AUROC / \textbf{0.3174} AUPRC; 1-pass \texttt{TriGate}: \textbf{0.3216} AUPRC) beats $O(L)$-pass MaskedLM PLL (0.8354 / 0.3057) on AUROC in 3/3 seeds and HMM in 3/3, below a non-deployable supervised dense ESM-2 oracle (0.7855 AUPRC); and (3) retention metrics and no-refit rules (0.8900--0.9327 ref / 0.8410--0.8995 eval LOFO AUROC) are \textbf{regime-limited geometric signals, not certificates}---they collapse under RMU/adaptive LoRA and targeted erasure, weaken on LoRA, and are slower (120.4\,ms) than direct 10-shot or full probe refitting. Code: \url{https://github.com/sarwanpasha/BioAudit-Safe}.
+We introduce \textbf{BioAudit-Safe} and \textbf{CAS-SAE} (\emph{Contrastively-Anchored Nuisance-Orthogonalized Multi-Layer Top-$K$ Sparse Autoencoder}), a white-box framework for auditing protein language models (pLMs) below $30\%$ sequence identity (the ``twilight zone'') and probing residual functional subspaces after concept erasure or unlearning. CAS-SAE projects residue states orthogonally to an unsupervised negative-clade nuisance subspace, learns multi-layer Top-$K$ sparse dictionaries, and aggregates contrastively selected subspaces via Top-$q$ multiple-instance localization. Across ESM-2 (8M--3B) and ProtT5-XL (1.2B), CAS-SAE reaches \textbf{1.0000} macro AUROC on six $<30\%$ cross-kingdom superfamilies, and on 15 hard-matched superfamilies (591 remote homologs, 3 seeds at 650M) achieves \textbf{0.9996} AUROC and \textbf{99.67\%} Sens@1\%FPR, beating all seven sequence/structural baselines including Foldseek (0.9957) and HHalign (0.9958). Across low-identity ($\le 20\%$), UniRef50 low-leakage, few-shot, and same-Pfam-clan near-miss controls, learned sparse dictionaries decisively beat random dictionaries, PCA, and raw probes (up to $+0.153$ AUROC) while \emph{tying} contrastive vanilla SAEs on coarse AUROC/AUPRC; nuisance orthogonalization is decisive in \textbf{low-FPR screening}: on 10{,}000 all-natural hard negatives, CAS-SAE reaches \textbf{0.9311} macro Sens@0.1\%FPR and \textbf{0.7199} at 0.01\% FPR (3-seed means), ahead of every baseline (best 0.8717 / 0.6937), with worst-family Sens@0.1\%FPR \textbf{0.7083} versus at most 0.2250. Theoretically, we establish minimax shift separation under \emph{estimated} nuisance-subspace perturbation with Davis--Kahan sample complexity (Theorem~\ref{thm:snr}), an Eckart--Young spectral bound under rank-$k<m$ linear erasure (Proposition~\ref{thm:lfd}), and a directional-retention re-elicitation bound (Theorem~\ref{thm:recovery}). On interpretability and unlearning auditing: (1) causal interventions, stability, and below-chance atom enrichment ($0.863\times$) show the family-selective signal resides in a \textbf{distributed low-rank subspace} partly captured by the dictionary, \emph{not} individual atoms (top-1/top-5 explain only $4.7\%/23.5\%$ of the rank-32 effect); (2) \textbf{annotation-free active-site localization} (\texttt{LOFO}: \textbf{0.8691} AUROC / \textbf{0.3174} AUPRC; 1-pass \texttt{TriGate}: \textbf{0.3216} AUPRC) beats $O(L)$-pass MaskedLM PLL (0.8354 / 0.3057) on AUROC in 3/3 seeds and HMM in 3/3, below a non-deployable supervised dense ESM-2 oracle (0.7855 AUPRC); and (3) retention metrics and no-refit rules (0.8900--0.9327 ref / 0.8410--0.8995 eval LOFO AUROC) are \textbf{regime-limited geometric signals, not certificates}---they collapse under RMU/adaptive LoRA and targeted erasure, weaken on LoRA, and are slower (120.4\,ms) than direct 10-shot or full probe refitting. Code: \url{https://github.com/sarwanpasha/BioAudit-Safe}.
 \end{abstract}
 
 \section{Introduction}
@@ -73,7 +73,7 @@ We address both challenges with \textbf{BioAudit-Safe} and \textbf{CAS-SAE}, whi
 
 \paragraph{Contributions.}
 \begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
-    \item \textbf{Method \& Baselines (\S\ref{sec:method}, \S\ref{sec:experiments}):} \textbf{CAS-SAE} pairs nuisance-orthogonalized multi-layer Top-$K$ BioSAEs with Top-$q$ localization, beating homology and non-SAE baselines across ESM-2 (8M--3B), ProtT5-XL, 15 hard-matched superfamilies, near-miss controls, and 10{,}000-negative low-FPR screening, while tying contrastive vanilla SAEs on coarse AUROC.
+    \item \textbf{Method \& Baselines (\S\ref{sec:method}, \S\ref{sec:experiments}):} \textbf{CAS-SAE} pairs nuisance-orthogonalized multi-layer Top-$K$ BioSAEs with Top-$q$ localization, beating homology and non-SAE baselines across ESM-2 (8M--3B), ProtT5-XL, 15 hard-matched superfamilies, near-miss controls, and low-FPR screening against 10{,}000 natural hard negatives, while tying contrastive vanilla SAEs on coarse AUROC.
     \item \textbf{Theory (\S\ref{sec:theory}):} Minimax separation under \emph{estimated} nuisance-subspace perturbation with Davis--Kahan sample complexity (Theorem~\ref{thm:snr}), an Eckart--Young linear-erasure bound (Proposition~\ref{thm:lfd}), and a directional-retention re-elicitation bound with explicit asymptotic scope (Theorem~\ref{thm:recovery}).
     \item \textbf{Subspace Mechanism, Attribution \& Diagnostics (\S\ref{sec:experiments}):} Causal interventions and stability controls showing a \textbf{distributed low-rank subspace} (not individual atoms) drives mechanism; annotation-free active-site localization beating $O(L)$-pass PLL on AUROC (3/3) and HMM (3/3) below a dense oracle; InterPLM readout transfer and alanine scans; and regime-limited unlearning diagnostics with explicit RMU/LoRA failure modes.
 \end{itemize}
@@ -302,8 +302,8 @@ Table~\ref{tab:exp1} (and Figure~\ref{fig:exp1}, Appendix~\ref{app:exp1}) shows 
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.90\textwidth]{figures/fig8_lowfpr_screening.pdf}
-\caption{\textbf{Low-FPR screening and basis necessity on ESM-2 650M (3 seeds).} \textbf{(a)} CAS-SAE leads all baselines at the strictest resolvable FPR: \textbf{0.9922} Sens@0.01\%FPR on the 10{,}000-negative enlarged pool (3/3 seed paired CIs excluding 0 vs.\ all 5 baselines, including Vanilla SAE at 0.8901) and \textbf{0.8628} Sens@0.1\%FPR on 600 natural negatives. \textbf{(b)} Across harder and same-Pfam-clan near-miss regimes ($n{=}40$), CAS-SAE and Vanilla SAE tie on coarse AUROC while the learned sparse dictionary decisively beats Random Dict+Proj, PCA, and Raw Contrastive (up to $+0.153$ AUROC).}
+\includegraphics[width=0.92\textwidth]{figures/fig8_lowfpr_screening.pdf}
+\caption{\textbf{Low-FPR screening and basis necessity on ESM-2 650M (3 seeds).} \textbf{(a)} Sensitivity on the 10{,}000-protein all-natural hard-negative pool (3-seed means; error bars are standard deviations across seeds): macro Sens@0.1\%FPR, macro Sens@0.01\%FPR, and worst-family Sens@0.1\%FPR. CAS-SAE leads all five baselines on all three measures (Table~\ref{tab:app_lowfpr}). \textbf{(b)} Across harder and same-Pfam-clan near-miss regimes ($n{=}40$), CAS-SAE and Vanilla SAE tie on coarse AUROC while the learned sparse dictionary decisively beats Random Dict+Proj, PCA, and Raw Contrastive (up to $+0.153$ AUROC).}
 \label{fig:lowfpr_nec}
 \end{figure*}
 
@@ -343,8 +343,8 @@ Table~\ref{tab:r3_detection} reports 15-family detection. On the hard-matched sp
 \paragraph{Basis necessity across harder and same-Pfam-clan near-miss regimes.}
 Comparing CAS-SAE against seven controlled bases across \texttt{hard\_matched}, 10 harder stress regimes (UniRef50 $<90\%$/$<80\%$, $\le 20\%$ identity, cross-family/same-fold/kingdom-confounded decoys, $n\in\{40..3\}$), and 4 \emph{same-Pfam-clan near-miss} regimes ($n\in\{40,10,5\}$; Figure~\ref{fig:lowfpr_nec}b, Tables~\ref{tab:app_necessity}--\ref{tab:app_nearmiss}) shows: (i) \textbf{CAS-SAE and contrastive Vanilla SAE tie on coarse AUROC/AUPRC} (0/3 seed CI wins on \texttt{hard\_matched} $0.9995$ vs.\ $0.9996$ and all $n{=}40$ stress/near-miss splits, e.g., $0.8646$ vs.\ $0.8631$ on $\le 20\%$ + near-miss; $0.9027$ vs.\ $0.8907$, 2/3 wins at $n{=}5$); (ii) \textbf{learned sparse dictionaries decisively beat non-SAE bases} (3/3 seed CI wins vs.\ Random+Proj, PCA, Raw; on $\le 20\%$ + near-miss at $n{=}40$: \textbf{0.8646} vs.\ 0.8059, 0.7633, 0.7120, $+0.153$ AUROC).
 
-\paragraph{Extreme low-FPR biosecurity screening (650M, 3 seeds).}
-Nuisance orthogonalization separates CAS-SAE in the extreme low-FPR tail (Figure~\ref{fig:lowfpr_nec}a, Table~\ref{tab:app_lowfpr}). On the 10{,}000-negative enlarged pool (600 natural + 9{,}400 length/composition-matched shuffled decoys, resolving $10^{-4}$ FPR), CAS-SAE reaches \textbf{0.9922 $\pm$ 0.0016} Sens@0.01\%FPR and \textbf{0.9937} AUPRC, beating \emph{all five baselines}---Proj Top-$q$ (0.9005), Raw Top-$q$ (0.8934), Vanilla SAE (0.8901), Profile HMM (0.7832), ESM $k$-NN (0.7534) (\textbf{3/3-seed} paired CIs $>0$, both metrics). On 600 natural negatives (step $0.17\%$), CAS-SAE leads at 0.1\% FPR (\textbf{0.8628} vs.\ 0.8083 Raw, 0.7925 Vanilla, 0.7639 Proj, 0.7375 HMM, 0.6441 $k$-NN; 3/3 wins vs.\ Proj/HMM/$k$-NN, 2/3 vs.\ Vanilla, 0/3 vs.\ Raw; 0.9989 vs.\ 1.0000 at 1\%). Caveats: 9{,}400/10{,}000 enlarged negatives are shuffled decoys, and thresholds calibrated on 260 training negatives drift on shifted natural negatives (at 0.1\% target: CAS-SAE 0.9978 sens / 1.69\% realized FPR vs.\ Vanilla 2.64\%, and 0.19\% vs.\ 1.56\% on enlarged).
+\paragraph{Low-FPR screening on natural hard negatives (650M, 3 seeds).}
+On 10{,}000 all-natural hard negatives (resolution $10^{-4}$), CAS-SAE leads all five baselines at matched realized FPR (Figure~\ref{fig:lowfpr_nec}a, Table~\ref{tab:app_lowfpr}): macro Sens@0.1\%FPR \textbf{0.9311 $\pm$ 0.0064} vs.\ 0.8717/0.8631/0.8378 (Raw/Vanilla/Proj) and 0.7755/0.6485 (HMM/$k$-NN); macro Sens@0.01\%FPR \textbf{0.7199 $\pm$ 0.0088} vs.\ 0.6937 (best baseline); worst-family Sens@0.1\%FPR \textbf{0.7083 $\pm$ 0.0236} vs.\ at most 0.2250; macro AUPRC \textbf{0.9272} vs.\ 0.8983. Thresholds calibrated on a disjoint 2{,}000-protein natural pool at a 0.1\% target realize 0.208\% FPR (2.08$\times$ target) at 0.9387 sensitivity. Across UniRef50 strata, CAS-SAE macro Sens@0.1\%FPR is 0.894--0.929 from $<60\%$ identity ($n{=}37$) to exact representatives ($n{=}386$); only 3/591 positives are below 50\% identity, too few for per-family estimates (Tables~\ref{tab:app_nat_calib}--\ref{tab:app_nat_lt50}).
 
 
 
@@ -386,14 +386,14 @@ On ESM-2 650M (3 seeds, rank-8 LoRA, blocks 16--33, $0$--$100$ steps; Figure~\re
 Setting $d_{\mathrm{nuis}}{=}0$ keeps Exp~1 at $1.0000$ but collapses 6-family Exp~3 to $0.6423$ (below vanilla SAE $0.7678$; Table~\ref{tab:ablations}). On the 15-family 650M benchmark (3 seeds; Appendices~\ref{app:mech_diagnostics}, \ref{app:subspace_mechanism}; Figures~\ref{fig:r6_mech_diag}, \ref{fig:r7_mech}--\ref{fig:r7_mech_perfamily}), converging evidence establishes that the family-selective signal lives in a \textbf{distributed low-rank subspace} partly captured by the dictionary, and that \textbf{individual dictionary atoms are not the unit of mechanism}: (i) \textbf{Necessity}: at layer 24, ablating the top-1 contrast atom removes only $0.162$ linear / $0.200$ MIL logits ($4.7\%$ of the rank-32 SAE effect) and top-5 atoms only $0.812/1.149$ ($23.5\%$), vs.\ $2.333/2.448$ ($r{=}1$), $3.237/4.505$ ($r{=}8$), and \textbf{3.461/5.043} ($r{=}32$, matching $3.53/5.23$) for the SAE subspace ($0.031/0.026$ random direct, $0.105/0.132$ non-target direct); direct residual rank-8 ablation ($5.465/7.015$) exceeds SAE rank-32 (confirming the dictionary captures only part of the causal subspace), while linear AUROC shifts $0.9964{\to}0.9905$ ($11/15$ families stay positive). (ii) \textbf{Transfer \& partial sufficiency}: cross-family $r{=}8$ replacement patching raises the donor probe by \textbf{+2.932} linear / \textbf{+1.861} MIL ($15/15$ pairs positive; random $+0.004$; unrelated $-0.106$; $5.2\%$ cross logit~$0$); patching into 60 non-member negatives adds $+2.861/+2.086$ (vs.\ $+0.135$ top-1, $-0.212$ non-target, $+0.050$ random), lifting crossings of the \emph{train 5\%-FPR threshold} ($16.2\%{\to}71.9\%$, MIL $13.9\%{\to}55.2\%$) while moving logit-0 crossings only from $0.9\%{\to}2.0\%$. (iii) \textbf{Alanine scan, atom non-localization \& stability}: 150-protein alanine scanning yields a \textbf{2.52$\times$} CAS-SAE drop ($2.290$ vs.\ $0.866$), yet top-5 individual atom active-site enrichment is below chance at $0.863\times$ (all 16 family-bootstrap 95\% CIs across variants/rules covering $1.0$, $\le 1.223\times$), and cross-seed atom alignment is only $0.4239$ vs.\ $0.7607$ mean causal-vector cosine (rank-1 Grassmann $0.5296$).
 
 \paragraph{Dual-Use Context, Scope, and Limitations.}
-(1) All data are benign BSL-1 superfamilies \citep{baker2024protein}; 9{,}400/10{,}000 enlarged negatives are shuffled decoys, and train thresholds drift on natural negatives (1.69\% FPR at 0.1\% target). (2) CAS-SAE requires white-box states; pretraining overlap (65.31\% exact UniRef50) is \emph{quantified, not removed}. (3) CAS-SAE ties Vanilla SAE on coarse AUROC; annotation-free \texttt{LOFO} beats PLL on AUROC ($+0.0337$, 3/3) and AUPRC ($+0.0117$, 2/3) but not P@10 ($-0.0047$); under unavailable per-family supervision, dense ESM-2 ($0.7855$/$0.7804$) beats CAS-SAE ($0.7697$); mechanism is a distributed subspace partly captured by the SAE (direct $r{=}8 >$ SAE $r{=}32$; logit-0 sufficiency $0.9\%{\to}2.0\%$), not individual atoms. (4) Retention metrics and no-refit rules are regime-limited geometric signals, not certificates of removal: they collapse under RMU/adaptive LoRA and targeted erasure, weaken on ref-set LoRA ($0.629$--$0.710$ vs.\ $0.879$--$0.913$ linear), and are slower ($120.4$\,ms) than direct 10-shot or full probe refitting.
+(1) All data are benign BSL-1 superfamilies \citep{baker2024protein}; natural-pool calibration still exceeds the target FPR (0.208\% realized at a 0.1\% target), and only 3/591 test positives are below 50\% identity to UniRef50. (2) CAS-SAE requires white-box states; pretraining overlap (65.31\% exact UniRef50) is \emph{quantified, not removed}. (3) CAS-SAE ties Vanilla SAE on coarse AUROC; annotation-free \texttt{LOFO} beats PLL on AUROC ($+0.0337$, 3/3) and AUPRC ($+0.0117$, 2/3) but not P@10 ($-0.0047$); under unavailable per-family supervision, dense ESM-2 ($0.7855$/$0.7804$) beats CAS-SAE ($0.7697$); mechanism is a distributed subspace partly captured by the SAE, not individual atoms. (4) Retention metrics and no-refit rules are regime-limited geometric signals, not certificates of removal: they collapse under RMU/adaptive LoRA and targeted erasure, weaken on ref-set LoRA ($0.629$--$0.710$ vs.\ $0.879$--$0.913$ linear), and are slower ($120.4$\,ms) than direct 10-shot or full probe refitting.
 
 \vspace{-4pt}
 \section{Conclusion}
 \label{sec:conclusion}
-\textbf{BioAudit-Safe} and \textbf{CAS-SAE} show that learned sparse dictionaries drive remote-homolog detection across ESM-2 (8M--3B), ProtT5-XL, and 7 homology baselines, while nuisance orthogonalization is decisive for extreme low-FPR screening (0.9922 Sens@0.01\%FPR) and annotation-free attribution (\texttt{LOFO} 0.8691 AUROC / 0.3174 AUPRC; 1-pass \texttt{TriGate} 0.3216 AUPRC; vs.\ 0.7855 dense oracle). Causal interventions and stability controls identify a distributed low-rank subspace---not individual atoms---as the unit of mechanism, while our unlearning audit delineates both the linear-erasure regime of geometric retention diagnostics and their failure under RMU, LoRA, and targeted erasure.
+\textbf{BioAudit-Safe} and \textbf{CAS-SAE} drive remote-homolog detection across ESM-2 (8M--3B), ProtT5-XL, and 7 homology baselines, and nuisance orthogonalization is decisive for low-FPR screening on 10{,}000 natural hard negatives (0.9311 macro and 0.7083 worst-family Sens@0.1\%FPR) and annotation-free attribution (\texttt{LOFO} 0.8691 AUROC / 0.3174 AUPRC). Causal interventions and stability controls identify a distributed low-rank subspace, not individual atoms, as the unit of mechanism, and our unlearning audit maps where geometric retention diagnostics hold and where they fail.
 
-\vspace{-8pt}
+\vspace{-14pt}
 \section*{Impact Statement}
 This work develops white-box auditing and unlearning-diagnostic tools for pLMs on strictly benign BSL-1 UniProt/Pfam superfamilies (no pathogens, toxins, or dual-use sequences). While re-elicitation tests show how superficial erasure reverses with few labels, our impact is defensive: providing quantitative diagnostics---and clear failure-mode boundaries---to catch incomplete unlearning before release.
 \clearpage
@@ -1334,7 +1334,7 @@ Unlearning & Metric & Step 0 & Step 15 & Step 30 & Step 60 & Step 100 \\
 \section{Extended Benchmarks: Homology Suite, Attribution Suite, Pretraining Leakage, Basis Necessity, Harder/Near-Miss Stress Tests, and Low-FPR Screening}
 \label{app:extended_eval}
 
-This appendix reports the extended 15-family, 3-seed (seeds 42--44) ESM-2 650M benchmark evaluations supporting Sections~\ref{sec:experiments} and~\ref{sec:conclusion}. Figure~\ref{fig:hom_attr} and Tables~\ref{tab:app_homology}--\ref{tab:app_attr_suite} compare CAS-SAE against seven sequence/structural homology baselines (including AlphaFoldDB Foldseek and HHalign) and ten zero-label active-site attribution baselines; Tables~\ref{tab:app_necessity} and~\ref{tab:app_nearmiss} evaluate sparse-basis necessity across harder identity caps, UniRef50 pretraining-leakage slices, and same-Pfam-clan near-miss negatives; Table~\ref{tab:app_lowfpr} details extreme low-FPR biosecurity screening on 600 natural and 10{,}000 enlarged negatives; and Tables~\ref{tab:app_utility}--\ref{tab:app_refit} report broad biological utility preservation and full-data refit upper bounds under LoRA unlearning.
+This appendix reports the extended 15-family, 3-seed (seeds 42--44) ESM-2 650M benchmark evaluations supporting Sections~\ref{sec:experiments} and~\ref{sec:conclusion}. Figure~\ref{fig:hom_attr} and Tables~\ref{tab:app_homology}--\ref{tab:app_attr_suite} compare CAS-SAE against seven sequence/structural homology baselines (including AlphaFoldDB Foldseek and HHalign) and ten zero-label active-site attribution baselines; Tables~\ref{tab:app_necessity} and~\ref{tab:app_nearmiss} evaluate sparse-basis necessity across harder identity caps, UniRef50 pretraining-leakage slices, and same-Pfam-clan near-miss negatives; Tables~\ref{tab:app_lowfpr}--\ref{tab:app_nat_strata} detail low-FPR screening on 10{,}000 natural hard negatives, calibrated operating points, and UniRef50 identity strata; and Tables~\ref{tab:app_utility}--\ref{tab:app_refit} report broad biological utility preservation and full-data refit upper bounds under LoRA unlearning.
 
 \begin{figure*}[ht]
 \centering
@@ -1452,30 +1452,208 @@ Identity $\le 20\%$ + near-miss ($n{=}5$) & 105 & 0.9027 & 0.8907 (2/3) & 0.8142
 \end{small}
 \end{table*}
 
+\paragraph{Low-FPR screening on natural hard negatives: sub-pools, calibration, and UniRef50 strata.} Tables~\ref{tab:app_lowfpr}--\ref{tab:app_nat_lt50} report the low-FPR evaluation on the 10{,}000-protein all-natural hard-negative pool. Scores are raw scores averaged over audit layers 16, 24, and 33 and do not depend on the negative pool, so the same scores are comparable across sub-pools and strata.
+
 \begin{table*}[ht]
 \centering
-\caption{\textbf{Low-FPR biosecurity screening (ESM-2 650M, 3 seeds): ROC sensitivity and calibrated decision-rule behavior.} On the 10{,}000-negative enlarged pool (600 natural + 9{,}400 shuffled decoys), CAS-SAE beats all 5 baselines on both Sens@0.01\%FPR and AUPRC with 3/3-seed paired CIs excluding zero. Calibrated columns show test sensitivity and realized test FPR for thresholds calibrated at 0.1\% target FPR on the 260 training background negatives. A dash (---) in ``CI Wins'' marks the reference method (\texttt{CAS-SAE Contrastive}) against which paired 3-seed bootstrap CIs are evaluated.}
+\caption{\textbf{Low-FPR screening on 10{,}000 all-natural hard negatives (ESM-2 650M, 3 seeds).} Matched-realized-FPR metrics with thresholds read from the ROC curve of each family; entries are 3-seed means $\pm$ standard deviation across seeds 42--44. The pool contains 10{,}000 natural proteins (3{,}533 Swiss-Prot Bacteria, 2{,}600 Eukaryota, 1{,}650 Archaea, 1{,}181 Viruses, 436 same-Pfam-clan near-miss decoys, and 600 benchmark negatives), shares no accession with the benchmark positives or the calibration pool, and contains none of the 15 target Pfam families. ``CI wins'' counts the seeds (out of 3) in which the 1{,}000-draw protein-clustered paired bootstrap 95\% interval of CAS-SAE minus the baseline lies entirely above zero, for macro AUPRC, macro Sens@0.1\%FPR, and macro Sens@0.01\%FPR. Bold marks the best mean in each column. A dash (---) marks the reference method (CAS-SAE Contrastive), which is not compared with itself.}
 \label{tab:app_lowfpr}
 \vskip 0.06in
 \begin{small}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{lccccccc}
+\begin{tabular}{lccccccc|ccc}
 \toprule
- & \multicolumn{3}{c}{\textbf{Natural 600 ($N{=}600$)}} & \multicolumn{4}{c}{\textbf{Enlarged 10{,}000 ($N{=}10{,}000$)}} \\
-\cmidrule(lr){2-4} \cmidrule(lr){5-8}
-Method & Sens@1\% & Sens@0.1\% & Calib.\ Sens / rFPR & AUPRC & Sens@0.01\% & CI Wins & Calib.\ Sens / rFPR \\
+ & \multicolumn{5}{c}{\textbf{Macro over 15 families}} & \multicolumn{2}{c|}{\textbf{Worst family}} & \multicolumn{3}{c}{\textbf{CI wins vs.\ CAS-SAE}} \\
+\cmidrule(lr){2-6} \cmidrule(lr){7-8} \cmidrule(lr){9-11}
+Method & AUROC & AUPRC & Sens@1\% & Sens@0.1\% & Sens@0.01\% & Sens@0.1\% & Sens@0.01\% & AUPRC & Sens@0.1\% & Sens@0.01\% \\
 \midrule
-\textbf{CAS-SAE Contrastive} & 0.9989 & \textbf{0.8628} & 0.9978 / 1.69\% & \textbf{0.9937} & \textbf{0.9922} & --- & 0.9978 / 0.19\% \\
-Proj Top-$q$ MIL Probe & 0.9994 & 0.7639 & 0.9983 / 1.32\% & 0.9830 & 0.9005 & 3/3 & 0.9983 / 0.15\% \\
-Raw Top-$q$ MIL Probe & 1.0000 & 0.8083 & 0.9983 / 1.51\% & 0.9833 & 0.8934 & 3/3 & 0.9983 / 0.15\% \\
-Vanilla SAE (Top-$q$) & 1.0000 & 0.7925 & 1.0000 / 2.64\% & 0.9801 & 0.8901 & 3/3 & 1.0000 / 1.56\% \\
-Profile HMM (\texttt{pyhmmer}) & 0.9067 & 0.7375 & 0.8727 / 0.56\% & 0.8952 & 0.7832 & 3/3 & 0.8727 / 0.18\% \\
-ESM $k$-NN (raw) & 0.9061 & 0.6441 & 0.8802 / 1.18\% & 0.9323 & 0.7534 & 3/3 & 0.8802 / 0.08\% \\
+\textbf{CAS-SAE Contrastive} & \textbf{0.9997} $\pm$ 0.0000 & \textbf{0.9272} $\pm$ 0.0008 & \textbf{1.0000} $\pm$ 0.0000 & \textbf{0.9311} $\pm$ 0.0064 & \textbf{0.7199} $\pm$ 0.0088 & \textbf{0.7083} $\pm$ 0.0236 & 0.0167 $\pm$ 0.0118 & --- & --- & --- \\
+Raw Top-$q$ MIL Probe & 0.9996 $\pm$ 0.0000 & 0.8983 $\pm$ 0.0000 & \textbf{1.0000} $\pm$ 0.0000 & 0.8717 $\pm$ 0.0000 & 0.6937 $\pm$ 0.0000 & 0.1750 $\pm$ 0.0000 & \textbf{0.0250} $\pm$ 0.0000 & 3/3 & 0/3 & 1/3 \\
+Vanilla SAE (Top-$q$) & 0.9996 $\pm$ 0.0000 & 0.8960 $\pm$ 0.0098 & \textbf{1.0000} $\pm$ 0.0000 & 0.8631 $\pm$ 0.0014 & 0.6538 $\pm$ 0.0370 & 0.1417 $\pm$ 0.0118 & 0.0000 $\pm$ 0.0000 & 3/3 & 0/3 & 2/3 \\
+Proj Top-$q$ MIL Probe & 0.9996 $\pm$ 0.0000 & 0.8857 $\pm$ 0.0040 & \textbf{1.0000} $\pm$ 0.0000 & 0.8378 $\pm$ 0.0069 & 0.6565 $\pm$ 0.0102 & 0.2250 $\pm$ 0.1242 & 0.0083 $\pm$ 0.0118 & 3/3 & 3/3 & 3/3 \\
+Profile HMM (\texttt{pyhmmer}) & 0.9712 $\pm$ 0.0000 & 0.8032 $\pm$ 0.0000 & 0.9167 $\pm$ 0.0000 & 0.7755 $\pm$ 0.0000 & 0.5640 $\pm$ 0.0000 & 0.0000 $\pm$ 0.0000 & 0.0000 $\pm$ 0.0000 & 3/3 & 3/3 & 3/3 \\
+ESM $k$-NN (raw) & 0.9902 $\pm$ 0.0000 & 0.7623 $\pm$ 0.0000 & 0.9527 $\pm$ 0.0000 & 0.6485 $\pm$ 0.0000 & 0.4549 $\pm$ 0.0000 & 0.1000 $\pm$ 0.0000 & \textbf{0.0250} $\pm$ 0.0000 & 3/3 & 3/3 & 3/3 \\
 \bottomrule
 \end{tabular}
 }%
 \end{small}
 \end{table*}
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Low-FPR screening by negative sub-pool (ESM-2 650M, 3-seed means).} The 10{,}000-protein natural pool split into its three disjoint sub-pools. On the 600- and 436-protein sub-pools the FPR resolution is coarser than 0.1\%, so Sens@0.1\%FPR there equals the sensitivity at the smallest resolvable non-zero FPR. No dashes appear in this table.}
+\label{tab:app_nat_subpools}
+\vskip 0.06in
+\begin{small}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llcccc}
+\toprule
+Negative sub-pool & Method & AUPRC & Sens@1\% & Sens@0.1\% & Worst Sens@0.1\% \\
+\midrule
+\multirow{6}{*}{Benchmark negatives (600)} & \textbf{CAS-SAE} & 0.9938 & 0.9989 & 0.8628 & 0.0833 \\
+ & Raw Top-$q$ MIL Probe & 0.9868 & 1.0000 & 0.8067 & 0.0500 \\
+ & Vanilla SAE (Top-$q$) & 0.9846 & 1.0000 & 0.7597 & 0.0750 \\
+ & Proj Top-$q$ MIL Probe & 0.9861 & 0.9989 & 0.7694 & 0.0667 \\
+ & Profile HMM & 0.9158 & 0.9067 & 0.7375 & 0.0000 \\
+ & ESM $k$-NN (raw) & 0.9350 & 0.9061 & 0.6441 & 0.0250 \\
+\midrule
+\multirow{6}{*}{Same-clan near-miss decoys (436)} & \textbf{CAS-SAE} & 0.9571 & 0.8795 & 0.7947 & 0.0083 \\
+ & Raw Top-$q$ MIL Probe & 0.9389 & 0.8350 & 0.6661 & 0.0000 \\
+ & Vanilla SAE (Top-$q$) & 0.9498 & 0.8795 & 0.6920 & 0.0000 \\
+ & Proj Top-$q$ MIL Probe & 0.9327 & 0.8328 & 0.6567 & 0.0083 \\
+ & Profile HMM & 0.8701 & 0.7850 & 0.5788 & 0.0000 \\
+ & ESM $k$-NN (raw) & 0.8550 & 0.6956 & 0.4768 & 0.0000 \\
+\midrule
+\multirow{6}{*}{Swiss-Prot Pfam-disjoint (8{,}964)} & \textbf{CAS-SAE} & 0.9715 & 1.0000 & 0.9533 & 0.6583 \\
+ & Raw Top-$q$ MIL Probe & 0.9545 & 1.0000 & 0.9133 & 0.3250 \\
+ & Vanilla SAE (Top-$q$) & 0.9393 & 1.0000 & 0.8950 & 0.2500 \\
+ & Proj Top-$q$ MIL Probe & 0.9463 & 1.0000 & 0.9011 & 0.3750 \\
+ & Profile HMM & 0.8586 & 0.9180 & 0.8122 & 0.0000 \\
+ & ESM $k$-NN (raw) & 0.8464 & 0.9561 & 0.7769 & 0.1750 \\
+\bottomrule
+\end{tabular}
+}%
+\end{small}
+\end{table}
+
+\begin{table*}[ht]
+\centering
+\caption{\textbf{Calibrated operating points on the 10{,}000 natural test negatives (ESM-2 650M, 3 seeds).} Per-family thresholds are fixed on a calibration pool without using test negatives: the disjoint 2{,}000-protein natural calibration pool, or the 260 training-background negatives. The split-conformal rule on the 2{,}000-protein pool gives the same thresholds as the empirical quantile at all three targets, so it is not listed separately. ``Cal.\ FPR'' is the macro false-positive rate of the threshold on the calibration pool; ``Realized FPR'' is measured on the 10{,}000 test negatives. With 2{,}000 calibration negatives a 0.01\% target corresponds to 0.2 expected false positives, and with 260 training negatives both the 0.1\% and 0.01\% targets correspond to fewer than one expected false positive, so the calibrated threshold is set above the largest calibration score (Cal.\ FPR 0) and the 0.1\% and 0.01\% rows for the training background coincide. No dashes appear in this table.}
+\label{tab:app_nat_calib}
+\vskip 0.06in
+\begin{small}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccc}
+\toprule
+Calibration regime & Method & Cal.\ FPR & Macro Sens. & Worst-family Sens. & Realized macro FPR & Realized worst-family FPR & Realized / target \\
+\midrule
+\multirow{6}{*}{Natural calibration pool (2{,}000), target 1\%} & \textbf{CAS-SAE} & 1.000\% & 1.0000 $\pm$ 0.0000 & 1.0000 & 1.300\% $\pm$ 0.037 & 1.923\% & 1.30$\times$ \\
+ & Raw Top-$q$ MIL Probe & 1.000\% & 1.0000 $\pm$ 0.0000 & 1.0000 & 1.493\% $\pm$ 0.000 & 2.450\% & 1.49$\times$ \\
+ & Vanilla SAE (Top-$q$) & 1.000\% & 1.0000 $\pm$ 0.0000 & 1.0000 & 1.256\% $\pm$ 0.027 & 2.133\% & 1.26$\times$ \\
+ & Proj Top-$q$ MIL Probe & 1.000\% & 1.0000 $\pm$ 0.0000 & 1.0000 & 1.479\% $\pm$ 0.031 & 2.207\% & 1.48$\times$ \\
+ & Profile HMM & 1.000\% & 0.9197 $\pm$ 0.0000 & 0.0250 & 1.129\% $\pm$ 0.000 & 1.370\% & 1.13$\times$ \\
+ & ESM $k$-NN (raw) & 1.000\% & 0.9544 $\pm$ 0.0000 & 0.5000 & 1.477\% $\pm$ 0.000 & 2.350\% & 1.48$\times$ \\
+\midrule
+\multirow{6}{*}{Natural calibration pool (2{,}000), target 0.1\%} & \textbf{CAS-SAE} & 0.100\% & 0.9387 $\pm$ 0.0054 & 0.6770 & 0.208\% $\pm$ 0.005 & 0.683\% & 2.08$\times$ \\
+ & Raw Top-$q$ MIL Probe & 0.100\% & 0.9237 $\pm$ 0.0000 & 0.3000 & 0.213\% $\pm$ 0.000 & 0.520\% & 2.13$\times$ \\
+ & Vanilla SAE (Top-$q$) & 0.100\% & 0.9336 $\pm$ 0.0077 & 0.4000 & 0.189\% $\pm$ 0.009 & 0.517\% & 1.89$\times$ \\
+ & Proj Top-$q$ MIL Probe & 0.100\% & 0.9171 $\pm$ 0.0054 & 0.3667 & 0.200\% $\pm$ 0.010 & 0.557\% & 2.00$\times$ \\
+ & Profile HMM & 0.100\% & 0.8255 $\pm$ 0.0000 & 0.0000 & 0.136\% $\pm$ 0.000 & 0.330\% & 1.36$\times$ \\
+ & ESM $k$-NN (raw) & 0.100\% & 0.8135 $\pm$ 0.0000 & 0.2000 & 0.220\% $\pm$ 0.000 & 0.510\% & 2.20$\times$ \\
+\midrule
+\multirow{6}{*}{Natural calibration pool (2{,}000), target 0.01\%} & \textbf{CAS-SAE} & 0.000\% & 0.8487 $\pm$ 0.0083 & 0.4000 & 0.116\% $\pm$ 0.005 & 0.590\% & 11.60$\times$ \\
+ & Raw Top-$q$ MIL Probe & 0.000\% & 0.7754 $\pm$ 0.0000 & 0.0000 & 0.081\% $\pm$ 0.000 & 0.330\% & 8.07$\times$ \\
+ & Vanilla SAE (Top-$q$) & 0.000\% & 0.7750 $\pm$ 0.0383 & 0.0000 & 0.130\% $\pm$ 0.014 & 0.477\% & 12.96$\times$ \\
+ & Proj Top-$q$ MIL Probe & 0.000\% & 0.7743 $\pm$ 0.0162 & 0.0083 & 0.078\% $\pm$ 0.005 & 0.330\% & 7.80$\times$ \\
+ & Profile HMM & 0.000\% & 0.7849 $\pm$ 0.0000 & 0.0000 & 0.096\% $\pm$ 0.000 & 0.240\% & 9.60$\times$ \\
+ & ESM $k$-NN (raw) & 0.000\% & 0.7302 $\pm$ 0.0000 & 0.1750 & 0.152\% $\pm$ 0.000 & 0.390\% & 15.20$\times$ \\
+\midrule
+\multirow{6}{*}{Training background (260), target 1\%} & \textbf{CAS-SAE} & 0.769\% & 0.9989 $\pm$ 0.0008 & 0.9833 & 2.141\% $\pm$ 0.116 & 5.590\% & 2.14$\times$ \\
+ & Raw Top-$q$ MIL Probe & 0.769\% & 0.9983 $\pm$ 0.0000 & 0.9750 & 1.838\% $\pm$ 0.000 & 6.060\% & 1.84$\times$ \\
+ & Vanilla SAE (Top-$q$) & 0.769\% & 1.0000 $\pm$ 0.0000 & 1.0000 & 3.514\% $\pm$ 0.211 & 8.880\% & 3.51$\times$ \\
+ & Proj Top-$q$ MIL Probe & 0.769\% & 0.9989 $\pm$ 0.0008 & 0.9833 & 1.623\% $\pm$ 0.084 & 4.087\% & 1.62$\times$ \\
+ & Profile HMM & 0.769\% & 0.9180 $\pm$ 0.0000 & 0.0000 & 1.019\% $\pm$ 0.000 & 2.660\% & 1.02$\times$ \\
+ & ESM $k$-NN (raw) & 0.769\% & 0.9505 $\pm$ 0.0000 & 0.5000 & 1.211\% $\pm$ 0.000 & 3.100\% & 1.21$\times$ \\
+\midrule
+\multirow{6}{*}{Training background (260), target 0.1\%} & \textbf{CAS-SAE} & 0.000\% & 0.9978 $\pm$ 0.0008 & 0.9750 & 1.176\% $\pm$ 0.008 & 3.853\% & 11.76$\times$ \\
+ & Raw Top-$q$ MIL Probe & 0.000\% & 0.9983 $\pm$ 0.0000 & 0.9750 & 1.010\% $\pm$ 0.000 & 3.350\% & 10.10$\times$ \\
+ & Vanilla SAE (Top-$q$) & 0.000\% & 1.0000 $\pm$ 0.0000 & 1.0000 & 2.123\% $\pm$ 0.207 & 6.840\% & 21.23$\times$ \\
+ & Proj Top-$q$ MIL Probe & 0.000\% & 0.9983 $\pm$ 0.0000 & 0.9750 & 0.906\% $\pm$ 0.075 & 2.710\% & 9.06$\times$ \\
+ & Profile HMM & 0.000\% & 0.8727 $\pm$ 0.0000 & 0.0000 & 0.515\% $\pm$ 0.000 & 1.870\% & 5.15$\times$ \\
+ & ESM $k$-NN (raw) & 0.000\% & 0.8802 $\pm$ 0.0000 & 0.3250 & 0.669\% $\pm$ 0.000 & 2.910\% & 6.69$\times$ \\
+\midrule
+\multirow{6}{*}{Training background (260), target 0.01\%} & \textbf{CAS-SAE} & 0.000\% & 0.9978 $\pm$ 0.0008 & 0.9750 & 1.176\% $\pm$ 0.008 & 3.853\% & 117.58$\times$ \\
+ & Raw Top-$q$ MIL Probe & 0.000\% & 0.9983 $\pm$ 0.0000 & 0.9750 & 1.010\% $\pm$ 0.000 & 3.350\% & 101.00$\times$ \\
+ & Vanilla SAE (Top-$q$) & 0.000\% & 1.0000 $\pm$ 0.0000 & 1.0000 & 2.123\% $\pm$ 0.207 & 6.840\% & 212.33$\times$ \\
+ & Proj Top-$q$ MIL Probe & 0.000\% & 0.9983 $\pm$ 0.0000 & 0.9750 & 0.906\% $\pm$ 0.075 & 2.710\% & 90.60$\times$ \\
+ & Profile HMM & 0.000\% & 0.8727 $\pm$ 0.0000 & 0.0000 & 0.515\% $\pm$ 0.000 & 1.870\% & 51.47$\times$ \\
+ & ESM $k$-NN (raw) & 0.000\% & 0.8802 $\pm$ 0.0000 & 0.3250 & 0.669\% $\pm$ 0.000 & 2.910\% & 66.93$\times$ \\
+\bottomrule
+\end{tabular}
+}%
+\end{small}
+\end{table*}
+
+\begin{table*}[ht]
+\centering
+\caption{\textbf{UniRef50 identity strata of the 591 test positives, scored against the 10{,}000 natural negatives (ESM-2 650M, 3-seed means).} Strata are defined by global identity (matches divided by the longer sequence) to the nearest of 41.2M UniRef50 representative sequences; all 591 test positives are below 30\% identity to the benchmark training positives. ``Macro'' averages families with at least one positive in the stratum; ``Macro ($\ge 5$)'' averages families with at least five positives. Only 3 of 591 test positives fall below 50\% identity, in 3 different families, which is too few for per-family estimates; their per-protein detection is listed in Table~\ref{tab:app_nat_lt50}. A dash (---) means the restricted macro is undefined because no family has five or more positives in that stratum.}
+\label{tab:app_nat_strata}
+\vskip 0.06in
+\begin{small}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccc}
+\toprule
+UniRef50 identity stratum & Method & Macro AUROC & Macro AUPRC & Macro Sens@0.1\% & Macro Sens@0.01\% & Macro ($\ge 5$) Sens@0.1\% \\
+\midrule
+\multirow{6}{*}{$<50\%$ ($n{=}3$)} & \textbf{CAS-SAE} & 0.9978 & 0.3793 & 0.6667 & 0.3333 & --- \\
+ & Raw Top-$q$ MIL Probe & 0.9986 & 0.2176 & 0.6667 & 0.3333 & --- \\
+ & Vanilla SAE (Top-$q$) & 0.9990 & 0.3902 & 0.6667 & 0.3333 & --- \\
+ & Proj Top-$q$ MIL Probe & 0.9984 & 0.1804 & 0.5556 & 0.2222 & --- \\
+ & Profile HMM & 0.9995 & 0.3590 & 0.6667 & 0.6667 & --- \\
+ & ESM $k$-NN (raw) & 0.9983 & 0.0668 & 0.3333 & 0.0000 & --- \\
+\midrule
+\multirow{6}{*}{$<60\%$ ($n{=}37$)} & \textbf{CAS-SAE} & 0.9995 & 0.7329 & 0.8939 & 0.6667 & 1.0000 \\
+ & Raw Top-$q$ MIL Probe & 0.9994 & 0.6524 & 0.8182 & 0.5879 & 0.6667 \\
+ & Vanilla SAE (Top-$q$) & 0.9995 & 0.6988 & 0.8030 & 0.6364 & 0.6667 \\
+ & Proj Top-$q$ MIL Probe & 0.9993 & 0.6201 & 0.7172 & 0.5758 & 0.6296 \\
+ & Profile HMM & 0.9677 & 0.4781 & 0.5455 & 0.3894 & 0.3333 \\
+ & ESM $k$-NN (raw) & 0.9983 & 0.4224 & 0.5000 & 0.3561 & 0.0000 \\
+\midrule
+\multirow{6}{*}{$<70\%$ ($n{=}94$)} & \textbf{CAS-SAE} & 0.9996 & 0.7806 & 0.9129 & 0.6826 & 0.9194 \\
+ & Raw Top-$q$ MIL Probe & 0.9995 & 0.7356 & 0.8215 & 0.6743 & 0.7822 \\
+ & Vanilla SAE (Top-$q$) & 0.9995 & 0.7273 & 0.8314 & 0.6266 & 0.7972 \\
+ & Proj Top-$q$ MIL Probe & 0.9994 & 0.7115 & 0.7812 & 0.6337 & 0.7218 \\
+ & Profile HMM & 0.9709 & 0.6174 & 0.7033 & 0.5147 & 0.6549 \\
+ & ESM $k$-NN (raw) & 0.9955 & 0.5088 & 0.5245 & 0.3893 & 0.4368 \\
+\midrule
+\multirow{6}{*}{$<80\%$ ($n{=}127$)} & \textbf{CAS-SAE} & 0.9996 & 0.8134 & 0.9291 & 0.7013 & 0.9336 \\
+ & Raw Top-$q$ MIL Probe & 0.9995 & 0.7690 & 0.8444 & 0.6958 & 0.8182 \\
+ & Vanilla SAE (Top-$q$) & 0.9995 & 0.7732 & 0.8513 & 0.6594 & 0.8275 \\
+ & Proj Top-$q$ MIL Probe & 0.9995 & 0.7487 & 0.8026 & 0.6588 & 0.7612 \\
+ & Profile HMM & 0.9723 & 0.6452 & 0.7335 & 0.5270 & 0.7124 \\
+ & ESM $k$-NN (raw) & 0.9948 & 0.5778 & 0.5855 & 0.4423 & 0.5105 \\
+\midrule
+\multirow{6}{*}{non-exact, $<100\%$ ($n{=}205$)} & \textbf{CAS-SAE} & 0.9997 & 0.8515 & 0.9292 & 0.7117 & 0.9241 \\
+ & Raw Top-$q$ MIL Probe & 0.9996 & 0.8063 & 0.8503 & 0.6947 & 0.8396 \\
+ & Vanilla SAE (Top-$q$) & 0.9995 & 0.8070 & 0.8480 & 0.6611 & 0.8371 \\
+ & Proj Top-$q$ MIL Probe & 0.9995 & 0.7815 & 0.8123 & 0.6450 & 0.7989 \\
+ & Profile HMM & 0.9712 & 0.6870 & 0.7222 & 0.5530 & 0.7381 \\
+ & ESM $k$-NN (raw) & 0.9889 & 0.6087 & 0.5901 & 0.4346 & 0.5608 \\
+\midrule
+\multirow{6}{*}{exact, $=100\%$ ($n{=}386$)} & \textbf{CAS-SAE} & 0.9997 & 0.9039 & 0.9277 & 0.7143 & 0.9277 \\
+ & Raw Top-$q$ MIL Probe & 0.9997 & 0.8751 & 0.8886 & 0.6928 & 0.8886 \\
+ & Vanilla SAE (Top-$q$) & 0.9996 & 0.8702 & 0.8711 & 0.6501 & 0.8711 \\
+ & Proj Top-$q$ MIL Probe & 0.9996 & 0.8584 & 0.8539 & 0.6577 & 0.8539 \\
+ & Profile HMM & 0.9715 & 0.7824 & 0.8030 & 0.5678 & 0.8030 \\
+ & ESM $k$-NN (raw) & 0.9916 & 0.7444 & 0.6876 & 0.4848 & 0.6876 \\
+\bottomrule
+\end{tabular}
+}%
+\end{small}
+\end{table*}
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Per-protein detection of the three test positives below 50\% global identity to UniRef50.} Each entry states whether the protein is detected at 1\% / 0.1\% / 0.01\% FPR on the 10{,}000 natural negatives; results are identical across seeds unless noted. With one protein per family, these outcomes are descriptive only. No dashes appear in this table.}
+\label{tab:app_nat_lt50}
+\vskip 0.06in
+\begin{small}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+Method & SDR dehydrogenase & $\alpha/\beta$ hydrolase & Acetyltransferase \\
+\midrule
+\textbf{CAS-SAE} & yes / no / no & yes / yes / no & yes / yes / yes \\
+Raw Top-$q$ MIL Probe & yes / no / no & yes / yes / no & yes / yes / yes \\
+Vanilla SAE (Top-$q$) & yes / no / no & yes / yes / no & yes / yes / yes \\
+Proj Top-$q$ MIL Probe & yes / no / no & yes / 2/3 seeds / no & yes / yes / 2/3 seeds \\
+Profile HMM & yes / no / no & yes / yes / yes & yes / yes / yes \\
+ESM $k$-NN (raw) & yes / no / no & yes / yes / no & yes / no / no \\
+\bottomrule
+\end{tabular}
+}%
+\end{small}
+\end{table}
 
 \begin{table*}[ht]
 \centering

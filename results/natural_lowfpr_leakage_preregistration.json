@@ -1,0 +1,174 @@
+{
+  "title": "Pre-Registration: Deployable Low-FPR Screening on Natural Hard Negatives and UniRef50 Leakage-Controlled Strata",
+  "date_utc": "2026-12-31",
+  "model": "facebook/esm2_t33_650M_UR50D",
+  "audit_layers": [
+    16,
+    24,
+    33
+  ],
+  "max_len": 384,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "frozen_cas_sae_config": {
+    "d_nuis": 16,
+    "sae_mult": 4,
+    "sae_k": 24,
+    "sae_epochs": 20,
+    "top_q": 8,
+    "top_m": 32,
+    "lambda_orth": 0.5
+  },
+  "methods": [
+    "CAS_SAE_Contrastive",
+    "Proj_Topq_MIL_Probe",
+    "Raw_Topq_MIL_Probe",
+    "Vanilla_SAE_Topq",
+    "ESM_kNN_Raw",
+    "Profile_HMM_pyhmmer"
+  ],
+  "score_convention": "Pool-independent raw scores averaged across audit layers [16, 24, 33] (no test-pool z-scoring), ensuring deployability and invariance across negative sub-pools and positive strata.",
+  "experiment_1_natural_lowfpr": {
+    "headline_negative_pool": {
+      "name": "natural_10000",
+      "file": "data/bioaudit_natural_hard_negatives_10k.json",
+      "n": 10000,
+      "fpr_resolution": 0.0001,
+      "composition": {
+        "benchmark_cross_kingdom": 300,
+        "benchmark_hard_matched": 300,
+        "near_miss_clan_decoys_verified": 436,
+        "swissprot_pfam_disjoint_new": 8964
+      },
+      "verification": "Zero accession/sequence overlap with benchmark train/test positives or calibration pool; zero overlap with all 15 target Pfam IDs across 4,202 distinct Pfam families; 60-384 aa; standard 20 amino acids; zero shuffled decoys."
+    },
+    "sub_pools_reported": [
+      "natural_600_benchmark",
+      "near_miss_436_clan",
+      "swissprot_8964_diverse"
+    ],
+    "matched_fpr_metrics": [
+      "auroc",
+      "auprc",
+      "sens_at_fpr_0.01",
+      "sens_at_fpr_0.001",
+      "sens_at_fpr_0.0001"
+    ],
+    "aggregations": [
+      "macro_mean_15_families",
+      "worst_family_min_15_families"
+    ],
+    "calibration_regimes": [
+      {
+        "name": "train_bg_260_empirical",
+        "n_cal": 260,
+        "source": "bioaudit_uniprot_expanded_v2.json negatives.train",
+        "rule": "empirical quantile (lowest t with cal_fpr <= alpha; nextafter(max, +inf) if none)",
+        "target_fprs": [
+          0.01,
+          0.001
+        ]
+      },
+      {
+        "name": "natural_cal_2000_empirical",
+        "n_cal": 2000,
+        "source": "bioaudit_natural_hard_negatives_10k.json natural_calibration_2000 (disjoint Swiss-Prot Pfam-excluded)",
+        "rule": "empirical quantile (lowest t with cal_fpr <= alpha)",
+        "target_fprs": [
+          0.01,
+          0.001
+        ]
+      },
+      {
+        "name": "natural_cal_2000_split_conformal",
+        "n_cal": 2000,
+        "source": "bioaudit_natural_hard_negatives_10k.json natural_calibration_2000",
+        "rule": "finite-sample split conformal: k = ceil((n_cal + 1) * (1 - alpha)) order statistic of cal scores (guarantees E[FPR] <= alpha under exchangeability)",
+        "target_fprs": [
+          0.01,
+          0.001
+        ]
+      }
+    ],
+    "ppv_assumed_prevalences": [
+      0.001,
+      0.0001,
+      0.00001
+    ],
+    "ppv_formula": "PPV(pi) = (pi * sens) / (pi * sens + (1 - pi) * realized_fpr); pi is an explicit screening-prevalence assumption, not an empirical measurement.",
+    "bootstrap": {
+      "n_boot": 1000,
+      "scheme": "protein-clustered paired bootstrap (positives resampled within family, shared negative pool resampled once per draw across all families and methods), reporting 3-seed mean, std, and paired 95% CIs for CAS_SAE_Contrastive minus each baseline."
+    }
+  },
+  "experiment_2_leakage_controlled_strata": {
+    "source_file": "results/vista_round4_leakage_utility_safety_650M.json (part1_pretraining_leakage.per_test_positive)",
+    "within_benchmark_note": "All 591 test positives already have <30% global sequence identity (max 0.2996) and 0 accession overlap with benchmark training positives.",
+    "pretraining_leakage_definition": "MMseqs2 search of all 591 test positives against 41,243,524 UniRef50 representative sequences (global_id = nident / max(qlen, tlen)).",
+    "strata": [
+      {
+        "name": "uniref50_disjoint_lt50",
+        "rule": "global_id < 0.50",
+        "expected_n": 3,
+        "families_gt0": 3,
+        "families_ge5": 0,
+        "note": "Strictly UniRef50-disjoint; explicitly too small for stable per-family estimates; report exact counts and per-protein detection without padding."
+      },
+      {
+        "name": "pretraining_lt60",
+        "rule": "global_id < 0.60",
+        "expected_n": 37,
+        "families_gt0": 11,
+        "families_ge5": 3,
+        "note": "Explicitly labelled <60% global identity to UniRef50."
+      },
+      {
+        "name": "pretraining_lt70",
+        "rule": "global_id < 0.70",
+        "expected_n": 94,
+        "families_gt0": 15,
+        "families_ge5": 10,
+        "note": "Explicitly labelled <70% global identity to UniRef50."
+      },
+      {
+        "name": "pretraining_lt80",
+        "rule": "global_id < 0.80",
+        "expected_n": 127,
+        "families_gt0": 15,
+        "families_ge5": 11,
+        "note": "Explicitly labelled <80% global identity to UniRef50."
+      },
+      {
+        "name": "non_exact_uniref50",
+        "rule": "global_id < 1.00",
+        "expected_n": 205,
+        "families_gt0": 15,
+        "families_ge5": 14,
+        "note": "Not an exact UniRef50 representative sequence."
+      },
+      {
+        "name": "exact_uniref50_rep",
+        "rule": "global_id == 1.00",
+        "expected_n": 386,
+        "families_gt0": 15,
+        "families_ge5": 15,
+        "note": "Exact UniRef50 representative (contrast against non_exact_uniref50 to quantify memorization delta)."
+      }
+    ],
+    "metrics": [
+      "auroc",
+      "auprc",
+      "sens_at_fpr_0.01",
+      "sens_at_fpr_0.001",
+      "sens_at_fpr_0.0001"
+    ],
+    "negative_pools": [
+      "natural_10000",
+      "natural_600_benchmark"
+    ],
+    "decision_criteria": "Report macro over families with >=1 positive, restricted macro over families with >=5 positives, worst-family minimum, exact per-family positive counts, and 3-seed paired bootstrap 95% CIs."
+  }
+}

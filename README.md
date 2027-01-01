@@ -270,3 +270,20 @@ Analysis and figure scripts: `src/analyze_round7_mechanism_long.py`, `src/plot_r
 - **Cross-family patching (15 directed pairs, $r=8$):** Replacement raises the donor probe by **+2.932** linear / **+1.861** MIL ($15/15$ linear pairs positive; norm-matched random **+0.004 / -0.127**; unrelated **-0.106**), acting as a graded shift (**5.2%** cross logit 0).
 - **Partial sufficiency (60 non-member hard negatives):** Patching the $r=8$ subspace adds **+2.861** linear / **+2.086** MIL (AUROC vs. unpatched **0.841 / 0.784**; top-1 atom **+0.135**; non-target **-0.212**; random **+0.050**), lifting crossings of the **train 5%-FPR threshold** from **16.2% → 71.9%** (MIL **13.9% → 55.2%**) while barely crossing logit 0 (**0.9% → 2.0%**).
 - **Enrichment & cross-seed stability:** Individual top-5 contrast atoms remain at chance for active-site enrichment (**0.863×**; localization-aware rules $\le$ **1.223×**, all 16 family-bootstrap CIs covering 1.0) while detection AUROC stays saturated (**0.9992–0.9995**). Subspaces are more stable across seeds (mean causal-vector cosine **0.761**, rank-1 Grassmann **0.530**) than individual atoms (baseline decoder cosine **0.424**; anchored **0.593** is below its shared initialization **0.640**).
+
+---
+
+## Low-FPR Screening on Natural Hard Negatives and UniRef50 Identity Strata (ESM-2 650M, 15 Families, 3 Seeds)
+
+Merged results: `results/natural_lowfpr_leakage_merged_650M.json` (pre-registration: `results/natural_lowfpr_leakage_preregistration.json`). Per-seed summaries and per-protein score arrays: `results/natural_lowfpr_leakage_650M_seed{42,43,44}.json` and `results/natural_lowfpr_leakage_650M_seed{42,43,44}_scores.npz`. Natural negative pool: `data/bioaudit_natural_hard_negatives_10k.json`.
+
+The headline negative pool contains 10,000 all-natural proteins; decision thresholds are calibrated on a disjoint pool of 2,000 natural proteins. Confidence intervals use a 1,000-draw protein-clustered paired bootstrap. UniRef50 identity strata are taken from `results/vista_round4_leakage_utility_safety_650M.json`.
+
+```bash
+python src/merge_natural_lowfpr.py \
+    --npz_files results/natural_lowfpr_leakage_650M_seed42_scores.npz,results/natural_lowfpr_leakage_650M_seed43_scores.npz,results/natural_lowfpr_leakage_650M_seed44_scores.npz \
+    --n_boot 1000 --out results/natural_lowfpr_leakage_merged_650M_rerun.json
+python src/plot_natural_lowfpr_figure.py --out_dir paper/figures
+```
+
+The merge refuses to overwrite an existing output file. On the 10,000-protein natural pool, CAS-SAE reaches macro Sens@0.1%FPR **0.9311** and macro Sens@0.01%FPR **0.7199** (3-seed means), versus 0.8717 and 0.6937 for the strongest baseline, and worst-family Sens@0.1%FPR **0.7083** versus at most 0.2250. With thresholds calibrated on the disjoint natural pool at a 0.1% target FPR, CAS-SAE reaches macro sensitivity 0.9387 at a realized macro test FPR of 0.208%. Only 3 of the 591 test positives are below 50% global identity to a UniRef50 representative, so that stratum is reported per protein without per-family estimates.
