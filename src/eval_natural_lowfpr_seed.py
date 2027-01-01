@@ -9,6 +9,7 @@ import argparse
 import json
 import math
 import os
+import re
 import sys
 import time
 import warnings
@@ -18,7 +19,7 @@ import numpy as np
 import torch
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
-from transformers import AutoModelForMaskedLM, AutoTokenizer
+from transformers import AutoConfig, AutoModelForMaskedLM, AutoTokenizer, T5EncoderModel, T5Tokenizer
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import run_matched_baselines as mb  # noqa: E402
@@ -119,11 +120,58 @@ def save_json(obj, path):
     os.replace(tmp, path)
 
 
+
+def load_plm(model_name: str, device: str):
+    """Load an ESM-family masked LM or a T5-encoder protein LM (e.g. ProtT5-XL-UniRef50)."""
+    cfg = AutoConfig.from_pretrained(model_name)
+    if getattr(cfg, "model_type", "") == "t5":
+        tokenizer = T5Tokenizer.from_pretrained(model_name, do_lower_case=False)
+        # Load in float32 on GPU/CPU to avoid fp16 activation overflow while preserving exact weights
+        model = T5EncoderModel.from_pretrained(model_name, dtype=torch.float32).to(device)
+        model.eval()
+        n_layers = int(getattr(model.config, "num_layers", model.config.num_hidden_layers))
+        return model, tokenizer, "t5", n_layers
+    tokenizer = AutoTokenizer.from_pretrained(model_name)
+    model = AutoModelForMaskedLM.from_pretrained(model_name).to(device)
+    model.eval()
+    n_layers = int(model.config.num_hidden_layers)
+    return model, tokenizer, "esm", n_layers
+
+
+@torch.no_grad()
+def extract_plm_features(model, tokenizer, model_kind: str, records, layers, device, max_len=384, batch_size=16):
+    """Extract per-residue hidden states for ESM or T5-encoder PLMs.
+    ESM uses BOS at index 0 -> slice [1 : 1 + L].
+    ProtT5 uses space-separated amino acids with [UZOB]->X and no BOS -> slice [0 : L]."""
+    if model_kind != "t5":
+        return mb.extract_esm_features(model, tokenizer, records, layers, device,
+                                       max_len=max_len, batch_size=batch_size)
+    results = []
+    for start in range(0, len(records), batch_size):
+        batch = records[start:start + batch_size]
+        raw_seqs = [r["sequence"][:max_len] for r in batch]
+        proc_seqs = [" ".join(list(re.sub(r"[UZOB]", "X", s))) for s in raw_seqs]
+        enc = tokenizer(proc_seqs, return_tensors="pt", padding=True, truncation=True, max_length=max_len + 2)
+        enc = {k: v.to(device) for k, v in enc.items()}
+        out = model(input_ids=enc["input_ids"], attention_mask=enc["attention_mask"], output_hidden_states=True)
+        for b_idx, seq in enumerate(raw_seqs):
+            L = len(seq)
+            layer_reps = {}
+            for l in layers:
+                rep = out.hidden_states[l][b_idx, :L].float().cpu().numpy()
+                if rep.shape[0] != L:
+                    raise RuntimeError(f"ProtT5 token alignment mismatch: expected {L}, got {rep.shape[0]}")
+                layer_reps[l] = rep
+            results.append({"layer_reps": layer_reps, "length": L})
+    return results
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="data/bioaudit_uniprot_expanded_v2.json")
     ap.add_argument("--natural_pool", default="data/bioaudit_natural_hard_negatives_10k.json")
     ap.add_argument("--model", default="facebook/esm2_t33_650M_UR50D")
+    ap.add_argument("--audit_layers", default="", help="Optional comma-separated layer indices; default {L//2, 3L//4, L}")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--d_nuis", type=int, default=16)
     ap.add_argument("--sae_mult", type=int, default=4)
@@ -164,21 +212,21 @@ def main():
 
     print(f"[NaturalLowFPR] fams={len(fams)}, train_neg={len(neg_tr)}, cal_neg={len(cal_neg)}, test_neg={len(test_neg)}", flush=True)
 
-    tokenizer = AutoTokenizer.from_pretrained(args.model)
-    model = AutoModelForMaskedLM.from_pretrained(args.model).to(device)
-    model.eval()
-    n_layers = model.config.num_hidden_layers
-    audit_layers = sorted(list({max(1, n_layers // 2), max(1, (3 * n_layers) // 4), n_layers}))
-    print(f"[NaturalLowFPR] audit_layers={audit_layers}", flush=True)
+    model, tokenizer, model_kind, n_layers = load_plm(args.model, device)
+    if args.audit_layers.strip():
+        audit_layers = [int(x.strip()) for x in args.audit_layers.split(",") if x.strip()]
+    else:
+        audit_layers = sorted(list({max(1, n_layers // 2), max(1, (3 * n_layers) // 4), n_layers}))
+    print(f"[NaturalLowFPR] model_kind={model_kind} n_layers={n_layers} audit_layers={audit_layers}", flush=True)
 
     # 1. Extract ESM-2 features for training + benchmark test positives (compact)
     t_ex = time.time()
-    neg_tr_feats = mb.extract_esm_features(model, tokenizer, neg_tr, audit_layers, device, max_len=args.max_len, batch_size=args.batch_size)
+    neg_tr_feats = extract_plm_features(model, tokenizer, model_kind, neg_tr, audit_layers, device, max_len=args.max_len, batch_size=args.batch_size)
     fam_feats = {}
     for f in fams:
         fam_feats[f] = {
-            "train": mb.extract_esm_features(model, tokenizer, ds["families"][f]["train"], audit_layers, device, max_len=args.max_len, batch_size=args.batch_size),
-            "test": mb.extract_esm_features(model, tokenizer, ds["families"][f]["test_remote"], audit_layers, device, max_len=args.max_len, batch_size=args.batch_size),
+            "train": extract_plm_features(model, tokenizer, model_kind, ds["families"][f]["train"], audit_layers, device, max_len=args.max_len, batch_size=args.batch_size),
+            "test": extract_plm_features(model, tokenizer, model_kind, ds["families"][f]["test_remote"], audit_layers, device, max_len=args.max_len, batch_size=args.batch_size),
         }
     print(f"[NaturalLowFPR] extracted train/test-pos features in {time.time() - t_ex:.1f}s", flush=True)
 
@@ -302,7 +350,7 @@ def main():
         for s0 in range(0, n_tot, args.stream_chunk):
             s1 = min(n_tot, s0 + args.stream_chunk)
             chunk_recs = recs[s0:s1]
-            c_feats = mb.extract_esm_features(model, tokenizer, chunk_recs, audit_layers, device,
+            c_feats = extract_plm_features(model, tokenizer, model_kind, chunk_recs, audit_layers, device,
                                               max_len=args.max_len, batch_size=args.batch_size)
             for l in audit_layers:
                 U = nuis[l]
