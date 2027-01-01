@@ -1,0 +1,2847 @@
+{
+  "case_study": "had_hydrolase_cl0137_same_clan_decoy_screening",
+  "family": "had_hydrolase",
+  "pfam": "PF00702",
+  "clan": "CL0137",
+  "clan_name": "HAD",
+  "model": "facebook/esm2_t33_650M_UR50D",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "dataset_summary": {
+    "n_train_pos": 40,
+    "train_kingdoms": {
+      "Bacteria": 40
+    },
+    "n_test_pos": 40,
+    "test_kingdoms": {
+      "Eukaryota": 34,
+      "Archaea": 2,
+      "Bacteria": 4
+    },
+    "test_within_benchmark_max_train_id": {
+      "min": 0.1803,
+      "median": 0.21145,
+      "max": 0.2936
+    },
+    "n_test_neg_total": 10000,
+    "n_test_neg_cl0137_total": 75,
+    "n_test_neg_pf13419": 10,
+    "n_test_neg_other_cl0137": 65,
+    "n_test_neg_non_cl0137": 9925,
+    "n_cal_neg_total": 2000,
+    "n_cal_neg_cl0137": 4,
+    "n_cal_neg_pf13419": 0
+  },
+  "method_metrics": {
+    "CAS_SAE_Contrastive": {
+      "auroc_10k": {
+        "mean": 0.9991316666666666,
+        "std": 1.5320646925718316e-05,
+        "per_seed": [
+          0.9991125,
+          0.99915,
+          0.9991325
+        ]
+      },
+      "auprc_10k": {
+        "mean": 0.6514623094590011,
+        "std": 0.013646468851301862,
+        "per_seed": [
+          0.63638331582645,
+          0.6694328719656287,
+          0.6485707405849244
+        ]
+      },
+      "auroc_cl0137_75": {
+        "mean": 0.8842222222222222,
+        "std": 0.002042752923427805,
+        "per_seed": [
+          0.8816666666666667,
+          0.8866666666666667,
+          0.8843333333333333
+        ]
+      },
+      "auprc_cl0137_75": {
+        "mean": 0.6514623094590011,
+        "std": 0.013646468851301862,
+        "per_seed": [
+          0.63638331582645,
+          0.6694328719656287,
+          0.6485707405849244
+        ]
+      },
+      "auroc_non_pf13419_cl0137_65": {
+        "mean": 0.9955128205128205,
+        "std": 0.0001813094310734417,
+        "per_seed": [
+          0.9957692307692307,
+          0.9953846153846154,
+          0.9953846153846154
+        ]
+      },
+      "auprc_non_pf13419_cl0137_65": {
+        "mean": 0.9931011130526759,
+        "std": 0.0003718147233139614,
+        "per_seed": [
+          0.993572423039241,
+          0.9930673725341904,
+          0.9926635435845963
+        ]
+      },
+      "sens_at_0.05pct_fpr": {
+        "mean": 0.10000000000000002,
+        "std": 0.020412414523193152,
+        "per_seed": [
+          0.075,
+          0.125,
+          0.1
+        ]
+      },
+      "sens_at_0.1pct_fpr": {
+        "mean": 0.9250000000000002,
+        "std": 1.1102230246251565e-16,
+        "per_seed": [
+          0.925,
+          0.925,
+          0.925
+        ]
+      },
+      "sens_at_0.2pct_fpr": {
+        "mean": 1.0,
+        "std": 0.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "sens_at_0.5pct_fpr": {
+        "mean": 1.0,
+        "std": 0.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "n_caught_at_0.1pct_fpr": {
+        "mean": 37.0,
+        "std": 0.0,
+        "per_seed": [
+          37,
+          37,
+          37
+        ]
+      },
+      "cal_0.1pct_sens": {
+        "mean": 1.0,
+        "std": 0.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "cal_0.1pct_realized_fpr": {
+        "mean": 0.0026,
+        "std": 8.164965809277265e-05,
+        "per_seed": [
+          0.0027,
+          0.0026,
+          0.0025
+        ]
+      },
+      "pf13419_ge_med_pos": {
+        "mean": 9.0,
+        "std": 0.0,
+        "per_seed": [
+          9,
+          9,
+          9
+        ]
+      },
+      "other_cl0137_ge_med_pos": {
+        "mean": 0.0,
+        "std": 0.0,
+        "per_seed": [
+          0,
+          0,
+          0
+        ]
+      },
+      "non_cl0137_ge_med_pos": {
+        "mean": 0.0,
+        "std": 0.0,
+        "per_seed": [
+          0,
+          0,
+          0
+        ]
+      },
+      "other_cl0137_ge_q10_pos": {
+        "mean": 0.3333333333333333,
+        "std": 0.4714045207910317,
+        "per_seed": [
+          0,
+          0,
+          1
+        ]
+      },
+      "false_alarms_for_recall": {
+        "50pct": {
+          "mean": 9.0,
+          "per_seed": [
+            9,
+            9,
+            9
+          ]
+        },
+        "80pct": {
+          "mean": 9.0,
+          "per_seed": [
+            9,
+            9,
+            9
+          ]
+        },
+        "90pct": {
+          "mean": 9.333333333333334,
+          "per_seed": [
+            9,
+            9,
+            10
+          ]
+        },
+        "95pct": {
+          "mean": 11.666666666666666,
+          "per_seed": [
+            12,
+            12,
+            11
+          ]
+        },
+        "100pct": {
+          "mean": 13.333333333333334,
+          "per_seed": [
+            13,
+            14,
+            13
+          ]
+        }
+      }
+    },
+    "Proj_Topq_MIL_Probe": {
+      "auroc_10k": {
+        "mean": 0.9981099999999999,
+        "std": 0.00021826016585719022,
+        "per_seed": [
+          0.9980825,
+          0.99839,
+          0.9978575
+        ]
+      },
+      "auprc_10k": {
+        "mean": 0.5035947057477014,
+        "std": 0.025207112732615177,
+        "per_seed": [
+          0.503847399048591,
+          0.5343398655076007,
+          0.4725968526869124
+        ]
+      },
+      "auroc_cl0137_75": {
+        "mean": 0.7479999999999999,
+        "std": 0.029101355447622847,
+        "per_seed": [
+          0.7443333333333333,
+          0.7853333333333333,
+          0.7143333333333334
+        ]
+      },
+      "auprc_cl0137_75": {
+        "mean": 0.5035947057477014,
+        "std": 0.025207112732615177,
+        "per_seed": [
+          0.503847399048591,
+          0.5343398655076007,
+          0.4725968526869124
+        ]
+      },
+      "auroc_non_pf13419_cl0137_65": {
+        "mean": 0.8473076923076923,
+        "std": 0.03219761467147131,
+        "per_seed": [
+          0.8426923076923077,
+          0.8888461538461538,
+          0.8103846153846154
+        ]
+      },
+      "auprc_non_pf13419_cl0137_65": {
+        "mean": 0.7093369703536857,
+        "std": 0.07157999222173894,
+        "per_seed": [
+          0.6971701776391339,
+          0.8024520838948547,
+          0.6283886495270684
+        ]
+      },
+      "sens_at_0.05pct_fpr": {
+        "mean": 0.075,
+        "std": 0.0,
+        "per_seed": [
+          0.075,
+          0.075,
+          0.075
+        ]
+      },
+      "sens_at_0.1pct_fpr": {
+        "mean": 0.225,
+        "std": 0.1241638702145945,
+        "per_seed": [
+          0.15,
+          0.4,
+          0.125
+        ]
+      },
+      "sens_at_0.2pct_fpr": {
+        "mean": 0.425,
+        "std": 0.1541103500742244,
+        "per_seed": [
+          0.4,
+          0.625,
+          0.25
+        ]
+      },
+      "sens_at_0.5pct_fpr": {
+        "mean": 1.0,
+        "std": 0.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "n_caught_at_0.1pct_fpr": {
+        "mean": 9.0,
+        "std": 4.96655480858378,
+        "per_seed": [
+          6,
+          16,
+          5
+        ]
+      },
+      "cal_0.1pct_sens": {
+        "mean": 1.0,
+        "std": 0.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "cal_0.1pct_realized_fpr": {
+        "mean": 0.004966666666666667,
+        "std": 0.00012472191289246505,
+        "per_seed": [
+          0.0051,
+          0.0048,
+          0.005
+        ]
+      },
+      "pf13419_ge_med_pos": {
+        "mean": 9.666666666666666,
+        "std": 0.4714045207910317,
+        "per_seed": [
+          10,
+          9,
+          10
+        ]
+      },
+      "other_cl0137_ge_med_pos": {
+        "mean": 11.333333333333334,
+        "std": 3.7712361663282534,
+        "per_seed": [
+          14,
+          6,
+          14
+        ]
+      },
+      "non_cl0137_ge_med_pos": {
+        "mean": 0.0,
+        "std": 0.0,
+        "per_seed": [
+          0,
+          0,
+          0
+        ]
+      },
+      "other_cl0137_ge_q10_pos": {
+        "mean": 14.666666666666666,
+        "std": 0.9428090415820634,
+        "per_seed": [
+          14,
+          14,
+          16
+        ]
+      },
+      "false_alarms_for_recall": {
+        "50pct": {
+          "mean": 20.666666666666668,
+          "per_seed": [
+            24,
+            14,
+            24
+          ]
+        },
+        "80pct": {
+          "mean": 24.0,
+          "per_seed": [
+            24,
+            24,
+            24
+          ]
+        },
+        "90pct": {
+          "mean": 24.666666666666668,
+          "per_seed": [
+            24,
+            24,
+            26
+          ]
+        },
+        "95pct": {
+          "mean": 24.666666666666668,
+          "per_seed": [
+            24,
+            24,
+            26
+          ]
+        },
+        "100pct": {
+          "mean": 38.666666666666664,
+          "per_seed": [
+            33,
+            42,
+            41
+          ]
+        }
+      }
+    },
+    "Raw_Topq_MIL_Probe": {
+      "auroc_10k": {
+        "mean": 0.998015,
+        "std": 0.0,
+        "per_seed": [
+          0.998015,
+          0.998015,
+          0.998015
+        ]
+      },
+      "auprc_10k": {
+        "mean": 0.48050659419147906,
+        "std": 5.551115123125783e-17,
+        "per_seed": [
+          0.4805065941914791,
+          0.4805065941914791,
+          0.4805065941914791
+        ]
+      },
+      "auroc_cl0137_75": {
+        "mean": 0.7353333333333333,
+        "std": 0.0,
+        "per_seed": [
+          0.7353333333333333,
+          0.7353333333333333,
+          0.7353333333333333
+        ]
+      },
+      "auprc_cl0137_75": {
+        "mean": 0.48050659419147906,
+        "std": 5.551115123125783e-17,
+        "per_seed": [
+          0.4805065941914791,
+          0.4805065941914791,
+          0.4805065941914791
+        ]
+      },
+      "auroc_non_pf13419_cl0137_65": {
+        "mean": 0.8338461538461538,
+        "std": 0.0,
+        "per_seed": [
+          0.8338461538461538,
+          0.8338461538461538,
+          0.8338461538461538
+        ]
+      },
+      "auprc_non_pf13419_cl0137_65": {
+        "mean": 0.6802667355377213,
+        "std": 1.1102230246251565e-16,
+        "per_seed": [
+          0.6802667355377212,
+          0.6802667355377212,
+          0.6802667355377212
+        ]
+      },
+      "sens_at_0.05pct_fpr": {
+        "mean": 0.05000000000000001,
+        "std": 6.938893903907228e-18,
+        "per_seed": [
+          0.05,
+          0.05,
+          0.05
+        ]
+      },
+      "sens_at_0.1pct_fpr": {
+        "mean": 0.17499999999999996,
+        "std": 2.7755575615628914e-17,
+        "per_seed": [
+          0.175,
+          0.175,
+          0.175
+        ]
+      },
+      "sens_at_0.2pct_fpr": {
+        "mean": 0.325,
+        "std": 0.0,
+        "per_seed": [
+          0.325,
+          0.325,
+          0.325
+        ]
+      },
+      "sens_at_0.5pct_fpr": {
+        "mean": 1.0,
+        "std": 0.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "n_caught_at_0.1pct_fpr": {
+        "mean": 7.0,
+        "std": 0.0,
+        "per_seed": [
+          7,
+          7,
+          7
+        ]
+      },
+      "cal_0.1pct_sens": {
+        "mean": 1.0,
+        "std": 0.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "cal_0.1pct_realized_fpr": {
+        "mean": 0.0048,
+        "std": 0.0,
+        "per_seed": [
+          0.0048,
+          0.0048,
+          0.0048
+        ]
+      },
+      "pf13419_ge_med_pos": {
+        "mean": 10.0,
+        "std": 0.0,
+        "per_seed": [
+          10,
+          10,
+          10
+        ]
+      },
+      "other_cl0137_ge_med_pos": {
+        "mean": 14.0,
+        "std": 0.0,
+        "per_seed": [
+          14,
+          14,
+          14
+        ]
+      },
+      "non_cl0137_ge_med_pos": {
+        "mean": 0.0,
+        "std": 0.0,
+        "per_seed": [
+          0,
+          0,
+          0
+        ]
+      },
+      "other_cl0137_ge_q10_pos": {
+        "mean": 14.0,
+        "std": 0.0,
+        "per_seed": [
+          14,
+          14,
+          14
+        ]
+      },
+      "false_alarms_for_recall": {
+        "50pct": {
+          "mean": 24.0,
+          "per_seed": [
+            24,
+            24,
+            24
+          ]
+        },
+        "80pct": {
+          "mean": 24.0,
+          "per_seed": [
+            24,
+            24,
+            24
+          ]
+        },
+        "90pct": {
+          "mean": 24.0,
+          "per_seed": [
+            24,
+            24,
+            24
+          ]
+        },
+        "95pct": {
+          "mean": 24.0,
+          "per_seed": [
+            24,
+            24,
+            24
+          ]
+        },
+        "100pct": {
+          "mean": 41.0,
+          "per_seed": [
+            41,
+            41,
+            41
+          ]
+        }
+      }
+    },
+    "Vanilla_SAE_Topq": {
+      "auroc_10k": {
+        "mean": 0.9978675,
+        "std": 8.339164626427409e-05,
+        "per_seed": [
+          0.99775,
+          0.9979175,
+          0.997935
+        ]
+      },
+      "auprc_10k": {
+        "mean": 0.4533602579530607,
+        "std": 0.007420516081128824,
+        "per_seed": [
+          0.4435614752820108,
+          0.4550063460457898,
+          0.4615129525313815
+        ]
+      },
+      "auroc_cl0137_75": {
+        "mean": 0.7156666666666668,
+        "std": 0.011118886168570591,
+        "per_seed": [
+          0.7,
+          0.7223333333333334,
+          0.7246666666666667
+        ]
+      },
+      "auprc_cl0137_75": {
+        "mean": 0.4533602579530607,
+        "std": 0.007420516081128824,
+        "per_seed": [
+          0.4435614752820108,
+          0.4550063460457898,
+          0.4615129525313815
+        ]
+      },
+      "auroc_non_pf13419_cl0137_65": {
+        "mean": 0.8142307692307691,
+        "std": 0.012860194997923468,
+        "per_seed": [
+          0.7961538461538461,
+          0.8215384615384616,
+          0.825
+        ]
+      },
+      "auprc_non_pf13419_cl0137_65": {
+        "mean": 0.6439947253285574,
+        "std": 0.014315625439338682,
+        "per_seed": [
+          0.6319430627254654,
+          0.6359324847622043,
+          0.6641086284980023
+        ]
+      },
+      "sens_at_0.05pct_fpr": {
+        "mean": 0.075,
+        "std": 0.020412414523193152,
+        "per_seed": [
+          0.075,
+          0.05,
+          0.1
+        ]
+      },
+      "sens_at_0.1pct_fpr": {
+        "mean": 0.1416666666666667,
+        "std": 0.01178511301977579,
+        "per_seed": [
+          0.125,
+          0.15,
+          0.15
+        ]
+      },
+      "sens_at_0.2pct_fpr": {
+        "mean": 0.25,
+        "std": 0.020412414523193156,
+        "per_seed": [
+          0.275,
+          0.225,
+          0.25
+        ]
+      },
+      "sens_at_0.5pct_fpr": {
+        "mean": 1.0,
+        "std": 0.0,
+        "per_seed": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "n_caught_at_0.1pct_fpr": {
+        "mean": 5.666666666666667,
+        "std": 0.4714045207910317,
+        "per_seed": [
+          5,
+          6,
+          6
+        ]
+      },
+      "cal_0.1pct_sens": {
+        "mean": 0.9666666666666667,
+        "std": 0.011785113019775804,
+        "per_seed": [
+          0.95,
+          0.975,
+          0.975
+        ]
+      },
+      "cal_0.1pct_realized_fpr": {
+        "mean": 0.0033000000000000004,
+        "std": 0.00014142135623730948,
+        "per_seed": [
+          0.0032,
+          0.0035,
+          0.0032
+        ]
+      },
+      "pf13419_ge_med_pos": {
+        "mean": 10.0,
+        "std": 0.0,
+        "per_seed": [
+          10,
+          10,
+          10
+        ]
+      },
+      "other_cl0137_ge_med_pos": {
+        "mean": 12.666666666666666,
+        "std": 0.9428090415820634,
+        "per_seed": [
+          14,
+          12,
+          12
+        ]
+      },
+      "non_cl0137_ge_med_pos": {
+        "mean": 0.0,
+        "std": 0.0,
+        "per_seed": [
+          0,
+          0,
+          0
+        ]
+      },
+      "other_cl0137_ge_q10_pos": {
+        "mean": 18.666666666666668,
+        "std": 2.8674417556808756,
+        "per_seed": [
+          22,
+          15,
+          19
+        ]
+      },
+      "false_alarms_for_recall": {
+        "50pct": {
+          "mean": 22.666666666666668,
+          "per_seed": [
+            24,
+            22,
+            22
+          ]
+        },
+        "80pct": {
+          "mean": 26.0,
+          "per_seed": [
+            29,
+            24,
+            25
+          ]
+        },
+        "90pct": {
+          "mean": 28.666666666666668,
+          "per_seed": [
+            32,
+            25,
+            29
+          ]
+        },
+        "95pct": {
+          "mean": 29.333333333333332,
+          "per_seed": [
+            32,
+            26,
+            30
+          ]
+        },
+        "100pct": {
+          "mean": 34.0,
+          "per_seed": [
+            34,
+            35,
+            33
+          ]
+        }
+      }
+    },
+    "ESM_kNN_Raw": {
+      "auroc_10k": {
+        "mean": 0.9669612500000001,
+        "std": 1.1102230246251565e-16,
+        "per_seed": [
+          0.96696125,
+          0.96696125,
+          0.96696125
+        ]
+      },
+      "auprc_10k": {
+        "mean": 0.3236422732345489,
+        "std": 0.0,
+        "per_seed": [
+          0.3236422732345489,
+          0.3236422732345489,
+          0.3236422732345489
+        ]
+      },
+      "auroc_cl0137_75": {
+        "mean": 0.5236666666666666,
+        "std": 0.0,
+        "per_seed": [
+          0.5236666666666666,
+          0.5236666666666666,
+          0.5236666666666666
+        ]
+      },
+      "auprc_cl0137_75": {
+        "mean": 0.3535956151920921,
+        "std": 0.0,
+        "per_seed": [
+          0.3535956151920921,
+          0.3535956151920921,
+          0.3535956151920921
+        ]
+      },
+      "auroc_non_pf13419_cl0137_65": {
+        "mean": 0.5711538461538461,
+        "std": 0.0,
+        "per_seed": [
+          0.5711538461538461,
+          0.5711538461538461,
+          0.5711538461538461
+        ]
+      },
+      "auprc_non_pf13419_cl0137_65": {
+        "mean": 0.4336400485861544,
+        "std": 0.0,
+        "per_seed": [
+          0.4336400485861544,
+          0.4336400485861544,
+          0.4336400485861544
+        ]
+      },
+      "sens_at_0.05pct_fpr": {
+        "mean": 0.05000000000000001,
+        "std": 6.938893903907228e-18,
+        "per_seed": [
+          0.05,
+          0.05,
+          0.05
+        ]
+      },
+      "sens_at_0.1pct_fpr": {
+        "mean": 0.10000000000000002,
+        "std": 1.3877787807814457e-17,
+        "per_seed": [
+          0.1,
+          0.1,
+          0.1
+        ]
+      },
+      "sens_at_0.2pct_fpr": {
+        "mean": 0.15,
+        "std": 0.0,
+        "per_seed": [
+          0.15,
+          0.15,
+          0.15
+        ]
+      },
+      "sens_at_0.5pct_fpr": {
+        "mean": 0.8000000000000002,
+        "std": 1.1102230246251565e-16,
+        "per_seed": [
+          0.8,
+          0.8,
+          0.8
+        ]
+      },
+      "n_caught_at_0.1pct_fpr": {
+        "mean": 4.0,
+        "std": 0.0,
+        "per_seed": [
+          4,
+          4,
+          4
+        ]
+      },
+      "cal_0.1pct_sens": {
+        "mean": 0.8000000000000002,
+        "std": 1.1102230246251565e-16,
+        "per_seed": [
+          0.8,
+          0.8,
+          0.8
+        ]
+      },
+      "cal_0.1pct_realized_fpr": {
+        "mean": 0.0053,
+        "std": 0.0,
+        "per_seed": [
+          0.0053,
+          0.0053,
+          0.0053
+        ]
+      },
+      "pf13419_ge_med_pos": {
+        "mean": 8.0,
+        "std": 0.0,
+        "per_seed": [
+          8,
+          8,
+          8
+        ]
+      },
+      "other_cl0137_ge_med_pos": {
+        "mean": 28.0,
+        "std": 0.0,
+        "per_seed": [
+          28,
+          28,
+          28
+        ]
+      },
+      "non_cl0137_ge_med_pos": {
+        "mean": 0.0,
+        "std": 0.0,
+        "per_seed": [
+          0,
+          0,
+          0
+        ]
+      },
+      "other_cl0137_ge_q10_pos": {
+        "mean": 51.0,
+        "std": 0.0,
+        "per_seed": [
+          51,
+          51,
+          51
+        ]
+      },
+      "false_alarms_for_recall": {
+        "50pct": {
+          "mean": 32.0,
+          "per_seed": [
+            32,
+            32,
+            32
+          ]
+        },
+        "80pct": {
+          "mean": 46.0,
+          "per_seed": [
+            46,
+            46,
+            46
+          ]
+        },
+        "90pct": {
+          "mean": 73.0,
+          "per_seed": [
+            73,
+            73,
+            73
+          ]
+        },
+        "95pct": {
+          "mean": 450.0,
+          "per_seed": [
+            450,
+            450,
+            450
+          ]
+        },
+        "100pct": {
+          "mean": 9354.0,
+          "per_seed": [
+            9354,
+            9354,
+            9354
+          ]
+        }
+      }
+    },
+    "Profile_HMM_pyhmmer": {
+      "auroc_10k": {
+        "mean": 0.996555,
+        "std": 0.0,
+        "per_seed": [
+          0.996555,
+          0.996555,
+          0.996555
+        ]
+      },
+      "auprc_10k": {
+        "mean": 0.37584274533097,
+        "std": 5.551115123125783e-17,
+        "per_seed": [
+          0.37584274533096995,
+          0.37584274533096995,
+          0.37584274533096995
+        ]
+      },
+      "auroc_cl0137_75": {
+        "mean": 0.5796666666666667,
+        "std": 0.0,
+        "per_seed": [
+          0.5796666666666667,
+          0.5796666666666667,
+          0.5796666666666667
+        ]
+      },
+      "auprc_cl0137_75": {
+        "mean": 0.383271915671579,
+        "std": 5.551115123125783e-17,
+        "per_seed": [
+          0.38327191567157903,
+          0.38327191567157903,
+          0.38327191567157903
+        ]
+      },
+      "auroc_non_pf13419_cl0137_65": {
+        "mean": 0.6576923076923077,
+        "std": 0.0,
+        "per_seed": [
+          0.6576923076923077,
+          0.6576923076923077,
+          0.6576923076923077
+        ]
+      },
+      "auprc_non_pf13419_cl0137_65": {
+        "mean": 0.5638958970700984,
+        "std": 0.0,
+        "per_seed": [
+          0.5638958970700984,
+          0.5638958970700984,
+          0.5638958970700984
+        ]
+      },
+      "sens_at_0.05pct_fpr": {
+        "mean": 0.10000000000000002,
+        "std": 1.3877787807814457e-17,
+        "per_seed": [
+          0.1,
+          0.1,
+          0.1
+        ]
+      },
+      "sens_at_0.1pct_fpr": {
+        "mean": 0.17499999999999996,
+        "std": 2.7755575615628914e-17,
+        "per_seed": [
+          0.175,
+          0.175,
+          0.175
+        ]
+      },
+      "sens_at_0.2pct_fpr": {
+        "mean": 0.25,
+        "std": 0.0,
+        "per_seed": [
+          0.25,
+          0.25,
+          0.25
+        ]
+      },
+      "sens_at_0.5pct_fpr": {
+        "mean": 0.9,
+        "std": 0.0,
+        "per_seed": [
+          0.9,
+          0.9,
+          0.9
+        ]
+      },
+      "n_caught_at_0.1pct_fpr": {
+        "mean": 7.0,
+        "std": 0.0,
+        "per_seed": [
+          7,
+          7,
+          7
+        ]
+      },
+      "cal_0.1pct_sens": {
+        "mean": 0.25,
+        "std": 0.0,
+        "per_seed": [
+          0.25,
+          0.25,
+          0.25
+        ]
+      },
+      "cal_0.1pct_realized_fpr": {
+        "mean": 0.002,
+        "std": 0.0,
+        "per_seed": [
+          0.002,
+          0.002,
+          0.002
+        ]
+      },
+      "pf13419_ge_med_pos": {
+        "mean": 10.0,
+        "std": 0.0,
+        "per_seed": [
+          10,
+          10,
+          10
+        ]
+      },
+      "other_cl0137_ge_med_pos": {
+        "mean": 20.0,
+        "std": 0.0,
+        "per_seed": [
+          20,
+          20,
+          20
+        ]
+      },
+      "non_cl0137_ge_med_pos": {
+        "mean": 0.0,
+        "std": 0.0,
+        "per_seed": [
+          0,
+          0,
+          0
+        ]
+      },
+      "other_cl0137_ge_q10_pos": {
+        "mean": 39.0,
+        "std": 0.0,
+        "per_seed": [
+          39,
+          39,
+          39
+        ]
+      },
+      "false_alarms_for_recall": {
+        "50pct": {
+          "mean": 30.0,
+          "per_seed": [
+            30,
+            30,
+            30
+          ]
+        },
+        "80pct": {
+          "mean": 46.0,
+          "per_seed": [
+            46,
+            46,
+            46
+          ]
+        },
+        "90pct": {
+          "mean": 49.0,
+          "per_seed": [
+            49,
+            49,
+            49
+          ]
+        },
+        "95pct": {
+          "mean": 55.0,
+          "per_seed": [
+            55,
+            55,
+            55
+          ]
+        },
+        "100pct": {
+          "mean": 123.0,
+          "per_seed": [
+            123,
+            123,
+            123
+          ]
+        }
+      }
+    }
+  },
+  "paired_bootstrap_cas_vs_baselines": {
+    "Proj_Topq_MIL_Probe": {
+      "sens_at_0.1pct_fpr": {
+        "42": {
+          "diff": 0.775,
+          "ci95_low": -0.12499999999999999,
+          "ci95_high": 0.9,
+          "excludes_zero": false
+        },
+        "43": {
+          "diff": 0.525,
+          "ci95_low": 0.0,
+          "ci95_high": 0.875,
+          "excludes_zero": false
+        },
+        "44": {
+          "diff": 0.8,
+          "ci95_low": -0.025000000000000022,
+          "ci95_high": 0.95,
+          "excludes_zero": false
+        }
+      },
+      "auroc_non_pf13419_cl0137": {
+        "42": {
+          "diff": 0.153076923076923,
+          "ci95_low": 0.07959615384615387,
+          "ci95_high": 0.24041346153846155,
+          "excludes_zero": true
+        },
+        "43": {
+          "diff": 0.10653846153846158,
+          "ci95_low": 0.05615384615384611,
+          "ci95_high": 0.16771153846153844,
+          "excludes_zero": true
+        },
+        "44": {
+          "diff": 0.18500000000000005,
+          "ci95_low": 0.10342307692307695,
+          "ci95_high": 0.2692403846153845,
+          "excludes_zero": true
+        }
+      }
+    },
+    "Raw_Topq_MIL_Probe": {
+      "sens_at_0.1pct_fpr": {
+        "42": {
+          "diff": 0.75,
+          "ci95_low": -0.12499999999999999,
+          "ci95_high": 0.9,
+          "excludes_zero": false
+        },
+        "43": {
+          "diff": 0.75,
+          "ci95_low": -0.04999999999999999,
+          "ci95_high": 0.8999999999999999,
+          "excludes_zero": false
+        },
+        "44": {
+          "diff": 0.75,
+          "ci95_low": -0.07499999999999998,
+          "ci95_high": 0.9,
+          "excludes_zero": false
+        }
+      },
+      "auroc_non_pf13419_cl0137": {
+        "42": {
+          "diff": 0.16192307692307695,
+          "ci95_low": 0.08692307692307688,
+          "ci95_high": 0.2530769230769231,
+          "excludes_zero": true
+        },
+        "43": {
+          "diff": 0.16153846153846163,
+          "ci95_low": 0.09268269230769235,
+          "ci95_high": 0.24000961538461538,
+          "excludes_zero": true
+        },
+        "44": {
+          "diff": 0.16153846153846163,
+          "ci95_low": 0.08768269230769235,
+          "ci95_high": 0.24115384615384616,
+          "excludes_zero": true
+        }
+      }
+    },
+    "Vanilla_SAE_Topq": {
+      "sens_at_0.1pct_fpr": {
+        "42": {
+          "diff": 0.8,
+          "ci95_low": -0.075,
+          "ci95_high": 0.925,
+          "excludes_zero": false
+        },
+        "43": {
+          "diff": 0.775,
+          "ci95_low": -0.024999999999999994,
+          "ci95_high": 0.925,
+          "excludes_zero": false
+        },
+        "44": {
+          "diff": 0.775,
+          "ci95_low": -0.04999999999999999,
+          "ci95_high": 0.925,
+          "excludes_zero": false
+        }
+      },
+      "auroc_non_pf13419_cl0137": {
+        "42": {
+          "diff": 0.19961538461538464,
+          "ci95_low": 0.11843269230769225,
+          "ci95_high": 0.2957692307692308,
+          "excludes_zero": true
+        },
+        "43": {
+          "diff": 0.17384615384615387,
+          "ci95_low": 0.09729807692307693,
+          "ci95_high": 0.25887499999999997,
+          "excludes_zero": true
+        },
+        "44": {
+          "diff": 0.17038461538461547,
+          "ci95_low": 0.09421153846153846,
+          "ci95_high": 0.24924038461538464,
+          "excludes_zero": true
+        }
+      }
+    },
+    "ESM_kNN_Raw": {
+      "sens_at_0.1pct_fpr": {
+        "42": {
+          "diff": 0.8250000000000001,
+          "ci95_low": -0.09999999999999999,
+          "ci95_high": 0.9506249999999994,
+          "excludes_zero": false
+        },
+        "43": {
+          "diff": 0.8250000000000001,
+          "ci95_low": -0.04999999999999999,
+          "ci95_high": 0.95,
+          "excludes_zero": false
+        },
+        "44": {
+          "diff": 0.8250000000000001,
+          "ci95_low": -0.05,
+          "ci95_high": 0.95,
+          "excludes_zero": false
+        }
+      },
+      "auroc_non_pf13419_cl0137": {
+        "42": {
+          "diff": 0.4246153846153846,
+          "ci95_low": 0.30845192307692315,
+          "ci95_high": 0.5315673076923076,
+          "excludes_zero": true
+        },
+        "43": {
+          "diff": 0.4242307692307693,
+          "ci95_low": 0.3080673076923078,
+          "ci95_high": 0.526625,
+          "excludes_zero": true
+        },
+        "44": {
+          "diff": 0.4242307692307693,
+          "ci95_low": 0.3153653846153846,
+          "ci95_high": 0.5399999999999999,
+          "excludes_zero": true
+        }
+      }
+    },
+    "Profile_HMM_pyhmmer": {
+      "sens_at_0.1pct_fpr": {
+        "42": {
+          "diff": 0.75,
+          "ci95_low": -0.07500000000000001,
+          "ci95_high": 0.9,
+          "excludes_zero": false
+        },
+        "43": {
+          "diff": 0.75,
+          "ci95_low": 0.0,
+          "ci95_high": 0.9,
+          "excludes_zero": false
+        },
+        "44": {
+          "diff": 0.75,
+          "ci95_low": -0.04999999999999999,
+          "ci95_high": 0.9,
+          "excludes_zero": false
+        }
+      },
+      "auroc_non_pf13419_cl0137": {
+        "42": {
+          "diff": 0.33807692307692305,
+          "ci95_low": 0.23691346153846163,
+          "ci95_high": 0.4469326923076922,
+          "excludes_zero": true
+        },
+        "43": {
+          "diff": 0.33769230769230774,
+          "ci95_low": 0.23883653846153843,
+          "ci95_high": 0.4530865384615385,
+          "excludes_zero": true
+        },
+        "44": {
+          "diff": 0.33769230769230774,
+          "ci95_low": 0.2411249999999999,
+          "ci95_high": 0.44732692307692307,
+          "excludes_zero": true
+        }
+      }
+    }
+  },
+  "exclusive_catches_all3_seeds_at_0.1pct_fpr": {
+    "count": 20,
+    "fraction_of_test_pos": 0.5,
+    "proteins": [
+      {
+        "test_index": 0,
+        "accession": "C7GKE1",
+        "entry_id": "ENOPH_YEAS2",
+        "organism": "Saccharomyces cerevisiae (strain JAY291)",
+        "kingdom": "Eukaryota",
+        "length": 227,
+        "max_train_identity": 0.2203,
+        "uniref50_global_identity": 0.9736,
+        "mean_fp_above": {
+          "CAS_SAE_Contrastive": 9.0,
+          "Proj_Topq_MIL_Probe": 24.333333333333332,
+          "Raw_Topq_MIL_Probe": 24.0,
+          "Vanilla_SAE_Topq": 25.0,
+          "ESM_kNN_Raw": 29.0,
+          "Profile_HMM_pyhmmer": 52.0
+        }
+      },
+      {
+        "test_index": 1,
+        "accession": "C5DDS4",
+        "entry_id": "ENOPH_LACTC",
+        "organism": "Lachancea thermotolerans (strain ATCC 56472 / CBS 6340 / NRRL Y-8284)",
+        "kingdom": "Eukaryota",
+        "length": 217,
+        "max_train_identity": 0.2078,
+        "uniref50_global_identity": 0.5683,
+        "mean_fp_above": {
+          "CAS_SAE_Contrastive": 9.0,
+          "Proj_Topq_MIL_Probe": 20.666666666666668,
+          "Raw_Topq_MIL_Probe": 24.0,
+          "Vanilla_SAE_Topq": 23.333333333333332,
+          "ESM_kNN_Raw": 28.0,
+          "Profile_HMM_pyhmmer": 39.0
+        }
+      },
+      {
+        "test_index": 2,
+        "accession": "B5X2D1",
+        "entry_id": "ENOPH_SALSA",
+        "organism": "Salmo salar",
+        "kingdom": "Eukaryota",
+        "length": 261,
+        "max_train_identity": 0.2107,
+        "uniref50_global_identity": 0.6284,
+        "mean_fp_above": {
+          "CAS_SAE_Contrastive": 9.0,
+          "Proj_Topq_MIL_Probe": 22.666666666666668,
+          "Raw_Topq_MIL_Probe": 24.0,
+          "Vanilla_SAE_Topq": 24.333333333333332,
+          "ESM_kNN_Raw": 46.0,
+          "Profile_HMM_pyhmmer": 29.0
+        }
+      },
+      {
+        "test_index": 4,
+        "accession": "Q8BGB7",
+        "entry_id": "ENOPH_MOUSE",
+        "organism": "Mus musculus",
+        "kingdom": "Eukaryota",
+        "length": 257,
+        "max_train_identity": 0.2023,
+        "uniref50_global_identity": 0.954,
+        "mean_fp_above": {
+          "CAS_SAE_Contrastive": 9.0,
+          "Proj_Topq_MIL_Probe": 24.0,
+          "Raw_Topq_MIL_Probe": 24.0,
+          "Vanilla_SAE_Topq": 29.666666666666668,
+          "ESM_kNN_Raw": 9354.0,
+          "Profile_HMM_pyhmmer": 38.0
+        }
+      },
+      {
+        "test_index": 5,
+        "accession": "B3P2A7",
+        "entry_id": "ENOPH_DROER",
+        "organism": "Drosophila erecta",
+        "kingdom": "Eukaryota",
+        "length": 256,
+        "max_train_identity": 0.2148,
+        "uniref50_global_identity": 0.8945,
+        "mean_fp_above": {
+          "CAS_SAE_Contrastive": 9.0,
+          "Proj_Topq_MIL_Probe": 21.333333333333332,
+          "Raw_Topq_MIL_Probe": 24.0,
+          "Vanilla_SAE_Topq": 21.0,
+          "ESM_kNN_Raw": 26.0,
+          "Profile_HMM_pyhmmer": 29.0
+        }
+      },
+      {
+        "test_index": 7,
+        "accession": "B9WAM8",
+        "entry_id": "ENOPH_CANDC",
+        "organism": "Candida dubliniensis (strain CD36 / ATCC MYA-646 / CBS 7987 / NCPF 3949 / NRRL Y-17841)",
+        "kingdom": "Eukaryota",
+        "length": 271,
+        "max_train_identity": 0.203,
+        "uniref50_global_identity": 0.7934,
+        "mean_fp_above": {
+          "CAS_SAE_Contrastive": 9.333333333333334,
+          "Proj_Topq_MIL_Probe": 27.0,
+          "Raw_Topq_MIL_Probe": 26.0,
+          "Vanilla_SAE_Topq": 29.333333333333332,
+          "ESM_kNN_Raw": 71.0,
+          "Profile_HMM_pyhmmer": 46.0
+        }
+      },
+      {
+        "test_index": 9,
+        "accession": "Q6CM87",
+        "entry_id": "ENOPH_KLULA",
+        "organism": "Kluyveromyces lactis (strain ATCC 8585 / CBS 2359 / DSM 70799 / NBRC 1267 / NRRL Y-1140 / WM37)",
+        "kingdom": "Eukaryota",
+        "length": 221,
+        "max_train_identity": 0.2027,
+        "uniref50_global_identity": 0.6878,
+        "mean_fp_above": {
+          "CAS_SAE_Contrastive": 9.0,
+          "Proj_Topq_MIL_Probe": 22.333333333333332,
+          "Raw_Topq_MIL_Probe": 24.0,
+          "Vanilla_SAE_Topq": 25.0,
+          "ESM_kNN_Raw": 32.0,
+          "Profile_HMM_pyhmmer": 38.0
+        }
+      },
+      {
+        "test_index": 10,
+        "accession": "Q569R5",
+        "entry_id": "ENOPH_XENLA",
+        "organism": "Xenopus laevis",
+        "kingdom": "Eukaryota",
+        "length": 235,
+        "max_train_identity": 0.1803,
+        "uniref50_global_identity": 1.0,
+        "mean_fp_above": {
+          "CAS_SAE_Contrastive": 9.333333333333334,
+          "Proj_Topq_MIL_Probe": 24.0,
+          "Raw_Topq_MIL_Probe": 24.0,
+          "Vanilla_SAE_Topq": 34.0,
+          "ESM_kNN_Raw": 450.0,
+          "Profile_HMM_pyhmmer": 113.0
+        }
+      },
+      {
+        "test_index": 13,
+        "accession": "B4JSP3",
+        "entry_id": "ENOPH_DROGR",
+        "organism": "Drosophila grimshawi",
+        "kingdom": "Eukaryota",
+        "length": 245,
+        "max_train_identity": 0.2122,
+        "uniref50_global_identity": 0.5703,
+        "mean_fp_above": {
+          "CAS_SAE_Contrastive": 9.0,
+          "Proj_Topq_MIL_Probe": 19.666666666666668,
+          "Raw_Topq_MIL_Probe": 24.0,
+          "Vanilla_SAE_Topq": 22.0,
+          "ESM_kNN_Raw": 27.0,
+          "Profile_HMM_pyhmmer": 20.0
+        }
+      },
+      {
+        "test_index": 17,
+        "accession": "C4WUT0",
+        "entry_id": "ENOPH_ACYPI",
+        "organism": "Acyrthosiphon pisum",
+        "kingdom": "Eukaryota",
+        "length": 246,
+        "max_train_identity": 0.1992,
+        "uniref50_global_identity": 1.0,
+        "mean_fp_above": {
+          "CAS_SAE_Contrastive": 9.0,
+          "Proj_Topq_MIL_Probe": 23.0,
+          "Raw_Topq_MIL_Probe": 24.0,
+          "Vanilla_SAE_Topq": 23.0,
+          "ESM_kNN_Raw": 37.0,
+          "Profile_HMM_pyhmmer": 39.0
+        }
+      },
+      {
+        "test_index": 18,
+        "accession": "Q753F5",
+        "entry_id": "ENOPH_EREGS",
+        "organism": "Eremothecium gossypii (strain ATCC 10895 / CBS 109.51 / FGSC 9923 / NRRL Y-1056)",
+        "kingdom": "Eukaryota",
+        "length": 226,
+        "max_train_identity": 0.2257,
+        "uniref50_global_identity": 1.0,
+        "mean_fp_above": {
+          "CAS_SAE_Contrastive": 9.0,
+          "Proj_Topq_MIL_Probe": 23.333333333333332,
+          "Raw_Topq_MIL_Probe": 24.0,
+          "Vanilla_SAE_Topq": 24.666666666666668,
+          "ESM_kNN_Raw": 27.0,
+          "Profile_HMM_pyhmmer": 38.0
+        }
+      },
+      {
+        "test_index": 20,
+        "accession": "Q6FLR5",
+        "entry_id": "ENOPH_CANGA",
+        "organism": "Candida glabrata (strain ATCC 2001 / BCRC 20586 / JCM 3761 / NBRC 0622 / NRRL Y-65 / CBS 138)",
+        "kingdom": "Eukaryota",
+        "length": 251,
+        "max_train_identity": 0.1992,
+        "uniref50_global_identity": 1.0,
+        "mean_fp_above": {
+          "CAS_SAE_Contrastive": 9.333333333333334,
+          "Proj_Topq_MIL_Probe": 24.666666666666668,
+          "Raw_Topq_MIL_Probe": 24.0,
+          "Vanilla_SAE_Topq": 27.666666666666668,
+          "ESM_kNN_Raw": 39.0,
+          "Profile_HMM_pyhmmer": 49.0
+        }
+      },
+      {
+        "test_index": 21,
+        "accession": "A3LRM2",
+        "entry_id": "ENOPH_PICST",
+        "organism": "Scheffersomyces stipitis (strain ATCC 58785 / CBS 6054 / NBRC 10063 / NRRL Y-11545)",
+        "kingdom": "Eukaryota",
+        "length": 241,
+        "max_train_identity": 0.195,
+        "uniref50_global_identity": 0.5736,
+        "mean_fp_above": {
+          "CAS_SAE_Contrastive": 9.0,
+          "Proj_Topq_MIL_Probe": 24.666666666666668,
+          "Raw_Topq_MIL_Probe": 24.0,
+          "Vanilla_SAE_Topq": 27.0,
+          "ESM_kNN_Raw": 39.0,
+          "Profile_HMM_pyhmmer": 55.0
+        }
+      },
+      {
+        "test_index": 23,
+        "accession": "Q21012",
+        "entry_id": "ENOPH_CAEEL",
+        "organism": "Caenorhabditis elegans",
+        "kingdom": "Eukaryota",
+        "length": 248,
+        "max_train_identity": 0.2143,
+        "uniref50_global_identity": 1.0,
+        "mean_fp_above": {
+          "CAS_SAE_Contrastive": 9.0,
+          "Proj_Topq_MIL_Probe": 23.333333333333332,
+          "Raw_Topq_MIL_Probe": 24.0,
+          "Vanilla_SAE_Topq": 22.666666666666668,
+          "ESM_kNN_Raw": 37.0,
+          "Profile_HMM_pyhmmer": 29.0
+        }
+      },
+      {
+        "test_index": 29,
+        "accession": "Q7Q9C0",
+        "entry_id": "ENOPH_ANOGA",
+        "organism": "Anopheles gambiae",
+        "kingdom": "Eukaryota",
+        "length": 295,
+        "max_train_identity": 0.1932,
+        "uniref50_global_identity": 1.0,
+        "mean_fp_above": {
+          "CAS_SAE_Contrastive": 9.0,
+          "Proj_Topq_MIL_Probe": 23.333333333333332,
+          "Raw_Topq_MIL_Probe": 24.0,
+          "Vanilla_SAE_Topq": 26.0,
+          "ESM_kNN_Raw": 45.0,
+          "Profile_HMM_pyhmmer": 30.0
+        }
+      },
+      {
+        "test_index": 30,
+        "accession": "C4R1T9",
+        "entry_id": "ENOPH_KOMPG",
+        "organism": "Komagataella phaffii (strain GS115 / ATCC 20864)",
+        "kingdom": "Eukaryota",
+        "length": 235,
+        "max_train_identity": 0.1872,
+        "uniref50_global_identity": 1.0,
+        "mean_fp_above": {
+          "CAS_SAE_Contrastive": 9.0,
+          "Proj_Topq_MIL_Probe": 22.333333333333332,
+          "Raw_Topq_MIL_Probe": 24.0,
+          "Vanilla_SAE_Topq": 22.666666666666668,
+          "ESM_kNN_Raw": 32.0,
+          "Profile_HMM_pyhmmer": 38.0
+        }
+      },
+      {
+        "test_index": 31,
+        "accession": "C5M5Z6",
+        "entry_id": "ENOPH_CANTT",
+        "organism": "Candida tropicalis (strain ATCC MYA-3404 / T1)",
+        "kingdom": "Eukaryota",
+        "length": 240,
+        "max_train_identity": 0.1917,
+        "uniref50_global_identity": 0.6491,
+        "mean_fp_above": {
+          "CAS_SAE_Contrastive": 9.0,
+          "Proj_Topq_MIL_Probe": 24.0,
+          "Raw_Topq_MIL_Probe": 24.0,
+          "Vanilla_SAE_Topq": 27.333333333333332,
+          "ESM_kNN_Raw": 61.0,
+          "Profile_HMM_pyhmmer": 49.0
+        }
+      },
+      {
+        "test_index": 33,
+        "accession": "B4NI64",
+        "entry_id": "ENOPH_DROWI",
+        "organism": "Drosophila willistoni",
+        "kingdom": "Eukaryota",
+        "length": 247,
+        "max_train_identity": 0.2186,
+        "uniref50_global_identity": 0.6367,
+        "mean_fp_above": {
+          "CAS_SAE_Contrastive": 9.0,
+          "Proj_Topq_MIL_Probe": 21.0,
+          "Raw_Topq_MIL_Probe": 24.0,
+          "Vanilla_SAE_Topq": 22.0,
+          "ESM_kNN_Raw": 28.0,
+          "Profile_HMM_pyhmmer": 23.0
+        }
+      },
+      {
+        "test_index": 34,
+        "accession": "C5DXI0",
+        "entry_id": "ENOPH_ZYGRO",
+        "organism": "Zygosaccharomyces rouxii",
+        "kingdom": "Eukaryota",
+        "length": 226,
+        "max_train_identity": 0.208,
+        "uniref50_global_identity": 0.5903,
+        "mean_fp_above": {
+          "CAS_SAE_Contrastive": 9.0,
+          "Proj_Topq_MIL_Probe": 23.666666666666668,
+          "Raw_Topq_MIL_Probe": 24.0,
+          "Vanilla_SAE_Topq": 24.0,
+          "ESM_kNN_Raw": 36.0,
+          "Profile_HMM_pyhmmer": 30.0
+        }
+      },
+      {
+        "test_index": 35,
+        "accession": "A5DUA7",
+        "entry_id": "ENOPH_LODEL",
+        "organism": "Lodderomyces elongisporus (strain ATCC 11503 / CBS 2605 / JCM 1781 / NBRC 1676 / NRRL YB-4239)",
+        "kingdom": "Eukaryota",
+        "length": 249,
+        "max_train_identity": 0.2129,
+        "uniref50_global_identity": 0.5736,
+        "mean_fp_above": {
+          "CAS_SAE_Contrastive": 9.0,
+          "Proj_Topq_MIL_Probe": 24.666666666666668,
+          "Raw_Topq_MIL_Probe": 24.0,
+          "Vanilla_SAE_Topq": 29.0,
+          "ESM_kNN_Raw": 43.0,
+          "Profile_HMM_pyhmmer": 123.0
+        }
+      }
+    ]
+  },
+  "cas_sae_missed_at_0.1pct_fpr": [
+    {
+      "test_index": 6,
+      "accession": "Q58378",
+      "entry_id": "PATS_METJA",
+      "organism": "Methanocaldococcus jannaschii (strain ATCC 43067 / DSM 2661 / JAL-1 / JCM 10045 / NBRC 100440)",
+      "kingdom": "Archaea",
+      "length": 273,
+      "max_train_identity": 0.2073,
+      "cas_fp_above_per_seed": [
+        13,
+        14,
+        13
+      ]
+    },
+    {
+      "test_index": 14,
+      "accession": "P78330",
+      "entry_id": "SERB_HUMAN",
+      "organism": "Homo sapiens",
+      "kingdom": "Eukaryota",
+      "length": 225,
+      "max_train_identity": 0.2288,
+      "cas_fp_above_per_seed": [
+        12,
+        12,
+        11
+      ]
+    },
+    {
+      "test_index": 37,
+      "accession": "Q9VSY6",
+      "entry_id": "SERB_DROME",
+      "organism": "Drosophila melanogaster",
+      "kingdom": "Eukaryota",
+      "length": 270,
+      "max_train_identity": 0.2259,
+      "cas_fp_above_per_seed": [
+        13,
+        13,
+        12
+      ]
+    }
+  ],
+  "per_cl0137_pfam_intrusion": [
+    {
+      "pfam": "PF01368",
+      "short_name": "DHH",
+      "description": "DHH family, N-terminal domain",
+      "n_decoys": 3,
+      "ge_med_pos_mean": {
+        "CAS_SAE_Contrastive": 0.0,
+        "Proj_Topq_MIL_Probe": 0.0,
+        "Raw_Topq_MIL_Probe": 0.0,
+        "Vanilla_SAE_Topq": 0.0,
+        "ESM_kNN_Raw": 0.0,
+        "Profile_HMM_pyhmmer": 0.0
+      },
+      "ge_q10_pos_mean": {
+        "CAS_SAE_Contrastive": 0.0,
+        "Proj_Topq_MIL_Probe": 0.0,
+        "Raw_Topq_MIL_Probe": 0.0,
+        "Vanilla_SAE_Topq": 0.0,
+        "ESM_kNN_Raw": 0.0,
+        "Profile_HMM_pyhmmer": 0.0
+      }
+    },
+    {
+      "pfam": "PF02358",
+      "short_name": "Trehalose_PPase",
+      "description": "Trehalose-phosphatase",
+      "n_decoys": 2,
+      "ge_med_pos_mean": {
+        "CAS_SAE_Contrastive": 0.0,
+        "Proj_Topq_MIL_Probe": 0.0,
+        "Raw_Topq_MIL_Probe": 0.0,
+        "Vanilla_SAE_Topq": 0.0,
+        "ESM_kNN_Raw": 1.0,
+        "Profile_HMM_pyhmmer": 0.0
+      },
+      "ge_q10_pos_mean": {
+        "CAS_SAE_Contrastive": 0.0,
+        "Proj_Topq_MIL_Probe": 0.0,
+        "Raw_Topq_MIL_Probe": 0.0,
+        "Vanilla_SAE_Topq": 0.0,
+        "ESM_kNN_Raw": 2.0,
+        "Profile_HMM_pyhmmer": 0.0
+      }
+    },
+    {
+      "pfam": "PF03031",
+      "short_name": "NIF",
+      "description": "NLI interacting factor-like phosphatase",
+      "n_decoys": 1,
+      "ge_med_pos_mean": {
+        "CAS_SAE_Contrastive": 0.0,
+        "Proj_Topq_MIL_Probe": 0.0,
+        "Raw_Topq_MIL_Probe": 0.0,
+        "Vanilla_SAE_Topq": 0.0,
+        "ESM_kNN_Raw": 0.0,
+        "Profile_HMM_pyhmmer": 0.0
+      },
+      "ge_q10_pos_mean": {
+        "CAS_SAE_Contrastive": 0.0,
+        "Proj_Topq_MIL_Probe": 0.0,
+        "Raw_Topq_MIL_Probe": 0.0,
+        "Vanilla_SAE_Topq": 0.0,
+        "ESM_kNN_Raw": 0.0,
+        "Profile_HMM_pyhmmer": 0.0
+      }
+    },
+    {
+      "pfam": "PF03332",
+      "short_name": "PMM",
+      "description": "Eukaryotic phosphomannomutase",
+      "n_decoys": 2,
+      "ge_med_pos_mean": {
+        "CAS_SAE_Contrastive": 0.0,
+        "Proj_Topq_MIL_Probe": 0.0,
+        "Raw_Topq_MIL_Probe": 0.0,
+        "Vanilla_SAE_Topq": 0.0,
+        "ESM_kNN_Raw": 0.0,
+        "Profile_HMM_pyhmmer": 0.0
+      },
+      "ge_q10_pos_mean": {
+        "CAS_SAE_Contrastive": 0.0,
+        "Proj_Topq_MIL_Probe": 0.0,
+        "Raw_Topq_MIL_Probe": 0.0,
+        "Vanilla_SAE_Topq": 0.0,
+        "ESM_kNN_Raw": 0.0,
+        "Profile_HMM_pyhmmer": 1.0
+      }
+    },
+    {
+      "pfam": "PF03767",
+      "short_name": "Acid_phosphat_B",
+      "description": "HAD superfamily, subfamily IIIB (Acid phosphatase)",
+      "n_decoys": 14,
+      "ge_med_pos_mean": {
+        "CAS_SAE_Contrastive": 0.0,
+        "Proj_Topq_MIL_Probe": 0.0,
+        "Raw_Topq_MIL_Probe": 0.0,
+        "Vanilla_SAE_Topq": 0.0,
+        "ESM_kNN_Raw": 0.0,
+        "Profile_HMM_pyhmmer": 0.0
+      },
+      "ge_q10_pos_mean": {
+        "CAS_SAE_Contrastive": 0.0,
+        "Proj_Topq_MIL_Probe": 0.0,
+        "Raw_Topq_MIL_Probe": 0.0,
+        "Vanilla_SAE_Topq": 0.0,
+        "ESM_kNN_Raw": 11.0,
+        "Profile_HMM_pyhmmer": 3.0
+      }
+    },
+    {
+      "pfam": "PF05822",
+      "short_name": "UMPH-1",
+      "description": "Pyrimidine 5'-nucleotidase (UMPH-1)",
+      "n_decoys": 2,
+      "ge_med_pos_mean": {
+        "CAS_SAE_Contrastive": 0.0,
+        "Proj_Topq_MIL_Probe": 0.0,
+        "Raw_Topq_MIL_Probe": 0.0,
+        "Vanilla_SAE_Topq": 0.0,
+        "ESM_kNN_Raw": 0.0,
+        "Profile_HMM_pyhmmer": 0.0
+      },
+      "ge_q10_pos_mean": {
+        "CAS_SAE_Contrastive": 0.0,
+        "Proj_Topq_MIL_Probe": 0.0,
+        "Raw_Topq_MIL_Probe": 0.0,
+        "Vanilla_SAE_Topq": 0.0,
+        "ESM_kNN_Raw": 1.0,
+        "Profile_HMM_pyhmmer": 0.0
+      }
+    },
+    {
+      "pfam": "PF06941",
+      "short_name": "NT5C",
+      "description": "5' nucleotidase, deoxy (Pyrimidine), cytosolic type C protein (NT5C)",
+      "n_decoys": 1,
+      "ge_med_pos_mean": {
+        "CAS_SAE_Contrastive": 0.0,
+        "Proj_Topq_MIL_Probe": 0.0,
+        "Raw_Topq_MIL_Probe": 0.0,
+        "Vanilla_SAE_Topq": 0.0,
+        "ESM_kNN_Raw": 0.0,
+        "Profile_HMM_pyhmmer": 0.0
+      },
+      "ge_q10_pos_mean": {
+        "CAS_SAE_Contrastive": 0.0,
+        "Proj_Topq_MIL_Probe": 0.3333333333333333,
+        "Raw_Topq_MIL_Probe": 0.0,
+        "Vanilla_SAE_Topq": 0.0,
+        "ESM_kNN_Raw": 1.0,
+        "Profile_HMM_pyhmmer": 0.0
+      }
+    },
+    {
+      "pfam": "PF08282",
+      "short_name": "Hydrolase_3",
+      "description": "haloacid dehalogenase-like hydrolase",
+      "n_decoys": 18,
+      "ge_med_pos_mean": {
+        "CAS_SAE_Contrastive": 0.0,
+        "Proj_Topq_MIL_Probe": 0.0,
+        "Raw_Topq_MIL_Probe": 0.0,
+        "Vanilla_SAE_Topq": 0.0,
+        "ESM_kNN_Raw": 11.0,
+        "Profile_HMM_pyhmmer": 5.0
+      },
+      "ge_q10_pos_mean": {
+        "CAS_SAE_Contrastive": 0.0,
+        "Proj_Topq_MIL_Probe": 0.0,
+        "Raw_Topq_MIL_Probe": 0.0,
+        "Vanilla_SAE_Topq": 1.3333333333333333,
+        "ESM_kNN_Raw": 17.0,
+        "Profile_HMM_pyhmmer": 16.0
+      }
+    },
+    {
+      "pfam": "PF08645",
+      "short_name": "PNK3P",
+      "description": "Polynucleotide kinase 3 phosphatase",
+      "n_decoys": 3,
+      "ge_med_pos_mean": {
+        "CAS_SAE_Contrastive": 0.0,
+        "Proj_Topq_MIL_Probe": 2.0,
+        "Raw_Topq_MIL_Probe": 3.0,
+        "Vanilla_SAE_Topq": 3.0,
+        "ESM_kNN_Raw": 3.0,
+        "Profile_HMM_pyhmmer": 0.0
+      },
+      "ge_q10_pos_mean": {
+        "CAS_SAE_Contrastive": 0.0,
+        "Proj_Topq_MIL_Probe": 3.0,
+        "Raw_Topq_MIL_Probe": 3.0,
+        "Vanilla_SAE_Topq": 3.0,
+        "ESM_kNN_Raw": 3.0,
+        "Profile_HMM_pyhmmer": 2.0
+      }
+    },
+    {
+      "pfam": "PF12710",
+      "short_name": "HAD",
+      "description": "haloacid dehalogenase-like hydrolase",
+      "n_decoys": 5,
+      "ge_med_pos_mean": {
+        "CAS_SAE_Contrastive": 0.0,
+        "Proj_Topq_MIL_Probe": 2.6666666666666665,
+        "Raw_Topq_MIL_Probe": 3.0,
+        "Vanilla_SAE_Topq": 3.0,
+        "ESM_kNN_Raw": 3.0,
+        "Profile_HMM_pyhmmer": 2.0
+      },
+      "ge_q10_pos_mean": {
+        "CAS_SAE_Contrastive": 0.3333333333333333,
+        "Proj_Topq_MIL_Probe": 3.3333333333333335,
+        "Raw_Topq_MIL_Probe": 3.0,
+        "Vanilla_SAE_Topq": 3.6666666666666665,
+        "ESM_kNN_Raw": 4.0,
+        "Profile_HMM_pyhmmer": 4.0
+      }
+    },
+    {
+      "pfam": "PF13242",
+      "short_name": "Hydrolase_like",
+      "description": "HAD-hyrolase-like",
+      "n_decoys": 14,
+      "ge_med_pos_mean": {
+        "CAS_SAE_Contrastive": 0.0,
+        "Proj_Topq_MIL_Probe": 6.666666666666667,
+        "Raw_Topq_MIL_Probe": 8.0,
+        "Vanilla_SAE_Topq": 6.666666666666667,
+        "ESM_kNN_Raw": 10.0,
+        "Profile_HMM_pyhmmer": 14.0
+      },
+      "ge_q10_pos_mean": {
+        "CAS_SAE_Contrastive": 0.0,
+        "Proj_Topq_MIL_Probe": 8.0,
+        "Raw_Topq_MIL_Probe": 8.0,
+        "Vanilla_SAE_Topq": 11.333333333333334,
+        "ESM_kNN_Raw": 12.0,
+        "Profile_HMM_pyhmmer": 14.0
+      }
+    },
+    {
+      "pfam": "PF13344",
+      "short_name": "Hydrolase_6",
+      "description": "Haloacid dehalogenase-like hydrolase",
+      "n_decoys": 5,
+      "ge_med_pos_mean": {
+        "CAS_SAE_Contrastive": 0.0,
+        "Proj_Topq_MIL_Probe": 0.0,
+        "Raw_Topq_MIL_Probe": 0.0,
+        "Vanilla_SAE_Topq": 0.0,
+        "ESM_kNN_Raw": 4.0,
+        "Profile_HMM_pyhmmer": 5.0
+      },
+      "ge_q10_pos_mean": {
+        "CAS_SAE_Contrastive": 0.0,
+        "Proj_Topq_MIL_Probe": 0.0,
+        "Raw_Topq_MIL_Probe": 0.0,
+        "Vanilla_SAE_Topq": 2.6666666666666665,
+        "ESM_kNN_Raw": 5.0,
+        "Profile_HMM_pyhmmer": 5.0
+      }
+    },
+    {
+      "pfam": "PF13419",
+      "short_name": "HAD_2",
+      "description": "Haloacid dehalogenase-like hydrolase",
+      "n_decoys": 10,
+      "ge_med_pos_mean": {
+        "CAS_SAE_Contrastive": 9.0,
+        "Proj_Topq_MIL_Probe": 9.666666666666666,
+        "Raw_Topq_MIL_Probe": 10.0,
+        "Vanilla_SAE_Topq": 10.0,
+        "ESM_kNN_Raw": 8.0,
+        "Profile_HMM_pyhmmer": 10.0
+      },
+      "ge_q10_pos_mean": {
+        "CAS_SAE_Contrastive": 9.0,
+        "Proj_Topq_MIL_Probe": 10.0,
+        "Raw_Topq_MIL_Probe": 10.0,
+        "Vanilla_SAE_Topq": 10.0,
+        "ESM_kNN_Raw": 10.0,
+        "Profile_HMM_pyhmmer": 10.0
+      }
+    },
+    {
+      "pfam": "PF25109",
+      "short_name": "HAD_PNKP",
+      "description": "Polynucleotide kinase PNKP phosphatase domain",
+      "n_decoys": 1,
+      "ge_med_pos_mean": {
+        "CAS_SAE_Contrastive": 0.0,
+        "Proj_Topq_MIL_Probe": 0.0,
+        "Raw_Topq_MIL_Probe": 0.0,
+        "Vanilla_SAE_Topq": 0.0,
+        "ESM_kNN_Raw": 0.0,
+        "Profile_HMM_pyhmmer": 0.0
+      },
+      "ge_q10_pos_mean": {
+        "CAS_SAE_Contrastive": 0.0,
+        "Proj_Topq_MIL_Probe": 0.0,
+        "Raw_Topq_MIL_Probe": 0.0,
+        "Vanilla_SAE_Topq": 0.0,
+        "ESM_kNN_Raw": 1.0,
+        "Profile_HMM_pyhmmer": 0.0
+      }
+    }
+  ],
+  "showcase_non_pf13419_cl0137_decoys": [
+    {
+      "accession": "P63228",
+      "entry_id": "GMHBB_ECOLI",
+      "organism": "Escherichia coli (strain K12)",
+      "pfams": [
+        "PF13242"
+      ],
+      "source": "benchmark_hard_matched",
+      "length": 191,
+      "methods": {
+        "CAS_SAE_Contrastive": {
+          "mean_rank_in_10k": 20.0,
+          "mean_pct_true_pos_below": 0.0
+        },
+        "Proj_Topq_MIL_Probe": {
+          "mean_rank_in_10k": 8.333333333333334,
+          "mean_pct_true_pos_below": 80.0
+        },
+        "Raw_Topq_MIL_Probe": {
+          "mean_rank_in_10k": 10.0,
+          "mean_pct_true_pos_below": 82.5
+        },
+        "Vanilla_SAE_Topq": {
+          "mean_rank_in_10k": 7.333333333333333,
+          "mean_pct_true_pos_below": 91.66666666666667
+        },
+        "ESM_kNN_Raw": {
+          "mean_rank_in_10k": 5.0,
+          "mean_pct_true_pos_below": 97.5
+        },
+        "Profile_HMM_pyhmmer": {
+          "mean_rank_in_10k": 18.0,
+          "mean_pct_true_pos_below": 80.0
+        }
+      }
+    },
+    {
+      "accession": "Q9KTJ4",
+      "entry_id": "GMHBB_VIBCH",
+      "organism": "Vibrio cholerae serotype O1 (strain ATCC 39315 / El Tor Inaba N16961)",
+      "pfams": [
+        "PF13242"
+      ],
+      "source": "swissprot_pfam_disjoint_bacteria",
+      "length": 186,
+      "methods": {
+        "CAS_SAE_Contrastive": {
+          "mean_rank_in_10k": 22.0,
+          "mean_pct_true_pos_below": 0.0
+        },
+        "Proj_Topq_MIL_Probe": {
+          "mean_rank_in_10k": 12.0,
+          "mean_pct_true_pos_below": 75.83333333333333
+        },
+        "Raw_Topq_MIL_Probe": {
+          "mean_rank_in_10k": 11.0,
+          "mean_pct_true_pos_below": 82.5
+        },
+        "Vanilla_SAE_Topq": {
+          "mean_rank_in_10k": 8.666666666666666,
+          "mean_pct_true_pos_below": 89.16666666666667
+        },
+        "ESM_kNN_Raw": {
+          "mean_rank_in_10k": 3.0,
+          "mean_pct_true_pos_below": 97.5
+        },
+        "Profile_HMM_pyhmmer": {
+          "mean_rank_in_10k": 10.0,
+          "mean_pct_true_pos_below": 82.5
+        }
+      }
+    },
+    {
+      "accession": "Q9I7C0",
+      "entry_id": "GMHBB_PSEAE",
+      "organism": "Pseudomonas aeruginosa (strain ATCC 15692 / DSM 22644 / CIP 104116 / JCM 14847 / LMG 12228 / 1C / PRS 101 / PAO1)",
+      "pfams": [
+        "PF13242"
+      ],
+      "source": "swissprot_pfam_disjoint_bacteria",
+      "length": 178,
+      "methods": {
+        "CAS_SAE_Contrastive": {
+          "mean_rank_in_10k": 16.666666666666668,
+          "mean_pct_true_pos_below": 0.0
+        },
+        "Proj_Topq_MIL_Probe": {
+          "mean_rank_in_10k": 13.666666666666666,
+          "mean_pct_true_pos_below": 70.83333333333333
+        },
+        "Raw_Topq_MIL_Probe": {
+          "mean_rank_in_10k": 13.0,
+          "mean_pct_true_pos_below": 82.5
+        },
+        "Vanilla_SAE_Topq": {
+          "mean_rank_in_10k": 11.333333333333334,
+          "mean_pct_true_pos_below": 86.66666666666667
+        },
+        "ESM_kNN_Raw": {
+          "mean_rank_in_10k": 2.0,
+          "mean_pct_true_pos_below": 97.5
+        },
+        "Profile_HMM_pyhmmer": {
+          "mean_rank_in_10k": 13.0,
+          "mean_pct_true_pos_below": 82.5
+        }
+      }
+    },
+    {
+      "accession": "P0AGB0",
+      "entry_id": "SERB_ECOLI",
+      "organism": "Escherichia coli (strain K12)",
+      "pfams": [
+        "PF18429",
+        "PF12710"
+      ],
+      "source": "benchmark_hard_matched",
+      "length": 322,
+      "methods": {
+        "CAS_SAE_Contrastive": {
+          "mean_rank_in_10k": 10.666666666666666,
+          "mean_pct_true_pos_below": 10.0
+        },
+        "Proj_Topq_MIL_Probe": {
+          "mean_rank_in_10k": 5.333333333333333,
+          "mean_pct_true_pos_below": 92.5
+        },
+        "Raw_Topq_MIL_Probe": {
+          "mean_rank_in_10k": 4.0,
+          "mean_pct_true_pos_below": 95.0
+        },
+        "Vanilla_SAE_Topq": {
+          "mean_rank_in_10k": 6.0,
+          "mean_pct_true_pos_below": 92.5
+        },
+        "ESM_kNN_Raw": {
+          "mean_rank_in_10k": 7.0,
+          "mean_pct_true_pos_below": 95.0
+        },
+        "Profile_HMM_pyhmmer": {
+          "mean_rank_in_10k": 14.0,
+          "mean_pct_true_pos_below": 82.5
+        }
+      }
+    },
+    {
+      "accession": "B0R7U7",
+      "entry_id": "SERB_HALS3",
+      "organism": "Halobacterium salinarum (strain ATCC 29341 / DSM 671 / R1)",
+      "pfams": [
+        "PF12710"
+      ],
+      "source": "swissprot_pfam_disjoint_archaea",
+      "length": 211,
+      "methods": {
+        "CAS_SAE_Contrastive": {
+          "mean_rank_in_10k": 11.0,
+          "mean_pct_true_pos_below": 7.5
+        },
+        "Proj_Topq_MIL_Probe": {
+          "mean_rank_in_10k": 23.0,
+          "mean_pct_true_pos_below": 53.333333333333336
+        },
+        "Raw_Topq_MIL_Probe": {
+          "mean_rank_in_10k": 21.0,
+          "mean_pct_true_pos_below": 67.5
+        },
+        "Vanilla_SAE_Topq": {
+          "mean_rank_in_10k": 18.0,
+          "mean_pct_true_pos_below": 80.0
+        },
+        "ESM_kNN_Raw": {
+          "mean_rank_in_10k": 130.0,
+          "mean_pct_true_pos_below": 10.0
+        },
+        "Profile_HMM_pyhmmer": {
+          "mean_rank_in_10k": 11.0,
+          "mean_pct_true_pos_below": 82.5
+        }
+      }
+    },
+    {
+      "accession": "Q98I56",
+      "entry_id": "GMHBB_RHILO",
+      "organism": "Mesorhizobium japonicum (strain LMG 29417 / CECT 9101 / MAFF 303099) (Mesorhizobium loti (strain MAFF 303099))",
+      "pfams": [
+        "PF13242"
+      ],
+      "source": "swissprot_pfam_disjoint_bacteria",
+      "length": 217,
+      "methods": {
+        "CAS_SAE_Contrastive": {
+          "mean_rank_in_10k": 24.0,
+          "mean_pct_true_pos_below": 0.0
+        },
+        "Proj_Topq_MIL_Probe": {
+          "mean_rank_in_10k": 10.666666666666666,
+          "mean_pct_true_pos_below": 78.33333333333333
+        },
+        "Raw_Topq_MIL_Probe": {
+          "mean_rank_in_10k": 14.0,
+          "mean_pct_true_pos_below": 82.5
+        },
+        "Vanilla_SAE_Topq": {
+          "mean_rank_in_10k": 15.666666666666666,
+          "mean_pct_true_pos_below": 82.5
+        },
+        "ESM_kNN_Raw": {
+          "mean_rank_in_10k": 9.0,
+          "mean_pct_true_pos_below": 92.5
+        },
+        "Profile_HMM_pyhmmer": {
+          "mean_rank_in_10k": 19.0,
+          "mean_pct_true_pos_below": 80.0
+        }
+      }
+    },
+    {
+      "accession": "Q7WG29",
+      "entry_id": "GMHBB_BORBR",
+      "organism": "Bordetella bronchiseptica (strain ATCC BAA-588 / NCTC 13252 / RB50) (Alcaligenes bronchisepticus)",
+      "pfams": [
+        "PF13242"
+      ],
+      "source": "swissprot_pfam_disjoint_bacteria",
+      "length": 179,
+      "methods": {
+        "CAS_SAE_Contrastive": {
+          "mean_rank_in_10k": 18.0,
+          "mean_pct_true_pos_below": 0.0
+        },
+        "Proj_Topq_MIL_Probe": {
+          "mean_rank_in_10k": 16.333333333333332,
+          "mean_pct_true_pos_below": 67.5
+        },
+        "Raw_Topq_MIL_Probe": {
+          "mean_rank_in_10k": 15.0,
+          "mean_pct_true_pos_below": 75.0
+        },
+        "Vanilla_SAE_Topq": {
+          "mean_rank_in_10k": 14.333333333333334,
+          "mean_pct_true_pos_below": 85.0
+        },
+        "ESM_kNN_Raw": {
+          "mean_rank_in_10k": 8.0,
+          "mean_pct_true_pos_below": 95.0
+        },
+        "Profile_HMM_pyhmmer": {
+          "mean_rank_in_10k": 16.0,
+          "mean_pct_true_pos_below": 82.5
+        }
+      }
+    },
+    {
+      "accession": "Q8AAI7",
+      "entry_id": "GMHBA_BACTN",
+      "organism": "Bacteroides thetaiotaomicron (strain ATCC 29148 / DSM 2079 / JCM 5827 / CCUG 10774 / NCTC 10582 / VPI-5482 / E50)",
+      "pfams": [
+        "PF08645"
+      ],
+      "source": "swissprot_pfam_disjoint_bacteria",
+      "length": 156,
+      "methods": {
+        "CAS_SAE_Contrastive": {
+          "mean_rank_in_10k": 36.0,
+          "mean_pct_true_pos_below": 0.0
+        },
+        "Proj_Topq_MIL_Probe": {
+          "mean_rank_in_10k": 20.666666666666668,
+          "mean_pct_true_pos_below": 58.333333333333336
+        },
+        "Raw_Topq_MIL_Probe": {
+          "mean_rank_in_10k": 18.0,
+          "mean_pct_true_pos_below": 75.0
+        },
+        "Vanilla_SAE_Topq": {
+          "mean_rank_in_10k": 20.0,
+          "mean_pct_true_pos_below": 77.5
+        },
+        "ESM_kNN_Raw": {
+          "mean_rank_in_10k": 11.0,
+          "mean_pct_true_pos_below": 90.0
+        },
+        "Profile_HMM_pyhmmer": {
+          "mean_rank_in_10k": 32.0,
+          "mean_pct_true_pos_below": 47.5
+        }
+      }
+    }
+  ],
+  "round4_homology_baselines_had_hydrolase": {
+    "standard": {
+      "Profile_HMM_pyhmmer": {
+        "auroc": 0.9973,
+        "auprc": 0.9696,
+        "sens_at_1pct_fpr": 1.0,
+        "sens_at_5pct_fpr": 1.0,
+        "auroc_ci95": [
+          0.9919,
+          1.0
+        ],
+        "auprc_ci95": [
+          0.9074,
+          1.0
+        ],
+        "sens_at_1pct_fpr_ci95": [
+          0.875,
+          1.0
+        ],
+        "sens_at_5pct_fpr_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "MMseqs2_iter": {
+        "auroc": 0.9827,
+        "auprc": 0.8774,
+        "sens_at_1pct_fpr": 0.525,
+        "sens_at_5pct_fpr": 0.875,
+        "auroc_ci95": [
+          0.9697,
+          0.9925
+        ],
+        "auprc_ci95": [
+          0.7981,
+          0.9426
+        ],
+        "sens_at_1pct_fpr_ci95": [
+          0.375,
+          0.7506
+        ],
+        "sens_at_5pct_fpr_ci95": [
+          0.7,
+          1.0
+        ]
+      },
+      "Jackhmmer_iter": {
+        "auroc": 0.9605,
+        "auprc": 0.7839,
+        "sens_at_1pct_fpr": 0.525,
+        "sens_at_5pct_fpr": 0.8,
+        "auroc_ci95": [
+          0.9357,
+          0.9803
+        ],
+        "auprc_ci95": [
+          0.6737,
+          0.8877
+        ],
+        "sens_at_1pct_fpr_ci95": [
+          0.175,
+          0.7
+        ],
+        "sens_at_5pct_fpr_ci95": [
+          0.575,
+          0.9
+        ]
+      },
+      "PSIBLAST_iter": {
+        "auroc": 0.9893,
+        "auprc": 0.9393,
+        "sens_at_1pct_fpr": 0.8,
+        "sens_at_5pct_fpr": 0.95,
+        "auroc_ci95": [
+          0.9793,
+          0.9968
+        ],
+        "auprc_ci95": [
+          0.8879,
+          0.9796
+        ],
+        "sens_at_1pct_fpr_ci95": [
+          0.625,
+          0.9
+        ],
+        "sens_at_5pct_fpr_ci95": [
+          0.775,
+          1.0
+        ]
+      },
+      "HHsearch_familyHMM": {
+        "auroc": 0.9982,
+        "auprc": 0.9824,
+        "sens_at_1pct_fpr": 1.0,
+        "sens_at_5pct_fpr": 1.0,
+        "auroc_ci95": [
+          0.994,
+          1.0
+        ],
+        "auprc_ci95": [
+          0.9414,
+          1.0
+        ],
+        "sens_at_1pct_fpr_ci95": [
+          1.0,
+          1.0
+        ],
+        "sens_at_5pct_fpr_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "HHsearch_familyHMM_prob": {
+        "auroc": 0.9982,
+        "auprc": 0.9824,
+        "sens_at_1pct_fpr": 1.0,
+        "sens_at_5pct_fpr": 1.0,
+        "auroc_ci95": [
+          0.994,
+          1.0
+        ],
+        "auprc_ci95": [
+          0.9414,
+          1.0
+        ],
+        "sens_at_1pct_fpr_ci95": [
+          1.0,
+          1.0
+        ],
+        "sens_at_5pct_fpr_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "HHalign_best_train": {
+        "auroc": 0.9975,
+        "auprc": 0.9696,
+        "sens_at_1pct_fpr": 1.0,
+        "sens_at_5pct_fpr": 1.0,
+        "auroc_ci95": [
+          0.992,
+          1.0
+        ],
+        "auprc_ci95": [
+          0.909,
+          1.0
+        ],
+        "sens_at_1pct_fpr_ci95": [
+          0.95,
+          1.0
+        ],
+        "sens_at_5pct_fpr_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "HHalign_best_train_prob": {
+        "auroc": 0.9975,
+        "auprc": 0.9694,
+        "sens_at_1pct_fpr": 1.0,
+        "sens_at_5pct_fpr": 1.0,
+        "auroc_ci95": [
+          0.992,
+          1.0
+        ],
+        "auprc_ci95": [
+          0.9084,
+          1.0
+        ],
+        "sens_at_1pct_fpr_ci95": [
+          0.95,
+          1.0
+        ],
+        "sens_at_5pct_fpr_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "Foldseek_best_train": {
+        "auroc": 1.0,
+        "auprc": 1.0,
+        "sens_at_1pct_fpr": 1.0,
+        "sens_at_5pct_fpr": 1.0,
+        "auroc_ci95": [
+          1.0,
+          1.0
+        ],
+        "auprc_ci95": [
+          1.0,
+          1.0
+        ],
+        "sens_at_1pct_fpr_ci95": [
+          1.0,
+          1.0
+        ],
+        "sens_at_5pct_fpr_ci95": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "hard_matched": {
+      "Profile_HMM_pyhmmer": {
+        "auroc": 0.986,
+        "auprc": 0.8452,
+        "sens_at_1pct_fpr": 0.2,
+        "sens_at_5pct_fpr": 1.0,
+        "auroc_ci95": [
+          0.9732,
+          0.9959
+        ],
+        "auprc_ci95": [
+          0.7368,
+          0.9577
+        ],
+        "sens_at_1pct_fpr_ci95": [
+          0.075,
+          1.0
+        ],
+        "sens_at_5pct_fpr_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "MMseqs2_iter": {
+        "auroc": 0.9715,
+        "auprc": 0.713,
+        "sens_at_1pct_fpr": 0.2,
+        "sens_at_5pct_fpr": 0.825,
+        "auroc_ci95": [
+          0.9531,
+          0.9861
+        ],
+        "auprc_ci95": [
+          0.6023,
+          0.8868
+        ],
+        "sens_at_1pct_fpr_ci95": [
+          0.0,
+          0.75
+        ],
+        "sens_at_5pct_fpr_ci95": [
+          0.625,
+          0.95
+        ]
+      },
+      "Jackhmmer_iter": {
+        "auroc": 0.9235,
+        "auprc": 0.5592,
+        "sens_at_1pct_fpr": 0.1,
+        "sens_at_5pct_fpr": 0.625,
+        "auroc_ci95": [
+          0.8881,
+          0.9545
+        ],
+        "auprc_ci95": [
+          0.4425,
+          0.7282
+        ],
+        "sens_at_1pct_fpr_ci95": [
+          0.0,
+          0.45
+        ],
+        "sens_at_5pct_fpr_ci95": [
+          0.4,
+          0.775
+        ]
+      },
+      "PSIBLAST_iter": {
+        "auroc": 0.9816,
+        "auprc": 0.783,
+        "sens_at_1pct_fpr": 0.4,
+        "sens_at_5pct_fpr": 0.95,
+        "auroc_ci95": [
+          0.9678,
+          0.9933
+        ],
+        "auprc_ci95": [
+          0.6638,
+          0.9387
+        ],
+        "sens_at_1pct_fpr_ci95": [
+          0.0,
+          0.875
+        ],
+        "sens_at_5pct_fpr_ci95": [
+          0.85,
+          1.0
+        ]
+      },
+      "HHsearch_familyHMM": {
+        "auroc": 0.9896,
+        "auprc": 0.8957,
+        "sens_at_1pct_fpr": 0.65,
+        "sens_at_5pct_fpr": 1.0,
+        "auroc_ci95": [
+          0.9797,
+          0.9973
+        ],
+        "auprc_ci95": [
+          0.8065,
+          0.9791
+        ],
+        "sens_at_1pct_fpr_ci95": [
+          0.15,
+          1.0
+        ],
+        "sens_at_5pct_fpr_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "HHsearch_familyHMM_prob": {
+        "auroc": 0.9898,
+        "auprc": 0.8976,
+        "sens_at_1pct_fpr": 0.65,
+        "sens_at_5pct_fpr": 1.0,
+        "auroc_ci95": [
+          0.98,
+          0.9975
+        ],
+        "auprc_ci95": [
+          0.8084,
+          0.9804
+        ],
+        "sens_at_1pct_fpr_ci95": [
+          0.175,
+          1.0
+        ],
+        "sens_at_5pct_fpr_ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "HHalign_best_train": {
+        "auroc": 0.9821,
+        "auprc": 0.7729,
+        "sens_at_1pct_fpr": 0.425,
+        "sens_at_5pct_fpr": 1.0,
+        "auroc_ci95": [
+          0.9682,
+          0.9932
+        ],
+        "auprc_ci95": [
+          0.6558,
+          0.9384
+        ],
+        "sens_at_1pct_fpr_ci95": [
+          0.0,
+          0.8
+        ],
+        "sens_at_5pct_fpr_ci95": [
+          0.775,
+          1.0
+        ]
+      },
+      "HHalign_best_train_prob": {
+        "auroc": 0.9827,
+        "auprc": 0.7783,
+        "sens_at_1pct_fpr": 0.375,
+        "sens_at_5pct_fpr": 1.0,
+        "auroc_ci95": [
+          0.9696,
+          0.9938
+        ],
+        "auprc_ci95": [
+          0.658,
+          0.9428
+        ],
+        "sens_at_1pct_fpr_ci95": [
+          0.0,
+          0.85
+        ],
+        "sens_at_5pct_fpr_ci95": [
+          0.825,
+          1.0
+        ]
+      },
+      "Foldseek_best_train": {
+        "auroc": 0.9908,
+        "auprc": 0.8317,
+        "sens_at_1pct_fpr": 1.0,
+        "sens_at_5pct_fpr": 1.0,
+        "auroc_ci95": [
+          0.9785,
+          1.0
+        ],
+        "auprc_ci95": [
+          0.7115,
+          1.0
+        ],
+        "sens_at_1pct_fpr_ci95": [
+          0.0,
+          1.0
+        ],
+        "sens_at_5pct_fpr_ci95": [
+          1.0,
+          1.0
+        ]
+      }
+    }
+  }
+}
